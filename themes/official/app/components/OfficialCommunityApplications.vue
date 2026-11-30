@@ -91,12 +91,6 @@ async function apply() {
     await refresh();
   }, "Your application has been submitted.");
 }
-
-const greenButton =
-  "inline-block rounded-[5px] border-2 border-solid border-[#8eda55] bg-[#00813e] px-4 py-2 text-base leading-[1.2] text-white uppercase shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] hover:border-[#b9f373] hover:bg-[#00ab54] hover:text-white active:translate-y-0.5 active:shadow-[0_1px_0_1px_rgba(0,0,0,0.3)]";
-
-const yellowButton =
-  "inline-block rounded-[5px] border-2 border-solid border-[#ffea00] bg-[#ffb900] px-4 py-2 text-base leading-[1.2] text-[#593b00] uppercase shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] hover:border-[#fff57a] hover:bg-[#ffd200] hover:text-[#593b00] active:translate-y-0.5 active:shadow-[0_1px_0_1px_rgba(0,0,0,0.3)]";
 </script>
 
 <template>
@@ -169,7 +163,7 @@ const yellowButton =
           <AppCaptcha v-model="captcha" :busy="busy" />
 
           <button
-            :class="greenButton"
+            :class="officialCommunityButton('green')"
             class="w-full min-[532px]:ml-auto min-[532px]:w-fit"
             :disabled="busy"
           >
@@ -234,7 +228,9 @@ const yellowButton =
 
             <NuxtLink
               v-else
-              :class="session.user ? greenButton : yellowButton"
+              :class="
+                officialCommunityButton(session.user ? 'green' : 'yellow')
+              "
               class="text-center"
               :to="session.user ? `/community/${section}/${item.id}` : '/login'"
             >
