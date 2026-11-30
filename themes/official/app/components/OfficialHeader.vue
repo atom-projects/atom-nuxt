@@ -25,7 +25,7 @@ const heading =
             <img
               :src="logo"
               :alt="hotel"
-              class="max-h-[73px] [image-rendering:pixelated]"
+              class="max-h-[74px] [image-rendering:pixelated]"
             />
           </NuxtLink>
 

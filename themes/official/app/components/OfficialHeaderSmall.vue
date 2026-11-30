@@ -13,7 +13,7 @@ const { hotel, logo } = useOfficialBrand();
         <img
           :src="logo"
           :alt="hotel"
-          class="max-h-[46px] [image-rendering:pixelated] min-[767px]:max-h-[73px]"
+          class="max-h-[46px] [image-rendering:pixelated] min-[767px]:max-h-[74px]"
         />
       </NuxtLink>
 
