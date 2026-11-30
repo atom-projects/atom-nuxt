@@ -100,7 +100,7 @@ const cell =
         class="flex flex-col items-center gap-3 rounded-[3px] bg-[#103960] px-3 py-6 text-center min-[532px]:flex-row min-[532px]:px-6 min-[532px]:text-left"
       >
         <span
-          class="habbo-sprite block size-[98px] shrink-0 [image-rendering:pixelated] [--sprite:-1216px_-738px] [--sprite-2x:-410px_-198px]"
+          class="official-sprite block size-[98px] shrink-0 [image-rendering:pixelated] [--sprite:-1216px_-738px] [--sprite-2x:-410px_-198px]"
           aria-hidden="true"
         ></span>
 

@@ -45,7 +45,7 @@ const type = computed(() =>
       <button
         v-if="masked"
         type="button"
-        class="habbo-sprite absolute top-[12px] right-3 block h-[11px] min-h-0 w-[19px] rounded-none border-0 bg-transparent p-0 hover:brightness-100"
+        class="official-sprite absolute top-[12px] right-3 block h-[11px] min-h-0 w-[19px] rounded-none border-0 bg-transparent p-0 hover:brightness-100"
         :class="
           revealed
             ? '[--sprite-2x:-198px_-183px] [--sprite:-1216px_-1192px]'

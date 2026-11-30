@@ -55,7 +55,7 @@ const heading =
           aria-hidden="true"
         >
           <div
-            class="absolute top-[-100px] left-[-100px] hidden h-full w-[849px] bg-[url(/official/habbo/hotel.png)] bg-[position:0_50%] bg-no-repeat [image-rendering:pixelated] min-[767px]:block"
+            class="absolute top-[-100px] left-[-100px] hidden h-full w-[849px] bg-[url(/official/art/hotel.png)] bg-[position:0_50%] bg-no-repeat [image-rendering:pixelated] min-[767px]:block"
           ></div>
         </div>
 
@@ -72,7 +72,7 @@ const heading =
               @click="loginOpen = !loginOpen"
             >
               <span
-                class="habbo-sprite mr-1.5 inline-block size-[17px] align-middle [--sprite-2x:-362px_-508px] [--sprite:-451px_-612px]"
+                class="official-sprite mr-1.5 inline-block size-[17px] align-middle [--sprite-2x:-362px_-508px] [--sprite:-451px_-612px]"
                 aria-hidden="true"
               ></span>
               {{ t("Login") }}

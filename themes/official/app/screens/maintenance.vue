@@ -113,7 +113,7 @@ const pager =
 
             <span
               v-else
-              class="habbo-sprite block size-4 [--sprite-2x:-398px_-508px] [--sprite:-489px_-612px]"
+              class="official-sprite block size-4 [--sprite-2x:-398px_-508px] [--sprite:-489px_-612px]"
               aria-hidden="true"
             ></span>
           </span>

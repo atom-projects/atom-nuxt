@@ -19,7 +19,7 @@ const arrowButton =
 const arrowText = "relative block pr-[27px] text-right leading-[26px]";
 
 const arrowIcon =
-  "habbo-sprite absolute top-1/2 right-0 -mt-[13px] block h-[26px] w-[21px] [--sprite-2x:-232px_-461px] [--sprite:-1188px_-1084px]";
+  "official-sprite absolute top-1/2 right-0 -mt-[13px] block h-[26px] w-[21px] [--sprite-2x:-232px_-461px] [--sprite:-1188px_-1084px]";
 
 const icons = {
   home: {
@@ -112,7 +112,7 @@ function spriteStyle(icon: Icon, active: boolean) {
           :class="link.active ? 'text-[#09c]' : 'text-[#036]'"
         >
           <span
-            class="habbo-sprite mx-auto mb-[3px] block size-[22px] align-middle [--sprite-2x:var(--icon-2x)] [--sprite:var(--icon)] group-hover:[--sprite-2x:var(--icon-hover-2x)] group-hover:[--sprite:var(--icon-hover)] min-[1199px]:mx-0 min-[1199px]:mr-1.5 min-[1199px]:mb-0 min-[1199px]:inline-block min-[1199px]:shrink-0"
+            class="official-sprite mx-auto mb-[3px] block size-[22px] align-middle [--sprite-2x:var(--icon-2x)] [--sprite:var(--icon)] group-hover:[--sprite-2x:var(--icon-hover-2x)] group-hover:[--sprite:var(--icon-hover)] min-[1199px]:mx-0 min-[1199px]:mr-1.5 min-[1199px]:mb-0 min-[1199px]:inline-block min-[1199px]:shrink-0"
             :style="spriteStyle(link.icon, link.active)"
             aria-hidden="true"
           ></span>

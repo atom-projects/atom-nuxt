@@ -31,7 +31,7 @@ const link = "text-white hover:text-white";
       >
         <span class="relative float-left pt-6 pl-[50px] leading-[44px]">
           <span
-            class="habbo-sprite absolute top-1/2 left-0 -mt-[22px] block size-11 [--sprite-2x:0_-508px] [--sprite:-1099px_-1016px]"
+            class="official-sprite absolute top-1/2 left-0 -mt-[22px] block size-11 [--sprite-2x:0_-508px] [--sprite:-1099px_-1016px]"
             aria-hidden="true"
           ></span>
         </span>

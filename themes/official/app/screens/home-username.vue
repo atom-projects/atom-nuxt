@@ -273,7 +273,7 @@ const joined = computed(() =>
 
   <template v-if="home">
     <section
-      class="relative left-1/2 -mt-6 w-screen -translate-x-1/2 bg-[#069] bg-[url(/official/habbo/hotel.png)] bg-cover bg-[position:50%_60%] [image-rendering:pixelated] after:absolute after:-bottom-0.5 after:left-0 after:block after:h-0.5 after:w-full after:bg-[linear-gradient(rgba(0,0,0,0.3),transparent)] after:content-['']"
+      class="relative left-1/2 -mt-6 w-screen -translate-x-1/2 bg-[#069] bg-[url(/official/art/hotel.png)] bg-cover bg-[position:50%_60%] [image-rendering:pixelated] after:absolute after:-bottom-0.5 after:left-0 after:block after:h-0.5 after:w-full after:bg-[linear-gradient(rgba(0,0,0,0.3),transparent)] after:content-['']"
       :style="
         headerBackground ? { backgroundImage: headerBackground } : undefined
       "

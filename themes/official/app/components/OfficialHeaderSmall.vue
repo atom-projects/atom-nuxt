@@ -31,7 +31,7 @@ const { login } = useOfficialAppModal();
         >
           <span class="relative pl-[23px] leading-[22px]">
             <span
-              class="habbo-sprite absolute top-1/2 left-0 -mt-[8.5px] block size-[17px] [--sprite-2x:-362px_-508px] [--sprite:-451px_-612px]"
+              class="official-sprite absolute top-1/2 left-0 -mt-[8.5px] block size-[17px] [--sprite-2x:-362px_-508px] [--sprite:-451px_-612px]"
               aria-hidden="true"
             ></span>
             {{ t("Login") }}

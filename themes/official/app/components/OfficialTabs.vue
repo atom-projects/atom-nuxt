@@ -36,7 +36,7 @@ watch(
         <span class="relative pr-6 text-right leading-[22px]">
           {{ t(active?.label || "") }}
           <span
-            class="habbo-sprite absolute top-1/2 right-0 -mt-[9px] block size-[18px] transition-transform duration-300 [--sprite-2x:-431px_-297px] [--sprite:-212px_-612px]"
+            class="official-sprite absolute top-1/2 right-0 -mt-[9px] block size-[18px] transition-transform duration-300 [--sprite-2x:-431px_-297px] [--sprite:-212px_-612px]"
             :class="{ 'rotate-180': open }"
             aria-hidden="true"
           ></span>

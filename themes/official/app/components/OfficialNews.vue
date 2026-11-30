@@ -129,7 +129,7 @@ function link(article: Data<"Article">) {
       >
         {{ t("More news") }}
         <span
-          class="habbo-sprite absolute top-1/2 right-0 -mt-[11px] block h-[22px] w-[23px] [--sprite-2x:-254px_-461px] [--sprite:-527px_-359px]"
+          class="official-sprite absolute top-1/2 right-0 -mt-[11px] block h-[22px] w-[23px] [--sprite-2x:-254px_-461px] [--sprite:-527px_-359px]"
           aria-hidden="true"
         ></span>
       </NuxtLink>

@@ -29,7 +29,7 @@ const image = computed(() => safeUrl(props.item.image));
 
       <span
         v-else
-        class="habbo-sprite block size-[98px] [image-rendering:pixelated]"
+        class="official-sprite block size-[98px] [image-rendering:pixelated]"
         :class="officialShopCoinPile(item.price.amount_minor)"
         aria-hidden="true"
       ></span>

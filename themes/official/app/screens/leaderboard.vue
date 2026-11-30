@@ -130,7 +130,7 @@ useSeoMeta({ title: () => t("Leaderboards") });
               />
 
               <span
-                class="block w-[90px] bg-[url(/official/habbo/podium.png)] bg-[length:90px_322.5px] bg-no-repeat [image-rendering:pixelated]"
+                class="block w-[90px] bg-[url(/official/art/podium.png)] bg-[length:90px_322.5px] bg-no-repeat [image-rendering:pixelated]"
                 :class="places[place]!.block"
                 aria-hidden="true"
               ></span>

@@ -2,7 +2,7 @@ type Tab = { label: string; path: string };
 
 type Section = { match: string[]; tabs: (Tab | false)[] };
 
-/** Habbo shows each section's pages in the dark bar under the main navigation. */
+/** Each section lists its pages in the dark bar under the main navigation. */
 export function useOfficialSections() {
   const route = useRoute();
 

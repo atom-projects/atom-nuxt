@@ -1,17 +1,22 @@
 #!/bin/sh
-# Downloads the Habbo artwork the official theme uses. The files belong to
-# Sulake, so they stay out of git. Set HABBO_PROXY (for example
-# socks5h://127.0.0.1:1080) when habbo.com blocks the build machine.
+# Downloads the third-party artwork the official theme uses. It stays out of
+# git. Set OFFICIAL_ARTWORK_URL to the folder that holds the images, and
+# ARTWORK_PROXY (for example socks5h://127.0.0.1:1080) if that host blocks
+# the build machine. Without a URL the build continues without the artwork.
 set -eu
 
-target="themes/official/public/official/habbo"
-base="https://images.habbo.com/habbo-web/america/en/assets/images"
+target="themes/official/public/official/art"
+base="${OFFICIAL_ARTWORK_URL:-}"
 
 mkdir -p "$target"
 
 fetch() {
   [ -s "$target/$2" ] && return
-  curl -fsSL ${HABBO_PROXY:+--proxy "$HABBO_PROXY"} -A "Mozilla/5.0" \
+  if [ -z "$base" ]; then
+    echo "Skipping $2: set OFFICIAL_ARTWORK_URL to download the official theme artwork." >&2
+    return
+  fi
+  curl -fsSL ${ARTWORK_PROXY:+--proxy "$ARTWORK_PROXY"} -A "Mozilla/5.0" \
     -o "$target/$2.part" "$base/$1"
   mv "$target/$2.part" "$target/$2"
 }

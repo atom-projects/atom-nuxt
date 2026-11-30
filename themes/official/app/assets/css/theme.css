@@ -69,15 +69,15 @@
 
 /* Sprite pieces set --sprite and --sprite-2x to their positions in each sheet. */
 @layer components {
-  .habbo-sprite {
-    background-image: url("/official/habbo/sprite.png");
+  .official-sprite {
+    background-image: url("/official/art/sprite.png");
     background-position: var(--sprite);
     background-repeat: no-repeat;
   }
 
   @media (min-resolution: 2dppx) {
-    .habbo-sprite {
-      background-image: url("/official/habbo/sprite@2x.png");
+    .official-sprite {
+      background-image: url("/official/art/sprite@2x.png");
       background-position: var(--sprite-2x);
       background-size: 607px 577px;
     }
@@ -101,7 +101,7 @@
 }
 
 @layer base {
-  /* Habbo links keep their colour on hover; Dusk's lilac hover stays on Dusk pages. */
+  /* Links keep their colour on hover here; Dusk's lilac hover stays on Dusk pages. */
   .official-page a:hover {
     color: inherit;
   }
@@ -114,7 +114,7 @@
   }
 }
 
-/* A Habbo-style room: plain wall above an isometric tiled floor. */
+/* A hotel room: plain wall above an isometric tiled floor. */
 .official-room-wall {
   background:
     linear-gradient(
@@ -147,7 +147,7 @@
     100% 100%;
 }
 
-/* The ticket editor's frame and toolbar in Habbo blue; TinyMCE draws them outside its content frame. */
+/* The ticket editor's frame and toolbar in the theme blue; TinyMCE draws them outside its content frame. */
 .official-page .tox.tox-tinymce {
   border: 3px solid #275d8e;
   border-radius: 5px;
@@ -245,7 +245,7 @@ html[data-theme="official"] [aria-live="polite"] > [data-kind] > button {
   color: #cfe8f5;
 }
 
-/* Shared Atom parts read these Dusk colour variables; give them Habbo colours in this theme. */
+/* Shared Atom parts read these Dusk colour variables; give them this theme's colours. */
 html[data-theme="official"] {
   --panel: #0b6395;
   --header: #0e3955;

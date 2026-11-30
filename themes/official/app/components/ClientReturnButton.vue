@@ -12,7 +12,7 @@ const { hotel } = useOfficialBrand();
     <span class="relative pr-[27px]">
       {{ t("Return to :hotel", { hotel }) }}
       <span
-        class="habbo-sprite absolute top-1/2 right-0 -mt-[13px] block h-[26px] w-[21px] [--sprite-2x:-232px_-461px] [--sprite:-1188px_-1084px]"
+        class="official-sprite absolute top-1/2 right-0 -mt-[13px] block h-[26px] w-[21px] [--sprite-2x:-232px_-461px] [--sprite:-1188px_-1084px]"
         aria-hidden="true"
       ></span>
     </span>

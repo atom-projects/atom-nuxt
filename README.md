@@ -3,7 +3,7 @@
 
 # Atom Nuxt
 
-The Atom and Dusk themes you know, plus the Habbo-style Official theme, built with Nuxt.
+The Atom and Dusk themes you know, plus the classic hotel-style Official theme, built with Nuxt.
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/pP6HyZedAj)
 [![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?style=flat&logo=nuxt&logoColor=white)](https://nuxt.com)
@@ -19,7 +19,7 @@ Want to work on your hotel’s frontend with Vue? Atom Nuxt brings both Atom CMS
 
 ### What’s included?
 
-- **Atom, Dusk and Official:** three themes, with light and dark mode in Atom and a Habbo.com-style look in Official.
+- **Atom, Dusk and Official:** three themes, with light and dark mode in Atom and a classic hotel look in Official.
 - **Community pages** — news, reactions, photos, leaderboards and applications.
 - **Player accounts** — registration, settings, referrals and two-factor authentication.
 - **Hotel features** — the shop, profile homes, support tickets and Nitro entry.
@@ -76,9 +76,9 @@ Want to change something?
 
 ### The Official theme
 
-Official copies the layout of Habbo.com with its own Vue and Tailwind code. It replaces a page by placing a screen named after the route in `themes/official/app/screens/`, for example `user-me.vue`. Every other page keeps the Dusk page inside the Official frame.
+Official gives the site a classic hotel look with its own Vue and Tailwind code. It replaces a page by placing a screen named after the route in `themes/official/app/screens/`, for example `user-me.vue`. Every other page keeps the Dusk page inside the Official frame.
 
-The Habbo artwork it uses belongs to Sulake, so it is not in this repository. `npm run build:official` and `npm run assets:official` download it into `themes/official/public/official/habbo/`. If habbo.com blocks your build machine, set `HABBO_PROXY`, for example `socks5h://127.0.0.1:1080`. The podium comes from your own hotel's furniture; set `HOTEL_FURNI_URL` to your furniture folder if it is not on `assets.plusemu.dev`.
+Some of its artwork comes from a third party, so it is not in this repository. `npm run build:official` and `npm run assets:official` download it into `themes/official/public/official/art/` from the folder in `OFFICIAL_ARTWORK_URL`; without that setting the build continues without the artwork. Set `ARTWORK_PROXY`, for example `socks5h://127.0.0.1:1080`, if that host blocks your build machine. The podium comes from your own hotel's furniture; set `HOTEL_FURNI_URL` to your furniture folder if it is not on `assets.plusemu.dev`.
 
 Optional settings for the server:
 
