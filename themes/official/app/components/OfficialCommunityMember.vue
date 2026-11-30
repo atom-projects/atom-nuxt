@@ -11,7 +11,7 @@ const { avatar } = useSession();
 <template>
   <NuxtLink
     :to="`/home/${encodeURIComponent(user.username)}`"
-    class="flex h-[120px] min-w-0 overflow-hidden rounded-[3px] bg-[#0b6395] text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
+    class="flex h-[120px] min-w-0 overflow-hidden rounded-[3px] border-2 border-solid border-[#2685bc] bg-[#0b6395] text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
   >
     <span
       class="relative block w-[88px] shrink-0 bg-[#0e3955] after:absolute after:bottom-2 after:left-1/2 after:h-2.5 after:w-10 after:-translate-x-1/2 after:rounded-[50%] after:bg-black/25 after:content-['']"

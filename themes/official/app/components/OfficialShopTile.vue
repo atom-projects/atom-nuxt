@@ -15,7 +15,7 @@ const image = computed(() => safeUrl(props.item.image));
 
 <template>
   <article
-    class="relative flex flex-col bg-[#0b6395] shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
+    class="relative flex flex-col border-2 border-solid border-[#2685bc] bg-[#0b6395] shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
   >
     <div
       class="relative flex h-[132px] items-center justify-center bg-[#0e3955]"
