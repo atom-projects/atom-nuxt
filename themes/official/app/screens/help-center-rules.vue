@@ -1,0 +1,134 @@
+<script setup lang="ts">
+import RichText from "~/components/RichText.vue";
+import type { Data } from "~/utils/api";
+
+definePageMeta({ support: "rules" });
+
+const { t } = useLocale();
+
+const { session } = useSession();
+
+const { api } = useApi();
+
+const hotel = computed(() => session.bootstrap.hotel_name);
+
+const { data: rules, error } = await useAsyncData(
+  "hotel-rules",
+  async () => (await api<Data<"RuleCategory">[]>("/rules")).data,
+);
+
+useSeoMeta({ title: () => t("Hotel rules") });
+</script>
+
+<template>
+  <AppNotice :error="error?.message" />
+
+  <OfficialHelpColumns>
+    <h1
+      class="font-ubuntu-condensed m-0 mb-[0.6em] text-4xl leading-[1.2] font-normal text-white uppercase [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+    >
+      {{ t("The :hotel Way", { hotel }) }}
+    </h1>
+
+    <p class="m-0 leading-[1.4]">
+      {{
+        t(
+          "The :hotel Way is our code of conduct. It keeps the hotel safe, fair and fun for everyone. By playing in :hotel, you agree to follow these rules.",
+          { hotel },
+        )
+      }}
+    </p>
+
+    <p class="m-0 mt-3 leading-[1.4] font-bold text-white">
+      {{ t("In a nutshell") }}
+    </p>
+
+    <p class="m-0 mt-1 leading-[1.4] italic">
+      {{
+        t(
+          "Be kind, play fair and keep your personal details to yourself. Read the full rules below so you know what is and is not allowed in the hotel.",
+        )
+      }}
+    </p>
+
+    <hr :class="officialHelpDivider" />
+
+    <section
+      v-for="(category, index) in rules"
+      :key="category.id"
+      class="mt-6 first-of-type:mt-0"
+    >
+      <h2 :class="officialHelpSubheading">
+        {{ index + 1 }}. {{ category.name }}
+      </h2>
+
+      <p v-if="category.description" class="m-0 mt-1.5 leading-[1.4]">
+        {{ category.description }}
+      </p>
+
+      <ul class="m-0 mt-3 list-none p-0">
+        <li
+          v-for="rule in category.rules"
+          :key="rule.id"
+          class="flex gap-2 py-1 leading-[1.4]"
+        >
+          <strong class="w-10 shrink-0 font-bold text-white">
+            {{ rule.paragraph }}
+          </strong>
+
+          <RichText
+            :html="rule.rule"
+            :class="officialHelpProse"
+            class="min-w-0 flex-1 [&_p]:m-0!"
+          />
+        </li>
+      </ul>
+    </section>
+
+    <p v-if="!rules?.length && !error" class="m-0 leading-[1.4]">
+      {{ t("The hotel rules have not been written yet.") }}
+    </p>
+
+    <hr :class="officialHelpDivider" />
+
+    <div
+      class="font-ubuntu-condensed rounded-[3px] bg-[#001726] px-6 py-4 text-xl leading-[1.25] text-white uppercase"
+    >
+      {{
+        t(
+          "Rules can change without notice. Breaking them can lead to a warning, a mute or a ban. Questions about the :hotel Way? Ask a member of staff.",
+          { hotel },
+        )
+      }}
+    </div>
+
+    <template #aside>
+      <OfficialHelpAside :title="t('Need help?')">
+        <p class="m-0 leading-[1.4]">
+          {{
+            t(
+              "Seen someone break the rules, or stuck with a problem? Visit the help center or send our staff a ticket.",
+            )
+          }}
+        </p>
+
+        <NuxtLink
+          to="/help-center"
+          class="text-white hover:text-white hover:underline"
+        >
+          {{ t("Go to the help center") }}
+        </NuxtLink>
+      </OfficialHelpAside>
+
+      <OfficialHelpAside :title="t('Stay safe')">
+        <p class="m-0 leading-[1.4]">
+          {{
+            t(
+              "Never share your password, your real name, your address or your phone number. Staff will never ask for your password.",
+            )
+          }}
+        </p>
+      </OfficialHelpAside>
+    </template>
+  </OfficialHelpColumns>
+</template>
