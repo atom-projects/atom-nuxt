@@ -89,36 +89,29 @@ const visibleGroups = computed(() =>
       <section
         v-for="group in visibleGroups"
         :key="group.id"
-        class="border-b border-solid border-[#0e3955] pb-6 not-first:pt-6 last:border-b-0"
+        class="not-first:mt-8"
       >
-        <OfficialCommunityGroupHeading
-          :name="group.name"
-          :description="group.description"
-          :badge="group.badge"
-          :color="group.color"
+        <OfficialCommunityRoom
+          :users="group.users"
+          :empty="t('No members in this team yet')"
         >
-          <span
-            class="font-ubuntu rounded-[6px] bg-[#103960] px-1.5 py-0.5 text-sm leading-[1.4] normal-case [text-shadow:none]"
-          >
-            {{ group.users.length }}
-            {{ t(group.users.length === 1 ? "member" : "members") }}
-          </span>
-        </OfficialCommunityGroupHeading>
-
-        <div
-          v-if="group.users.length"
-          class="mt-3 grid grid-cols-1 gap-3 min-[532px]:grid-cols-2 min-[1199px]:grid-cols-3"
-        >
-          <OfficialCommunityMember
-            v-for="user in group.users"
-            :key="user.id"
-            :user="user"
-          />
-        </div>
-
-        <p v-else class="m-0 mt-3 leading-[1.4] italic">
-          {{ t("We currently have no staff in this team") }}
-        </p>
+          <template #wall>
+            <OfficialCommunityGroupHeading
+              framed
+              :name="group.name"
+              :description="group.description"
+              :badge="group.badge"
+              :color="group.color"
+            >
+              <span
+                class="font-ubuntu rounded-[6px] bg-[#103960] px-1.5 py-0.5 text-sm leading-[1.4] normal-case [text-shadow:none]"
+              >
+                {{ group.users.length }}
+                {{ t(group.users.length === 1 ? "member" : "members") }}
+              </span>
+            </OfficialCommunityGroupHeading>
+          </template>
+        </OfficialCommunityRoom>
       </section>
 
       <p v-if="!groups.length" class="m-0 leading-[1.4]">

@@ -29,32 +29,21 @@ const {
 
   <div class="min-[959px]:flex min-[959px]:items-start">
     <div class="w-full min-[959px]:w-[calc(100%-304px)] min-[959px]:pr-6">
-      <section
-        v-for="group in groups"
-        :key="group.id"
-        class="border-b border-solid border-[#0e3955] pb-6 not-first:pt-6 last:border-b-0"
-      >
-        <OfficialCommunityGroupHeading
-          :name="group.name"
-          :description="group.description"
-          :badge="group.badge"
-          :color="group.color"
-        />
-
-        <div
-          v-if="group.users.length"
-          class="mt-3 grid grid-cols-1 gap-3 min-[532px]:grid-cols-2 min-[1199px]:grid-cols-3"
+      <section v-for="group in groups" :key="group.id" class="not-first:mt-8">
+        <OfficialCommunityRoom
+          :users="group.users"
+          :empty="t('No staff in this position yet')"
         >
-          <OfficialCommunityMember
-            v-for="user in group.users"
-            :key="user.id"
-            :user="user"
-          />
-        </div>
-
-        <p v-else class="m-0 mt-3 leading-[1.4] italic">
-          {{ t("We currently have no staff in this position") }}
-        </p>
+          <template #wall>
+            <OfficialCommunityGroupHeading
+              :name="group.name"
+              :description="group.description"
+              badge="ADM"
+              :color="group.color"
+              framed
+            />
+          </template>
+        </OfficialCommunityRoom>
       </section>
 
       <p v-if="!groups.length && status !== 'pending'" class="m-0">
