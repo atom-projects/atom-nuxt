@@ -78,7 +78,7 @@ Want to change something?
 
 Official gives the site a classic hotel look with its own Vue and Tailwind code. It replaces a page by placing a screen named after the route in `themes/official/app/screens/`, for example `user-me.vue`. Every other page keeps the Dusk page inside the Official frame.
 
-Some of its artwork comes from a third party, so it is not in this repository. Place these images in `themes/official/public/official/art/` before you build: `sprite.png`, `sprite@2x.png`, `hotel.png`, `teaser-registration.png` and `podium.png`. Without them the theme still works, but those pictures stay empty.
+Its artwork is included in `themes/official/public/official/art/`.
 
 Optional settings for the server:
 

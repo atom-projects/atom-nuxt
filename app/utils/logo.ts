@@ -1,3 +1,8 @@
+/** Space between letters and the width of a space. Letters of the official font overlap, like the font's own renderer draws them. */
+export function logoSpacing(font: string): { gap: number; space: number } {
+  return font === "official" ? { gap: -14, space: 38 } : { gap: 2, space: 15 };
+}
+
 export async function renderLogo(
   letters: string[],
   font: string,
@@ -26,10 +31,12 @@ export async function renderLogo(
 
   const canvas = document.createElement("canvas");
 
+  const { gap, space } = logoSpacing(font);
+
   canvas.width = Math.max(
     1,
-    images.reduce((sum, image) => sum + (image?.width || 15), 0) +
-      Math.max(0, images.length - 1) * 2,
+    images.reduce((sum, image) => sum + (image?.width || space), 0) +
+      Math.max(0, images.length - 1) * gap,
   );
 
   canvas.height = Math.max(1, ...images.map((image) => image?.height || 0));
@@ -43,7 +50,7 @@ export async function renderLogo(
       context?.drawImage(image, left, canvas.height - image.height);
     }
 
-    left += (image?.width || 15) + 2;
+    left += (image?.width || space) + gap;
   }
 
   return canvas;

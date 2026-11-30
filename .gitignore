@@ -8,5 +8,3 @@ dist/
 .env.*
 !.env.example
 
-# Official theme artwork; it is third-party and stays out of git.
-themes/official/public/official/art/

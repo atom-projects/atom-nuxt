@@ -28,7 +28,17 @@ const fonts = [
   "habton",
   "habton_capitalized",
   "habbo_modern",
+  "official",
 ];
+
+function letterStyle(index: number, isSpace = false) {
+  const { gap, space } = logoSpacing(font.value);
+
+  return {
+    marginLeft: index > 0 ? `${gap - 2}px` : undefined,
+    width: isSpace ? `${space}px` : undefined,
+  };
+}
 
 const letters = computed(() =>
   text.value
@@ -127,13 +137,18 @@ async function generate(use: boolean) {
             :aria-label="t('Logo preview')"
           >
             <template v-for="(letter, index) in letters" :key="index">
-              <span v-if="letter === ' '" class="shrink-0 w-[15px]"></span>
+              <span
+                v-if="letter === ' '"
+                class="shrink-0"
+                :style="letterStyle(index, true)"
+              ></span>
 
               <img
                 v-else
                 :src="`/assets/images/logo-generator/${font}/${letter}.png`"
                 :alt="letter"
                 class="max-w-none shrink-0 object-contain"
+                :style="letterStyle(index)"
               />
             </template>
           </div>
