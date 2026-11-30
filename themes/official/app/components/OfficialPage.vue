@@ -8,6 +8,10 @@ const route = useRoute();
 const { session } = useSession();
 
 const locked = computed(() => !!route.meta.auth && !session.user);
+
+const forgotPage = computed(
+  () => route.meta.authKind === "forgot" && !session.user,
+);
 </script>
 
 <template>
@@ -27,7 +31,7 @@ const locked = computed(() => !!route.meta.auth && !session.user);
 
       <main class="relative mx-auto my-6 max-w-[1200px] px-3">
         <div
-          v-if="locked"
+          v-if="locked || forgotPage"
           class="pointer-events-none blur-[3px] select-none"
           aria-hidden="true"
         >
@@ -65,5 +69,7 @@ const locked = computed(() => !!route.meta.auth && !session.user);
     <OfficialAppModal />
 
     <OfficialLoginModal v-if="locked" locked />
+
+    <OfficialForgotModal v-if="!session.user" :locked="forgotPage" />
   </div>
 </template>

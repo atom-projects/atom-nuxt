@@ -16,6 +16,8 @@ const {
   submit,
 } = useAuthPage();
 
+const { forgotPassword } = useOfficialAppModal();
+
 const titles: Record<string, string> = {
   login: "Login",
   forgot: "Forgot your password?",
@@ -89,13 +91,14 @@ const link = "text-white hover:text-white hover:underline";
               required
             />
 
-            <NuxtLink
-              to="/forgot-password"
+            <a
+              href="/forgot-password"
               class="block px-[3px] text-sm"
               :class="link"
+              @click.prevent="forgotPassword"
             >
               {{ t("I've forgotten my password") }}
-            </NuxtLink>
+            </a>
           </OfficialAccountFieldset>
         </template>
 

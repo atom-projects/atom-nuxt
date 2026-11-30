@@ -4,6 +4,8 @@ import AppNotice from "~/components/AppNotice.vue";
 
 defineProps<{ open: boolean }>();
 
+const { forgotPassword } = useOfficialAppModal();
+
 const { t, form, captcha, busy, error, fields, submit } = useAuthPage(
   () => "login",
 );
@@ -58,13 +60,14 @@ const caption = "mx-auto my-[5px] block text-center text-white";
       </form>
 
       <div class="flex">
-        <NuxtLink
-          to="/forgot-password"
+        <a
+          href="/forgot-password"
           :class="caption"
           class="text-sm hover:text-white"
+          @click.prevent="forgotPassword"
         >
           {{ t("I've forgotten my password") }}
-        </NuxtLink>
+        </a>
       </div>
     </div>
   </div>
