@@ -21,6 +21,19 @@ export default defineNuxtConfig({
       officialLauncherDownload: "",
     },
   },
+  // Static artwork and fonts never change per visitor, so browsers and the CDN may keep them.
+  routeRules: {
+    "/official/**": {
+      headers: {
+        "cache-control": "public, max-age=604800, stale-while-revalidate=86400",
+      },
+    },
+    "/assets/images/**": {
+      headers: {
+        "cache-control": "public, max-age=86400, stale-while-revalidate=604800",
+      },
+    },
+  },
   hooks: {
     "pages:extend"(pages) {
       for (const page of pages) {
