@@ -27,7 +27,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", closeOnEscape));
       class="official-page font-ubuntu fixed inset-0 z-[1050] overflow-auto text-base leading-[1.4] text-[#7ecaee]"
     >
       <div
-        class="fixed inset-0 z-[1040] bg-[#0c3a65] opacity-90"
+        class="fixed inset-0 z-[1040] bg-[#0c3a65]/60 backdrop-blur-[3px]"
         @click="close"
       ></div>
 

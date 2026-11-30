@@ -42,6 +42,6 @@ const { login } = useOfficialAppModal();
 
     <OfficialNavigation />
 
-    <OfficialLoginModal v-if="!session.user" />
+    <OfficialLoginModal v-if="!session.user && !$route.meta.auth" />
   </header>
 </template>

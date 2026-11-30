@@ -40,6 +40,10 @@ watch(
       session,
     );
 
+    if (destination === "/login" && theme.loginOverlay) {
+      return;
+    }
+
     if (destination) {
       void navigateTo(
         destination === "/login"

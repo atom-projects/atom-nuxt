@@ -393,9 +393,16 @@ test("public news renders in HTML and concurrent sessions remain isolated", asyn
 test("guest account visits redirect to login while login GET stays a frontend page", async () => {
   const response = await fetch(`${origin}/user/me`, { redirect: "manual" });
 
-  assert.equal(response.status, 302);
+  if (process.env.ATOM_THEME === "official") {
+    // The official theme keeps guests on the page and shows its login popup there.
+    assert.equal(response.status, 200);
 
-  assert.match(response.headers.get("location"), /^\/login\?next=/);
+    assert.match(await response.text(), /role="dialog"[^>]*aria-label="Login"/);
+  } else {
+    assert.equal(response.status, 302);
+
+    assert.match(response.headers.get("location"), /^\/login\?next=/);
+  }
 
   const login = await fetch(`${origin}/login`);
 

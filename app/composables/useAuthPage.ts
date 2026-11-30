@@ -2,7 +2,10 @@ import { computed, reactive, ref, watch } from "vue";
 import type { Data } from "~/utils/api";
 import { usePage } from "~/composables/usePage";
 
-export function useAuthPage(kindOverride?: () => string | undefined) {
+export function useAuthPage(
+  kindOverride?: () => string | undefined,
+  options: { stay?: boolean } = {},
+) {
   const { t } = useLocale();
 
   const { api, request } = useApi();
@@ -133,6 +136,10 @@ export function useAuthPage(kindOverride?: () => string | undefined) {
         }
 
         await initialize();
+
+        if (options.stay) {
+          return;
+        }
 
         await router.push(
           typeof route.query.next === "string" &&

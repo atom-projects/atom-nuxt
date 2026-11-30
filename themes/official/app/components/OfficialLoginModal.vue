@@ -2,18 +2,35 @@
 import AppCaptcha from "~/components/AppCaptcha.vue";
 import AppNotice from "~/components/AppNotice.vue";
 
-const { login: open } = useOfficialAppModal();
+const props = defineProps<{ locked?: boolean }>();
+
+const { login } = useOfficialAppModal();
 
 const { t, form, captcha, busy, error, fields, submit } = useAuthPage(
   () => "login",
+  { stay: props.locked },
 );
 
 const route = useRoute();
 
+// A locked popup guards a members-only page: closing it leaves the page.
+const open = computed({
+  get: () => props.locked || login.value,
+  set: (value) => {
+    if (props.locked && !value) {
+      void navigateTo("/");
+
+      return;
+    }
+
+    login.value = value;
+  },
+});
+
 watch(
   () => route.fullPath,
   () => {
-    open.value = false;
+    login.value = false;
   },
 );
 

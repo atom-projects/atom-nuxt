@@ -17,7 +17,11 @@ export default defineNuxtConfig({
   extends: [`./themes/${theme}`],
   experimental: { localLayerAliases: false },
   appConfig: {
-    theme: { name: theme, defaultMode: theme === "atom" ? "light" : "dark" },
+    theme: {
+      name: theme,
+      defaultMode: theme === "atom" ? "light" : "dark",
+      loginOverlay: theme === "official",
+    },
   },
   nitro: {
     alias: { "node-fetch": fileURLToPath(import.meta.resolve("node-fetch")) },
