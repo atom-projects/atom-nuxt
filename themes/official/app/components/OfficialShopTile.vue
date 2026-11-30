@@ -67,7 +67,7 @@ const image = computed(() => safeUrl(props.item.image));
       </p>
 
       <ul
-        class="m-0 list-none p-0 text-sm leading-[1.4] text-white [&>li]:relative [&>li]:pl-3.5 [&>li]:before:absolute [&>li]:before:top-[0.55em] [&>li]:before:left-0 [&>li]:before:size-1.5 [&>li]:before:bg-[#7ecaee] [&>li]:before:content-['']"
+        class="m-0 mt-1 list-none p-0 pl-2 text-sm leading-[1.4] text-white [&>li]:relative [&>li]:pl-4 [&>li]:before:absolute [&>li]:before:top-[0.55em] [&>li]:before:left-0 [&>li]:before:size-1.5 [&>li]:before:bg-[#7ecaee] [&>li]:before:content-['']"
       >
         <li v-for="product in item.items" :key="product.id">
           {{ product.quantity }}x {{ product.name }}
