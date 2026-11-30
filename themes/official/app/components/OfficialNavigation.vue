@@ -14,7 +14,7 @@ const { open: appOpen } = useOfficialAppModal();
 const airEnabled = computed(() => !!session.bootstrap.clients?.air_enabled);
 
 const arrowButton =
-  "relative mt-[7px] mb-3 inline-block rounded-l-[5px] rounded-r-none border-2 border-r border-solid px-3 py-1.5 text-sm leading-[1.2] font-normal uppercase shadow-none transition-none [filter:drop-shadow(-1px_4px_0_rgba(0,0,0,0.3))] before:absolute before:-top-0.5 before:-right-[41px] before:block before:border-[20px] before:border-solid before:border-transparent before:content-[''] after:absolute after:top-0 after:-right-9 after:block after:border-[18px] after:border-solid after:border-transparent after:content-[''] active:translate-y-0.5 active:[filter:drop-shadow(-1px_2px_0_rgba(0,0,0,0.3))]";
+  "relative mt-[7px] mb-3 inline-block rounded-l-[5px] rounded-r-none border-2 border-r border-solid px-3 py-1.5 text-sm leading-[1.2] font-normal uppercase shadow-none transition-none drop-shadow-[-1px_4px_0_rgba(0,0,0,0.3)] before:absolute before:-top-0.5 before:-right-[41px] before:block before:border-[20px] before:border-solid before:border-transparent before:content-[''] after:absolute after:top-0 after:-right-9 after:block after:border-[18px] after:border-solid after:border-transparent after:content-[''] active:translate-y-0.5 active:drop-shadow-[-1px_2px_0_rgba(0,0,0,0.3)]";
 
 const arrowText = "relative block pr-[27px] text-right leading-[26px]";
 

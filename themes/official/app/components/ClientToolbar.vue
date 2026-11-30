@@ -24,7 +24,7 @@ const square = `${yellow} flex min-h-0 items-center justify-center rounded-none 
     <NuxtLink
       to="/user/me"
       :class="yellow"
-      class="relative mr-1 ml-[14px] flex items-center rounded-r-[5px] border-l px-1.5 py-[5px] leading-4 [filter:drop-shadow(-1px_4px_0_rgba(0,0,0,0.3))] before:absolute before:-top-0.5 before:-left-[31px] before:block before:border-[15px] before:border-solid before:border-transparent before:border-r-[#ffea00] before:content-[''] after:absolute after:top-0 after:-left-[26px] after:block after:border-[13px] after:border-solid after:border-transparent after:border-r-[#ffb900] after:content-[''] hover:before:border-r-[#fffd70] hover:after:border-r-[#ffd400] active:[filter:drop-shadow(-1px_2px_0_rgba(0,0,0,0.3))] active:before:border-r-[#ffce37] active:after:border-r-[#f89400]"
+      class="relative mr-1 ml-[14px] flex items-center rounded-r-[5px] border-l px-1.5 py-[5px] leading-4 drop-shadow-[-1px_4px_0_rgba(0,0,0,0.3)] before:absolute before:-top-0.5 before:-left-[31px] before:block before:border-[15px] before:border-solid before:border-transparent before:border-r-[#ffea00] before:content-[''] after:absolute after:top-0 after:-left-[26px] after:block after:border-[13px] after:border-solid after:border-transparent after:border-r-[#ffb900] after:content-[''] hover:before:border-r-[#fffd70] hover:after:border-r-[#ffd400] active:drop-shadow-[-1px_2px_0_rgba(0,0,0,0.3)] active:before:border-r-[#ffce37] active:after:border-r-[#f89400]"
       :title="t('Back to website')"
     >
       <span
