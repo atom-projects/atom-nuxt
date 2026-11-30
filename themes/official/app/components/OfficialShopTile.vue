@@ -4,7 +4,7 @@ import { money } from "~/utils/money";
 
 const props = defineProps<{ item: Data<"ShopPackage">; busy: boolean }>();
 
-const emit = defineEmits<{ purchase: [gift: boolean] }>();
+const emit = defineEmits<{ purchase: [] }>();
 
 const { t } = useLocale();
 
@@ -81,37 +81,12 @@ const image = computed(() => safeUrl(props.item.image));
         {{ t("Limit: :limit per user", { limit: item.limit_per_user }) }}
       </p>
 
-      <div class="mt-auto flex gap-2 pt-4">
-        <button
-          v-if="item.is_giftable"
-          type="button"
-          class="flex min-h-0 shrink-0 items-center justify-center rounded-[5px] border-2 border-solid border-[#2a9cde] bg-[#0f7dbc] px-3 text-white shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] transition-none hover:border-[#53bdf9] hover:bg-[#2a9cde] hover:brightness-100 active:translate-y-0.5 active:bg-[#084d74] active:shadow-[0_1px_0_1px_rgba(0,0,0,0.3)] disabled:cursor-not-allowed disabled:opacity-40"
-          :disabled="busy || !item.available"
-          :aria-label="t('Gift :package', { package: item.name })"
-          :title="t('Gift :package', { package: item.name })"
-          @click="emit('purchase', true)"
-        >
-          <svg
-            class="size-6"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M12 8v13m-9-9h18M5 12v9h14v-9M3 8h18v4H3zM12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z"
-            />
-          </svg>
-        </button>
-
+      <div class="mt-auto flex pt-4">
         <button
           type="button"
           :class="officialShopGreenButton"
           :disabled="busy || !item.available"
-          @click="emit('purchase', false)"
+          @click="emit('purchase')"
         >
           {{ item.available ? t("Buy") : t("Unavailable") }}
         </button>

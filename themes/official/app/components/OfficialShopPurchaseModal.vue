@@ -20,8 +20,6 @@ const receiver = ref("");
 
 const termsAccepted = ref(false);
 
-const gifting = ref(false);
-
 const visible = ref(false);
 
 const recipients = ref<{ username: string; look: string }[]>([]);
@@ -64,9 +62,7 @@ watch(receiver, (query, _, cleanup) => {
   });
 });
 
-function open(item: Data<"ShopPackage">, gift = false) {
-  gifting.value = gift;
-
+function open(item: Data<"ShopPackage">) {
   selected.value = item;
 
   receiver.value = "";
@@ -127,11 +123,7 @@ defineExpose({ open });
   <OfficialModal
     v-if="selected"
     v-model="visible"
-    :title="
-      gifting
-        ? t('Gift :package', { package: selected.name })
-        : t('Purchase :package', { package: selected.name })
-    "
+    :title="t('Purchase :package', { package: selected.name })"
   >
     <div class="px-3 leading-[1.4]">
       <div class="flex items-center gap-4">
@@ -196,7 +188,6 @@ defineExpose({ open });
             list="official-shop-recipients"
             autocomplete="off"
             :class="[officialInput, 'mt-3']"
-            :required="gifting"
             :placeholder="t('Leave empty to buy for yourself')"
           />
 

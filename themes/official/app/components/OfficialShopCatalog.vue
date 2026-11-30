@@ -16,7 +16,7 @@ const catalog = ref<Data<"Shop">>({ categories: [], packages: [] });
 const loaded = ref(false);
 
 const purchaseModal = ref<{
-  open: (item: Data<"ShopPackage">, gift?: boolean) => void;
+  open: (item: Data<"ShopPackage">) => void;
 }>();
 
 const termsOpen = ref(false);
@@ -132,7 +132,7 @@ onMounted(async () => {
           :key="item.id"
           :item="item"
           :busy="busy"
-          @purchase="purchaseModal?.open(item, $event)"
+          @purchase="purchaseModal?.open(item)"
         />
       </div>
 
