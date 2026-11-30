@@ -21,27 +21,78 @@ const purchaseModal = ref<{
 
 const termsOpen = ref(false);
 
-const activeSlug = computed(() => String(route.params.category || ""));
+const activeSlug = ref(String(route.params.category || ""));
+
+const shownSlug = ref(activeSlug.value);
+
+const switching = ref(false);
+
+const cache = new Map<string, Data<"Shop">>();
 
 const activeName = computed(
   () =>
     catalog.value.categories.find(
-      (category) => category.slug === activeSlug.value,
+      (category) => category.slug === shownSlug.value,
     )?.name || t("All packages"),
 );
 
-async function load() {
-  const category = route.params.category;
+async function load(slug = activeSlug.value, fresh = false) {
+  let data = fresh ? undefined : cache.get(slug);
 
-  const query = category
-    ? `?category=${encodeURIComponent(String(category))}`
-    : "";
+  if (!data) {
+    const query = slug ? `?category=${encodeURIComponent(slug)}` : "";
 
-  catalog.value = (await api<Data<"Shop">>(`/shop${query}`)).data;
+    data = (await api<Data<"Shop">>(`/shop${query}`)).data;
+
+    cache.set(slug, data);
+  }
+
+  if (slug === activeSlug.value) {
+    catalog.value = data;
+
+    shownSlug.value = slug;
+  }
+}
+
+function reload() {
+  cache.clear();
+
+  return run(() => load(activeSlug.value, true));
+}
+
+// Swap categories in place: a route change would remount the whole page.
+async function choose(slug: string, event: MouseEvent) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+    return;
+  }
+
+  event.preventDefault();
+
+  if (slug === activeSlug.value) {
+    return;
+  }
+
+  activeSlug.value = slug;
+
+  const path = slug ? `/shop/category/${encodeURIComponent(slug)}` : "/shop";
+
+  window.history.replaceState(
+    { ...window.history.state, current: path },
+    "",
+    path,
+  );
+
+  switching.value = true;
+
+  try {
+    await run(() => load(slug));
+  } finally {
+    switching.value = false;
+  }
 }
 
 onMounted(async () => {
-  await run(load);
+  await run(() => load());
 
   loaded.value = true;
 });
@@ -67,9 +118,10 @@ onMounted(async () => {
           :key="category.id"
           class="flex items-center [&:not(:last-child)]:after:mx-3 [&:not(:last-child)]:after:inline-block [&:not(:last-child)]:after:h-[1em] [&:not(:last-child)]:after:w-0.5 [&:not(:last-child)]:after:bg-white [&:not(:last-child)]:after:content-['']"
         >
-          <NuxtLink
-            :to="category.slug ? `/shop/category/${category.slug}` : '/shop'"
+          <a
+            :href="category.slug ? `/shop/category/${category.slug}` : '/shop'"
             class="flex items-center gap-1.5 border-b border-transparent text-white hover:border-white"
+            @click="choose(category.slug, $event)"
             :class="{ 'border-white': category.slug === activeSlug }"
             :aria-current="category.slug === activeSlug ? 'page' : undefined"
           >
@@ -80,7 +132,7 @@ onMounted(async () => {
               alt=""
             />
             {{ category.name }}
-          </NuxtLink>
+          </a>
         </li>
       </ul>
     </nav>
@@ -105,7 +157,7 @@ onMounted(async () => {
 
   <OfficialShopTerms v-model="termsOpen" />
 
-  <OfficialShopPurchaseModal ref="purchaseModal" @purchased="run(load)" />
+  <OfficialShopPurchaseModal ref="purchaseModal" @purchased="reload" />
 
   <div
     class="grid grid-cols-1 gap-6 min-[959px]:grid-cols-[minmax(0,1fr)_304px] min-[959px]:grid-rows-[auto_auto_1fr]"
@@ -125,7 +177,9 @@ onMounted(async () => {
       </h2>
 
       <div
-        class="grid grid-cols-1 gap-x-6 gap-y-8 min-[532px]:grid-cols-2 min-[767px]:grid-cols-3 min-[959px]:grid-cols-2 min-[1199px]:grid-cols-3"
+        :key="shownSlug"
+        class="grid animate-[official-swap_220ms_ease-out] grid-cols-1 gap-x-6 gap-y-8 transition-opacity duration-150 motion-reduce:animate-none min-[532px]:grid-cols-2 min-[767px]:grid-cols-3 min-[959px]:grid-cols-2 min-[1199px]:grid-cols-3"
+        :class="{ 'opacity-60': switching }"
       >
         <OfficialShopTile
           v-for="item in catalog.packages"
@@ -137,7 +191,7 @@ onMounted(async () => {
       </div>
 
       <p
-        v-if="loaded && !busy && !catalog.packages?.length"
+        v-if="loaded && !switching && !catalog.packages?.length"
         class="m-0 py-6 text-center leading-[1.4]"
       >
         {{ t("There are no packages in this category yet.") }}
