@@ -91,27 +91,28 @@ const visibleGroups = computed(() =>
         :key="group.id"
         class="not-first:mt-8"
       >
-        <OfficialCommunityRoom
+        <OfficialCommunityGroupHeading
+          :name="group.name"
+          :description="group.description"
+          :badge="group.badge"
+          :color="group.color"
+        >
+          <span
+            class="font-ubuntu rounded-[6px] bg-[#103960] px-1.5 py-0.5 text-sm leading-[1.4] normal-case [text-shadow:none]"
+          >
+            {{ group.users.length }}
+            {{ t(group.users.length === 1 ? "member" : "members") }}
+          </span>
+        </OfficialCommunityGroupHeading>
+
+        <div
+          class="mt-3 mb-4 h-px bg-[linear-gradient(90deg,rgba(126,202,238,0.45),rgba(126,202,238,0.05))]"
+        ></div>
+
+        <OfficialCommunityPeople
           :users="group.users"
           :empty="t('No members in this team yet')"
-        >
-          <template #wall>
-            <OfficialCommunityGroupHeading
-              framed
-              :name="group.name"
-              :description="group.description"
-              :badge="group.badge"
-              :color="group.color"
-            >
-              <span
-                class="font-ubuntu rounded-[6px] bg-[#103960] px-1.5 py-0.5 text-sm leading-[1.4] normal-case [text-shadow:none]"
-              >
-                {{ group.users.length }}
-                {{ t(group.users.length === 1 ? "member" : "members") }}
-              </span>
-            </OfficialCommunityGroupHeading>
-          </template>
-        </OfficialCommunityRoom>
+        />
       </section>
 
       <p v-if="!groups.length" class="m-0 leading-[1.4]">

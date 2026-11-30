@@ -4,7 +4,6 @@ const props = defineProps<{
   description?: string | null;
   badge?: string | null;
   color?: string | null;
-  framed?: boolean;
 }>();
 
 const { safeUrl } = useApi();
@@ -35,13 +34,8 @@ watch(
   <header class="flex items-center gap-3">
     <span
       v-if="badge && !badgeMissing"
-      class="grid size-[54px] shrink-0 place-items-center border-solid shadow-[0_1px_0_2px_rgba(0,0,0,0.3)]"
-      :class="
-        framed
-          ? 'border-[3px] border-[#4d3b21] bg-[#f3e6c8] shadow-[2px_3px_0_rgba(0,0,0,0.35)]'
-          : 'rounded-full border-2 border-[#267b91]'
-      "
-      :style="framed ? undefined : { backgroundColor: color || '#02353c' }"
+      class="grid size-[54px] shrink-0 place-items-center rounded-full border-2 border-solid border-[#267b91] shadow-[0_1px_0_2px_rgba(0,0,0,0.3)]"
+      :style="{ backgroundColor: color || '#02353c' }"
     >
       <img
         ref="badgeImage"

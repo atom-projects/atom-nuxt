@@ -30,20 +30,21 @@ const {
   <div class="min-[959px]:flex min-[959px]:items-start">
     <div class="w-full min-[959px]:w-[calc(100%-304px)] min-[959px]:pr-6">
       <section v-for="group in groups" :key="group.id" class="not-first:mt-8">
-        <OfficialCommunityRoom
+        <OfficialCommunityGroupHeading
+          :name="group.name"
+          :description="group.description"
+          badge="ADM"
+          :color="group.color"
+        />
+
+        <div
+          class="mt-3 mb-4 h-px bg-[linear-gradient(90deg,rgba(126,202,238,0.45),rgba(126,202,238,0.05))]"
+        ></div>
+
+        <OfficialCommunityPeople
           :users="group.users"
           :empty="t('No staff in this position yet')"
-        >
-          <template #wall>
-            <OfficialCommunityGroupHeading
-              :name="group.name"
-              :description="group.description"
-              badge="ADM"
-              :color="group.color"
-              framed
-            />
-          </template>
-        </OfficialCommunityRoom>
+        />
       </section>
 
       <p v-if="!groups.length && status !== 'pending'" class="m-0">
