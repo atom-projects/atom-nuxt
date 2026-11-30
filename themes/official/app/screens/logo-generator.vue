@@ -194,7 +194,7 @@ async function generate(use: boolean) {
     </div>
 
     <template #aside>
-      <OfficialHelpAside :title="t('How it works')">
+      <OfficialBox :title="t('How it works')">
         <ul class="m-0 list-disc pl-[26px] leading-[1.4]">
           <li>
             {{
@@ -213,7 +213,7 @@ async function generate(use: boolean) {
             {{ t("Only staff with permission can set it as the hotel logo.") }}
           </li>
         </ul>
-      </OfficialHelpAside>
+      </OfficialBox>
     </template>
   </OfficialHelpColumns>
 </template>

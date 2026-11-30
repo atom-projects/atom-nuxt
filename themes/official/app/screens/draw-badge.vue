@@ -338,7 +338,7 @@ async function buy() {
     </div>
 
     <template #aside>
-      <OfficialHelpAside :title="t('Your badge')">
+      <OfficialBox :title="t('Your badge')">
         <div
           class="rounded-[6px] border border-[#5c5c5c] bg-[#2d2d2d] p-2 text-white shadow-[0_2px_0_rgba(0,0,0,0.4)]"
           :aria-label="t('Badge preview')"
@@ -433,9 +433,9 @@ async function buy() {
             {{ t("View your badge") }}
           </a>
         </form>
-      </OfficialHelpAside>
+      </OfficialBox>
 
-      <OfficialHelpAside :title="t('Good to know')">
+      <OfficialBox :title="t('Good to know')">
         <ul class="m-0 list-disc pl-[26px] leading-[1.4]">
           <li>
             {{
@@ -456,7 +456,7 @@ async function buy() {
             {{ t("Keep it friendly. Badges must follow the hotel rules.") }}
           </li>
         </ul>
-      </OfficialHelpAside>
+      </OfficialBox>
     </template>
   </OfficialHelpColumns>
 </template>

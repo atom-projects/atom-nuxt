@@ -9,7 +9,7 @@ const { session } = useSession();
 </script>
 
 <template>
-  <OfficialHelpAside :title="t('Open tickets')">
+  <OfficialBox :title="t('Open tickets')">
     <p v-if="loading" class="m-0 leading-[1.4]">{{ t("Loading...") }}</p>
 
     <p v-else-if="!tickets.length" class="m-0 leading-[1.4]">
@@ -51,5 +51,5 @@ const { session } = useSession();
         )
       }}
     </NuxtLink>
-  </OfficialHelpAside>
+  </OfficialBox>
 </template>

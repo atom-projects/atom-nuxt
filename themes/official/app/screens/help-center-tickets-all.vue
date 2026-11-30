@@ -207,7 +207,7 @@ onMounted(async () => {
     </template>
 
     <template #aside>
-      <OfficialHelpAside :title="t('How tickets work')">
+      <OfficialBox :title="t('How tickets work')">
         <p class="m-0 leading-[1.4]">
           {{
             t(
@@ -230,7 +230,7 @@ onMounted(async () => {
         >
           {{ t("Back to the help center") }}
         </NuxtLink>
-      </OfficialHelpAside>
+      </OfficialBox>
     </template>
   </OfficialHelpColumns>
 </template>

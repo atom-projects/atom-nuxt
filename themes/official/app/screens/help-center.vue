@@ -112,7 +112,7 @@ onMounted(() =>
     <template #aside>
       <OfficialHelpOpenTickets :tickets="openTickets" :loading="loading" />
 
-      <OfficialHelpAside
+      <OfficialBox
         v-for="category in boxes"
         :key="category.id"
         :title="category.name"
@@ -131,9 +131,9 @@ onMounted(() =>
         >
           {{ category.button_text || t("Read more") }}
         </a>
-      </OfficialHelpAside>
+      </OfficialBox>
 
-      <OfficialHelpAside :title="t('Hotel rules')">
+      <OfficialBox :title="t('Hotel rules')">
         <p class="m-0 leading-[1.4]">
           {{
             t(
@@ -149,7 +149,7 @@ onMounted(() =>
         >
           {{ t("Read the hotel rules") }}
         </NuxtLink>
-      </OfficialHelpAside>
+      </OfficialBox>
     </template>
   </OfficialHelpColumns>
 </template>

@@ -118,10 +118,7 @@ onMounted(async () => {
     </template>
 
     <template #aside>
-      <OfficialHelpAside
-        v-if="creating || editing"
-        :title="t('Before you send')"
-      >
+      <OfficialBox v-if="creating || editing" :title="t('Before you send')">
         <ul class="m-0 list-disc pl-[26px] leading-[1.4]">
           <li>{{ t("Pick the topic that fits your question best.") }}</li>
           <li>
@@ -132,7 +129,7 @@ onMounted(async () => {
             {{ t("Never share your password. Staff will never ask for it.") }}
           </li>
         </ul>
-      </OfficialHelpAside>
+      </OfficialBox>
 
       <OfficialHelpOpenTickets :tickets="openTickets" :loading="!done" />
     </template>

@@ -12,8 +12,8 @@ defineProps<{ title: string }>();
       {{ title }}
     </h3>
 
-    <p class="m-0 mt-3 leading-[1.4] [&_a]:text-white">
+    <div class="mt-3 leading-[1.4] [&_a]:text-white [&>*]:m-0 [&>*+*]:mt-3">
       <slot />
-    </p>
+    </div>
   </aside>
 </template>

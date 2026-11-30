@@ -103,7 +103,7 @@ useSeoMeta({ title: () => t("Hotel rules") });
     </div>
 
     <template #aside>
-      <OfficialHelpAside :title="t('Need help?')">
+      <OfficialBox :title="t('Need help?')">
         <p class="m-0 leading-[1.4]">
           {{
             t(
@@ -118,9 +118,9 @@ useSeoMeta({ title: () => t("Hotel rules") });
         >
           {{ t("Go to the help center") }}
         </NuxtLink>
-      </OfficialHelpAside>
+      </OfficialBox>
 
-      <OfficialHelpAside :title="t('Stay safe')">
+      <OfficialBox :title="t('Stay safe')">
         <p class="m-0 leading-[1.4]">
           {{
             t(
@@ -128,7 +128,7 @@ useSeoMeta({ title: () => t("Hotel rules") });
             )
           }}
         </p>
-      </OfficialHelpAside>
+      </OfficialBox>
     </template>
   </OfficialHelpColumns>
 </template>
