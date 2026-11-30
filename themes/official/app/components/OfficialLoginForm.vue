@@ -4,8 +4,9 @@ import AppNotice from "~/components/AppNotice.vue";
 
 defineProps<{ open: boolean }>();
 
-const { t, form, captcha, loginAvatar, busy, error, fields, submit } =
-  useAuthPage(() => "login");
+const { t, form, captcha, busy, error, fields, submit } = useAuthPage(
+  () => "login",
+);
 
 const caption = "mx-auto my-[5px] block text-center text-white";
 
@@ -20,26 +21,7 @@ const input =
   >
     <AppNotice :error="error" :fields="fields" />
 
-    <div class="hidden min-[767px]:block min-[767px]:w-[270px]">
-      <div :class="caption" class="mt-2.5">{{ t("Welcome back!") }}</div>
-
-      <div class="flex h-[197px] flex-col items-center justify-end pr-[18px]">
-        <img
-          :src="loginAvatar"
-          alt=""
-          class="max-h-[160px] [image-rendering:pixelated]"
-        />
-
-        <NuxtLink
-          to="/register"
-          class="mt-3 text-sm text-white hover:text-white"
-        >
-          {{ t("Don't have an account? Join now!") }}
-        </NuxtLink>
-      </div>
-    </div>
-
-    <div class="min-[767px]:w-full min-[767px]:max-w-[256px]">
+    <div class="min-[767px]:w-[256px]">
       <div :class="caption" class="mt-2.5">
         {{ t("Use your username & password:") }}
       </div>

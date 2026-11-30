@@ -67,7 +67,7 @@ const heading =
           class="flex w-full items-center justify-end bg-[#00334c] p-2.5 min-[767px]:min-h-[412px] min-[767px]:bg-transparent min-[1199px]:pl-[620px]"
         >
           <div
-            class="relative m-auto max-w-[360px] text-center min-[767px]:mx-0 min-[767px]:w-full min-[767px]:mt-[110px] min-[767px]:mb-5 min-[767px]:min-h-[255px] min-[767px]:max-w-[580px] min-[767px]:min-w-[570px] min-[767px]:rounded-[3px] min-[767px]:bg-black/25 min-[767px]:pl-[15px]"
+            class="relative m-auto max-w-[360px] text-center min-[767px]:mx-0 min-[767px]:mt-[110px] min-[767px]:mb-5 min-[767px]:max-w-none min-[767px]:rounded-[3px] min-[767px]:bg-black/25 min-[767px]:px-[15px] min-[767px]:pb-[15px]"
           >
             <button
               type="button"
