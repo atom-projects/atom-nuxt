@@ -14,6 +14,10 @@ const id = useId();
 const masked = computed(() => attrs.type === "password");
 
 const revealed = ref(false);
+
+const type = computed(() =>
+  masked.value && revealed.value ? "text" : String(attrs.type || "text"),
+);
 </script>
 
 <template>
@@ -34,7 +38,7 @@ const revealed = ref(false);
         :id="id"
         v-model="model"
         v-bind="$attrs"
-        :type="masked && revealed ? 'text' : $attrs.type"
+        :type="type"
         :class="[officialInput, { 'pr-[35px]': masked }]"
       />
 
