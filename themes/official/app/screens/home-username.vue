@@ -293,10 +293,10 @@ const joined = computed(() =>
         </span>
 
         <div
-          class="-ml-6 min-w-0 flex-1 rounded-[3px] bg-black/50 py-1.5 pr-6 pl-9 min-[767px]:max-w-[500px]"
+          class="relative -ml-6 min-w-0 flex-1 rounded-[3px] bg-black/50 py-1.5 pr-6 pl-9 min-[767px]:max-w-[500px]"
         >
           <h1
-            class="font-ubuntu-condensed m-0 truncate text-4xl leading-[1.2] font-normal text-white normal-case [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+            class="font-ubuntu-condensed m-0 truncate pr-24 text-4xl leading-[1.2] font-normal text-white normal-case [text-shadow:0_1px_rgba(0,0,0,0.3)]"
           >
             {{ home.user.username }}
           </h1>
@@ -309,27 +309,28 @@ const joined = computed(() =>
           </p>
 
           <p
-            class="m-0 mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-sm leading-[1.4] text-white [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+            v-if="joined"
+            class="m-0 truncate text-sm leading-[1.4] text-white [text-shadow:0_1px_rgba(0,0,0,0.3)]"
           >
-            <span class="flex items-center gap-1.5">
-              <span
-                class="block size-2.5 shrink-0 rounded-full shadow-[0_0_0_2px_rgba(0,0,0,0.3)]"
-                :class="home.user.online ? 'bg-[#8eda55]' : 'bg-[#c0174e]'"
-                aria-hidden="true"
-              ></span>
-              {{ t(home.user.online ? "Online now" : "Offline") }}
-            </span>
+            {{ t("Joined :date", { date: joined }) }}
+          </p>
 
-            <span v-if="joined" class="text-[#7ecaee]">
-              {{ t("Joined :date", { date: joined }) }}
-            </span>
+          <p
+            class="absolute top-2 right-3 m-0 flex items-center gap-1.5 text-sm leading-[1.4] text-white [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+          >
+            <span
+              class="block size-2.5 shrink-0 rounded-full shadow-[0_0_0_2px_rgba(0,0,0,0.3)]"
+              :class="home.user.online ? 'bg-[#8eda55]' : 'bg-[#c0174e]'"
+              aria-hidden="true"
+            ></span>
+            {{ t(home.user.online ? "Online now" : "Offline") }}
           </p>
         </div>
       </div>
     </section>
 
     <div
-      class="mx-auto mt-6 flex max-w-[928px] flex-col items-center gap-3 [--border:#2685bc] [--empty-bg:#103960] [--empty-text:#7ecaee] [--header:#0e3955] [--muted:#7ecaee] [--panel:#0b6395] [--surface-inset:#0e3955] [--surface-muted:#103960] [--text-dim:#7ecaee] [--text-secondary:#cfe8f5] [--text-subtle:#9fc6dc] [--text:#ffffff] [&_.text-blue-500]:text-white"
+      class="mx-auto mt-6 flex max-w-[928px] flex-col items-center gap-3 [&_*]:rounded-none! [--border:#2685bc] [--empty-bg:#103960] [--empty-text:#7ecaee] [--header:#0e3955] [--muted:#7ecaee] [--panel:#0b6395] [--surface-inset:#0e3955] [--surface-muted:#103960] [--text-dim:#7ecaee] [--text-secondary:#cfe8f5] [--text-subtle:#9fc6dc] [--text:#ffffff] [&_.text-blue-500]:text-white"
     >
       <div
         v-if="owner"
