@@ -24,8 +24,8 @@ const { login } = useOfficialAppModal();
       <OfficialUserMenu v-if="session.user" />
 
       <div v-else class="ml-auto">
-        <NuxtLink
-          to="/login"
+        <a
+          href="/login"
           class="font-ubuntu-condensed inline-block rounded-[3px] border-2 border-solid border-[#267b91] bg-[#02353c] px-3 py-[5px] text-base leading-[1.4] text-white uppercase shadow-[0_1px_0_2px_rgba(0,0,0,0.3)] hover:text-white"
           @click.prevent="login = true"
         >
@@ -36,7 +36,7 @@ const { login } = useOfficialAppModal();
             ></span>
             {{ t("Login") }}
           </span>
-        </NuxtLink>
+        </a>
       </div>
     </div>
 
