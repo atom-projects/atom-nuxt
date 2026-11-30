@@ -54,7 +54,7 @@ const currencies = [
           <li
             v-for="currency in currencies"
             :key="currency.name"
-            class="flex items-center gap-1.5 bg-black/40 px-2.5 py-1 text-sm leading-[1.4] text-white"
+            class="flex items-center gap-1.5 rounded-full bg-black/40 py-1 pr-3 pl-1.5 text-sm leading-[1.4] text-white"
             :title="t(currency.label)"
           >
             <img

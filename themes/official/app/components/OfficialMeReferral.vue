@@ -11,12 +11,6 @@ const threshold = computed(() => session.user?.referral_threshold ?? 0);
 const done = computed(
   () => threshold.value - (session.user?.referrals_needed ?? threshold.value),
 );
-
-const progress = computed(() =>
-  threshold.value
-    ? Math.min(100, Math.round((done.value / threshold.value) * 100))
-    : 0,
-);
 </script>
 
 <template>
@@ -37,51 +31,54 @@ const progress = computed(() =>
     </p>
 
     <div>
-      <div class="flex justify-between text-sm leading-[1.4]">
-        <span>{{ t("Your progress") }}</span>
-        <span class="text-white"> {{ done }} / {{ threshold }} </span>
-      </div>
-      <div
-        class="mt-1 h-3 border-2 border-solid border-[#0e3955] bg-[#0e3955]"
-        role="progressbar"
-        :aria-valuenow="progress"
-        aria-valuemin="0"
-        aria-valuemax="100"
+      <p class="m-0 mb-1.5 flex justify-between text-sm leading-[1.4]">
+        <span>{{ t("Friends joined") }}</span>
+        <span class="text-white">{{ done }} / {{ threshold }}</span>
+      </p>
+
+      <ol
+        class="m-0 grid list-none gap-1.5 p-0"
+        :style="{
+          gridTemplateColumns: `repeat(${Math.max(threshold, 1)}, minmax(0, 1fr))`,
+        }"
+        :aria-label="t('Friends joined')"
       >
-        <div
-          class="h-full bg-[#ffb900]"
-          :style="{ width: `${progress}%` }"
-        ></div>
-      </div>
+        <li
+          v-for="slot in threshold"
+          :key="slot"
+          class="h-2.5 rounded-[2px]"
+          :class="slot <= done ? 'bg-[#ffb900]' : 'bg-[#0e3955]'"
+        ></li>
+      </ol>
     </div>
 
     <div>
       <label
         for="official-referral-link"
-        class="m-0 mb-1 block text-sm leading-[1.4] font-normal text-[#7ecaee]"
+        class="m-0 mb-1.5 block text-sm leading-[1.4] font-normal text-[#7ecaee]"
       >
         {{ t("Your invite link") }}
       </label>
 
-      <div
-        class="flex border-2 border-solid border-[#0e3955] bg-[#0e3955] shadow-[inset_0_2px_0_rgba(0,0,0,0.25)]"
-      >
+      <div class="flex gap-2">
         <input
           id="official-referral-link"
           ref="referralInput"
           :value="referralLink.replace(/^https?:\/\//, '')"
-          class="m-0 block min-h-0 w-full min-w-0 flex-1 truncate rounded-none border-0 bg-transparent px-3 py-2 text-sm leading-[1.4] font-normal text-white focus:ring-0 focus:outline-none"
+          :class="officialInput"
+          class="min-w-0 flex-1 truncate"
           readonly
           @focus="($event.target as HTMLInputElement).select()"
         />
 
         <button
           type="button"
-          class="m-0 flex min-h-0 shrink-0 items-center rounded-none border-0 border-l-2 border-solid border-[#8eda55] bg-[#00813e] px-4 text-sm leading-[1.4] font-normal text-white uppercase transition-none hover:bg-[#00ab54] hover:brightness-100 active:bg-[#006743] disabled:opacity-40"
+          :class="officialButton"
+          class="w-auto! shrink-0 px-4! py-0!"
           :disabled="busy"
           @click="copyReferral"
         >
-          {{ t("Copy link") }}
+          {{ t("Copy") }}
         </button>
       </div>
     </div>
