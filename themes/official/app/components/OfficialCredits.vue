@@ -7,6 +7,10 @@ const { hotel } = useOfficialBrand();
 
 const dialog = ref<HTMLDialogElement>();
 
+const open = ref(false);
+
+useOfficialScrollLock(open);
+
 const heading =
   "font-ubuntu-condensed m-0 mb-2 text-xl leading-[1.2] font-normal text-white uppercase [text-shadow:0_1px_rgba(0,0,0,0.3)]";
 
@@ -18,7 +22,10 @@ const row =
   <button
     type="button"
     class="m-0 inline cursor-pointer rounded-none border-0 bg-transparent p-0 text-left text-xs leading-[1.4] font-normal text-[#425c73] hover:text-[#a1b5c8] hover:brightness-100"
-    @click="dialog?.showModal()"
+    @click="
+      dialog?.showModal();
+      open = true;
+    "
   >
     <slot />
   </button>
@@ -28,6 +35,7 @@ const row =
     class="credits-dialog official-page font-ubuntu m-auto max-h-[85vh] w-[calc(100%-24px)] max-w-[500px] overflow-hidden rounded-[10px] border-[3px] border-solid border-[#2685bc] bg-[#006392] p-0 text-base leading-[1.4] text-[#7ecaee] shadow-[0_1px_2px_rgba(0,0,0,0.3)] backdrop:bg-[#0c3a65]/90 open:flex open:flex-col"
     :aria-label="hotel"
     @click="$event.target === dialog && dialog?.close()"
+    @close="open = false"
   >
     <h3
       class="font-ubuntu-condensed relative m-0 shrink-0 rounded-[8px] bg-[#0e3955] px-10 text-center text-2xl leading-[42px] font-normal text-white normal-case [text-shadow:0_1px_#000]"

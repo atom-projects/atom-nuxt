@@ -5,6 +5,8 @@ const open = defineModel<boolean>({ required: true });
 
 const { t } = useLocale();
 
+useOfficialScrollLock(open);
+
 function close() {
   open.value = false;
 }
