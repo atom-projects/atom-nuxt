@@ -13,8 +13,6 @@ const { api } = useApi();
 
 const { avatar } = useSession();
 
-const { artwork } = useAppConfig();
-
 const { hotel } = useOfficialBrand();
 
 const boards: Record<Board, { name: string; unit: string }> = {
@@ -59,21 +57,22 @@ function home(entry: Entry) {
   return `/home/${encodeURIComponent(entry.user.username)}`;
 }
 
+// Podium blocks in the hotel's furniture sheet: normal size on phones, double size above.
 const places = [
   {
-    accent: "border-t-[#ffb900]",
-    tag: "bg-[#ffb900] text-black",
-    stage: "h-[150px]",
+    block:
+      "h-[79px] [background-position:0_0] min-[532px]:h-[158px] min-[532px]:[background-position:0_0]",
+    tag: "bg-[#ffb900]",
   },
   {
-    accent: "border-t-[#ccd8df]",
-    tag: "bg-[#ccd8df] text-black",
-    stage: "h-[126px]",
+    block:
+      "h-[62px] [background-position:0_-79px] min-[532px]:h-[124px] min-[532px]:[background-position:0_-158px]",
+    tag: "bg-[#ccd8df]",
   },
   {
-    accent: "border-t-[#f1851b]",
-    tag: "bg-[#f1851b] text-black",
-    stage: "h-[112px]",
+    block:
+      "h-[45px] [background-position:0_-141px] min-[532px]:h-[90px] min-[532px]:[background-position:0_-282px]",
+    tag: "bg-[#f1851b]",
   },
 ];
 
@@ -110,62 +109,46 @@ useSeoMeta({ title: () => t("Leaderboards") });
       <section v-if="board" class="mt-6" :aria-label="t(boards[board].name)">
         <ol
           v-if="podium.length"
-          class="m-0 grid list-none grid-cols-3 items-end gap-2 p-0 min-[532px]:gap-3"
+          class="m-0 grid list-none grid-cols-3 items-end gap-2 p-0 min-[532px]:gap-6"
         >
           <li
             v-for="{ entry, place } in podium"
             :key="entry.user.id"
-            class="min-w-0"
+            class="flex min-w-0 flex-col items-center"
           >
             <NuxtLink
               :to="home(entry)"
-              class="block border-2 border-solid border-[#2685bc] bg-[#0b6395] text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
+              class="group flex w-full flex-col items-center text-white hover:text-white"
             >
-              <span
-                class="flex items-center justify-center gap-1.5 border-t-[3px] border-solid bg-[#0e3955] px-2 py-1.5"
-                :class="places[place]!.accent"
-              >
-                <img
-                  class="[image-rendering:pixelated]"
-                  :src="artwork.medals[place]"
-                  alt=""
-                />
-                <span
-                  class="font-ubuntu-condensed text-2xl leading-[1.2] [text-shadow:0_1px_rgba(0,0,0,0.3)]"
-                >
-                  {{ place + 1 }}
-                </span>
-              </span>
+              <OfficialFigure
+                class="relative z-10 -mb-[26px] h-[110px] w-16 min-[532px]:-mb-[38px] min-[532px]:h-[220px] min-[532px]:w-[128px]"
+                :user="entry.user"
+                wave
+              />
 
               <span
-                class="relative block bg-[#0a5a88] after:absolute after:bottom-2 after:left-1/2 after:h-2.5 after:w-10 after:-translate-x-1/2 after:rounded-[50%] after:bg-black/25 after:content-['']"
-                :class="places[place]!.stage"
+                class="block w-[60px] bg-[url(/official/habbo/podium.png)] bg-[length:60px_215px] bg-no-repeat [image-rendering:pixelated] min-[532px]:w-[120px] min-[532px]:bg-[length:120px_430px]"
+                :class="places[place]!.block"
+                aria-hidden="true"
+              ></span>
+
+              <strong
+                class="font-ubuntu-condensed mt-2 block w-full truncate text-center text-xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)] group-hover:underline"
               >
-                <OfficialFigure
-                  class="absolute bottom-3 left-1/2 z-10 -translate-x-1/2"
-                  :user="entry.user"
-                  wave
-                />
-              </span>
-
-              <span class="block px-2 pt-2 pb-3 text-center min-[532px]:px-3">
-                <strong
-                  class="font-ubuntu-condensed block truncate text-xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)]"
-                >
-                  {{ entry.user.username }}
-                </strong>
-
-                <span
-                  class="mt-1.5 block truncate px-2 py-0.5 text-sm leading-[1.4] font-bold"
-                  :class="places[place]!.tag"
-                >
-                  {{ amount(entry) }}
-                  <span class="max-[531px]:hidden">
-                    {{ t(boards[board].unit) }}
-                  </span>
-                </span>
-              </span>
+                <span class="text-[#7ecaee]">#{{ place + 1 }}</span>
+                {{ entry.user.username }}
+              </strong>
             </NuxtLink>
+
+            <span
+              class="mt-1 block max-w-full truncate rounded-full px-3 py-0.5 text-sm leading-[1.4] font-bold text-black"
+              :class="places[place]!.tag"
+            >
+              {{ amount(entry) }}
+              <span class="max-[531px]:hidden">
+                {{ t(boards[board].unit) }}
+              </span>
+            </span>
           </li>
         </ol>
 

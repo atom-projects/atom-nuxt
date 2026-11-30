@@ -20,3 +20,12 @@ fetch sprite.ddeb5dc6.png sprite.png
 fetch sprite@2x.058b42c3.png sprite@2x.png
 fetch backgrounds/hotel.c5bc8f85.png hotel.png
 fetch teaser_registration.5cc2a11b.png teaser-registration.png
+
+# The hotel's own furniture: the white podium in three heights.
+furni="${HOTEL_FURNI_URL:-https://assets.plusemu.dev/assets/furniture}"
+
+if [ ! -s "$target/podium.png" ]; then
+  curl -fsSL -o "$target/podium.nitro" "$furni/track12_ele_podium2.nitro"
+  node "$(dirname "$0")/extract-nitro-sheet.mjs" "$target/podium.nitro" "$target/podium.png"
+  rm -f "$target/podium.nitro"
+fi
