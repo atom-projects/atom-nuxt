@@ -35,7 +35,7 @@ const links = [
           </li>
         </ul>
 
-        <p class="m-0 mt-[0.75em] text-xs leading-[1.4] text-[#425c73]">
+        <div class="m-0 mt-[0.75em] text-xs leading-[1.4] text-[#425c73]">
           <OfficialCredits>
             © {{ new Date().getFullYear() }} {{ hotel }}
             {{
@@ -44,7 +44,7 @@ const links = [
               )
             }}
           </OfficialCredits>
-        </p>
+        </div>
       </div>
     </div>
   </footer>

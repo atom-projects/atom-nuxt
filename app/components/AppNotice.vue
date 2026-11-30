@@ -35,7 +35,7 @@ watch(
   <Teleport to="body" :disabled="teleport === false">
     <div
       v-if="(error && !dismissed.error) || (success && !dismissed.success)"
-      class="pointer-events-none fixed top-4 right-4 z-100 flex w-80 max-w-[calc(100vw-32px)] flex-col gap-2"
+      class="pointer-events-none fixed top-4 right-4 z-[1100] flex w-80 max-w-[calc(100vw-32px)] flex-col gap-2"
       aria-live="polite"
     >
       <template v-for="kind in ['error', 'success'] as const" :key="kind">
