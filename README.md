@@ -3,7 +3,7 @@
 
 # Atom Nuxt
 
-The Atom and Dusk themes you know, built with Nuxt.
+The Atom and Dusk themes you know, plus the Habbo-style Official theme, built with Nuxt.
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/pP6HyZedAj)
 [![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?style=flat&logo=nuxt&logoColor=white)](https://nuxt.com)
@@ -19,7 +19,7 @@ Want to work on your hotel’s frontend with Vue? Atom Nuxt brings both Atom CMS
 
 ### What’s included?
 
-- **Atom and Dusk** — both themes, with light and dark mode in Atom.
+- **Atom, Dusk and Official:** three themes, with light and dark mode in Atom and a Habbo.com-style look in Official.
 - **Community pages** — news, reactions, photos, leaderboards and applications.
 - **Player accounts** — registration, settings, referrals and two-factor authentication.
 - **Hotel features** — the shop, profile homes, support tickets and Nitro entry.
@@ -58,20 +58,32 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and you’re ready to go! Pr
 
 ## Themes
 
-Both themes live here, so fixes to shared features help both of them.
+All themes live here, so fixes to shared features help each of them.
 
 | Theme | Start development | Build |
 | --- | --- | --- |
 | Atom | `npm run dev:atom` | `npm run build:atom` |
 | Dusk | `npm run dev:dusk` | `npm run build:dusk` |
+| Official | `npm run dev:official` | `npm run build:official` |
 
 Dusk is the default for `npm run dev` and `npm run build`. You can change that with `ATOM_THEME` in `.env` or your build environment.
 
 Want to change something?
 
-- **A theme’s look:** head to `themes/atom/` or `themes/dusk/`.
+- **A theme’s look:** head to `themes/atom/`, `themes/dusk/` or `themes/official/`.
 - **A shared page or feature:** look in `app/views/`, `app/components/` and `app/composables/`.
 - **Text or artwork:** check `app/locales/` and `public/assets/`.
+
+### The Official theme
+
+Official copies the layout of Habbo.com with its own Vue and Tailwind code. It replaces a page by placing a screen named after the route in `themes/official/app/screens/`, for example `user-me.vue`. Every other page keeps the Dusk page inside the Official frame.
+
+The Habbo artwork it uses belongs to Sulake, so it is not in this repository. `npm run build:official` and `npm run assets:official` download it into `themes/official/public/official/habbo/`. If habbo.com blocks your build machine, set `HABBO_PROXY`, for example `socks5h://127.0.0.1:1080`. The podium comes from your own hotel's furniture; set `HOTEL_FURNI_URL` to your furniture folder if it is not on `assets.plusemu.dev`.
+
+Optional settings for the server:
+
+- `NUXT_PUBLIC_OFFICIAL_LOGO`: a logo image that replaces the hotel logo in this theme.
+- `NUXT_PUBLIC_OFFICIAL_LAUNCHER_DOWNLOAD`: where players download the AIR launcher. The app popup hides the download link when this is empty.
 
 Each build contains one theme. Rebuild when switching themes, and save each `.output/` separately if you’re hosting both.
 
@@ -92,7 +104,7 @@ The [deployment guide](https://github.com/DennisObject/atomcms/blob/dev/docs/hea
 
 Found a bug or have an idea? We’d love your help! Open an issue or send a pull request, and follow the [Atom CMS contribution guidelines](https://github.com/DennisObject/atomcms/blob/dev/docs/wiki/0.-Contribution-guidelines.md).
 
-Before submitting changes, check both themes:
+Before submitting changes, check every theme:
 
 ```bash
 ATOM_THEME=atom npm run typecheck
@@ -102,6 +114,10 @@ ATOM_THEME=atom npm test
 ATOM_THEME=dusk npm run typecheck
 npm run build:dusk
 ATOM_THEME=dusk npm test
+
+ATOM_THEME=official npm run typecheck
+npm run build:official
+ATOM_THEME=official npm test
 ```
 
 Give the pages you changed a try on desktop and mobile too. If you update the backend API, copy its `docs/api/schema.d.ts` into `app/types/api-schema.d.ts` before running the checks.

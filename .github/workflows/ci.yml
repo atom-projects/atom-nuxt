@@ -13,7 +13,7 @@ jobs:
     name: Nuxt ${{ matrix.theme }}
     strategy:
       matrix:
-        theme: [atom, dusk]
+        theme: [atom, dusk, official]
     env:
       ATOM_THEME: ${{ matrix.theme }}
     runs-on: ubuntu-latest
