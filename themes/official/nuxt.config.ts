@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 const screens: Record<string, string> = {
   index: "LandingScreen.vue",
   "register-referral": "RegisterScreen.vue",
+  "user-me": "HomeScreen.vue",
 };
 
 export default defineNuxtConfig({
@@ -12,6 +13,8 @@ export default defineNuxtConfig({
     public: {
       // Overrides the hotel logo, for example with a Habbo-style text logo.
       officialLogo: "",
+      // Where players download the AIR launcher. The app popup hides the link when empty.
+      officialLauncherDownload: "",
     },
   },
   hooks: {

@@ -877,6 +877,18 @@ test("avatar poses override configured defaults without duplicate query paramete
     }
   }
 
+  if (process.env.ATOM_THEME === "official") {
+    assert.ok(
+      avatars.some(
+        (url) =>
+          url.searchParams.get("size") === "m" &&
+          url.searchParams.get("headonly") === "1",
+      ),
+    );
+
+    return;
+  }
+
   assert.ok(
     avatars.some(
       (url) =>

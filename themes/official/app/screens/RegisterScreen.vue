@@ -16,6 +16,18 @@ const closed = computed(
 
 useSeoMeta({ title: () => t("Join for free!") });
 
+const { welcome } = useOfficialAppModal();
+
+async function register() {
+  welcome.value = true;
+
+  await submit();
+
+  if (error.value || Object.keys(fields.value).length) {
+    welcome.value = false;
+  }
+}
+
 const email = reactive({ local: "", domain: "" });
 
 const domainInput = ref<HTMLInputElement>();
@@ -68,7 +80,7 @@ const eyeActive = "[--sprite-2x:-198px_-183px] [--sprite:-1216px_-1192px]";
 
     <form
       class="relative m-0 block w-full gap-0 min-[532px]:w-[66%] min-[767px]:w-1/2 min-[959px]:w-[33%]"
-      @submit.prevent="submit"
+      @submit.prevent="register"
     >
       <fieldset v-if="closed" :class="box">
         <p class="m-0 px-[3px] leading-[1.4] text-white">

@@ -7,6 +7,20 @@ const { t } = useLocale();
 
 const route = useRoute();
 
+const { session } = useSession();
+
+const { open: appOpen } = useOfficialAppModal();
+
+const airEnabled = computed(() => !!session.bootstrap.clients?.air_enabled);
+
+const arrowButton =
+  "relative mt-[7px] mb-3 inline-block rounded-l-[5px] rounded-r-none border-2 border-r border-solid px-3 py-1.5 text-sm leading-[1.2] font-normal uppercase shadow-none transition-none [filter:drop-shadow(-1px_4px_0_rgba(0,0,0,0.3))] before:absolute before:-top-0.5 before:-right-[41px] before:block before:border-[20px] before:border-solid before:border-transparent before:content-[''] after:absolute after:top-0 after:-right-9 after:block after:border-[18px] after:border-solid after:border-transparent after:content-[''] active:translate-y-0.5 active:[filter:drop-shadow(-1px_2px_0_rgba(0,0,0,0.3))]";
+
+const arrowText = "relative block pr-[27px] text-right leading-[26px]";
+
+const arrowIcon =
+  "habbo-sprite absolute top-1/2 right-0 -mt-[13px] block h-[26px] w-[21px] [--sprite-2x:-232px_-461px] [--sprite:-1188px_-1084px]";
+
 const icons = {
   home: {
     idle: ["-552px -359px", "-278px -461px"],
@@ -96,6 +110,35 @@ function spriteStyle(icon: Icon, active: boolean) {
             aria-hidden="true"
           ></span>
           {{ t(link.label) }}
+        </NuxtLink>
+      </li>
+
+      <li
+        v-if="session.user"
+        class="hidden pl-1.5 text-left min-[767px]:list-item min-[767px]:pr-0"
+      >
+        <button
+          v-if="airEnabled"
+          type="button"
+          :class="arrowButton"
+          class="mr-[19px] border-[#ffea00] bg-[#ffb900] text-black before:border-l-[#ffea00] after:border-l-[#ffb900] hover:border-[#fffd70] hover:bg-[#ffd400] hover:text-black hover:brightness-100 hover:before:border-l-[#fffd70] hover:after:border-l-[#ffd400] active:border-[#ffce37] active:bg-[#f89400] active:before:border-l-[#ffce37] active:after:border-l-[#f89400]"
+          @click="appOpen = true"
+        >
+          <span :class="arrowText">
+            {{ t("Play in app") }}
+            <span :class="arrowIcon" aria-hidden="true"></span>
+          </span>
+        </button>
+
+        <NuxtLink
+          to="/game/nitro"
+          :class="arrowButton"
+          class="mr-[19px] ml-1.5 border-[#8eda55] bg-[#00813e] text-white before:border-l-[#8eda55] after:border-l-[#00813e] hover:border-[#b9f373] hover:bg-[#00ab54] hover:text-white hover:before:border-l-[#b9f373] hover:after:border-l-[#00ab54] active:border-[#5abb37] active:bg-[#006743] active:before:border-l-[#5abb37] active:after:border-l-[#006743]"
+        >
+          <span :class="arrowText">
+            {{ t("Play in browser") }}
+            <span :class="arrowIcon" aria-hidden="true"></span>
+          </span>
         </NuxtLink>
       </li>
     </ul>

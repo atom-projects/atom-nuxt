@@ -4,7 +4,7 @@ defineProps<{ title: string }>();
 
 <template>
   <div
-    class="font-ubuntu flex min-h-screen min-w-[320px] flex-col bg-[#0c3a65] text-base leading-[1.4] text-[#7ecaee] [font-synthesis:weight_style] [&_a:hover]:text-white"
+    class="official-page font-ubuntu flex min-h-screen min-w-[320px] flex-col bg-[#0c3a65] text-base leading-[1.4] text-[#7ecaee] [font-synthesis:weight_style]"
   >
     <div
       class="w-full flex-[1_0_auto] overflow-hidden bg-[linear-gradient(135deg,#15507c,#0c3a65)] bg-fixed bg-no-repeat"
@@ -12,6 +12,8 @@ defineProps<{ title: string }>();
       <slot name="header">
         <OfficialHeaderSmall />
       </slot>
+
+      <slot name="tabs" />
 
       <main class="relative mx-auto my-6 max-w-[1200px] px-3">
         <h1
@@ -25,5 +27,7 @@ defineProps<{ title: string }>();
     </div>
 
     <OfficialFooter />
+
+    <OfficialAppModal />
   </div>
 </template>

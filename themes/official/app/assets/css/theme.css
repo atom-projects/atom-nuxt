@@ -97,3 +97,10 @@
       "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif;
   }
 }
+
+@layer base {
+  /* Habbo links keep their colour on hover; Dusk's lilac hover stays on Dusk pages. */
+  .official-page a:hover {
+    color: inherit;
+  }
+}
