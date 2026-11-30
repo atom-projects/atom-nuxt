@@ -13,7 +13,7 @@ const { t } = useLocale();
 const yellow =
   "border-2 border-solid border-[#ffea00] bg-[#ffb900] text-xs leading-[1.2] font-normal text-black uppercase hover:border-[#fffd70] hover:bg-[#ffd400] hover:text-black hover:brightness-100 active:translate-y-0.5 active:border-[#ffce37] active:bg-[#f89400]";
 
-const square = `${yellow} flex min-h-0 items-center justify-center rounded-none px-1.5 py-1.5 shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] transition-none active:shadow-[0_1px_0_1px_rgba(0,0,0,0.3)] disabled:opacity-40 [&_svg]:size-[15px]`;
+const square = `${yellow} box-border flex h-[30px] min-h-0 w-[30px] items-center justify-center rounded-none p-0 shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] transition-none active:shadow-[0_1px_0_1px_rgba(0,0,0,0.3)] disabled:opacity-40 [&_svg]:size-4`;
 </script>
 
 <template>
@@ -24,7 +24,7 @@ const square = `${yellow} flex min-h-0 items-center justify-center rounded-none 
     <NuxtLink
       to="/user/me"
       :class="yellow"
-      class="relative mr-1 ml-[14px] flex items-center rounded-r-[5px] border-l px-1.5 py-[5px] leading-4 drop-shadow-[-1px_4px_0_rgba(0,0,0,0.3)] before:absolute before:-top-0.5 before:-left-[31px] before:block before:border-[15px] before:border-solid before:border-transparent before:border-r-[#ffea00] before:content-[''] after:absolute after:top-0 after:-left-[26px] after:block after:border-[13px] after:border-solid after:border-transparent after:border-r-[#ffb900] after:content-[''] hover:before:border-r-[#fffd70] hover:after:border-r-[#ffd400] active:drop-shadow-[-1px_2px_0_rgba(0,0,0,0.3)] active:before:border-r-[#ffce37] active:after:border-r-[#f89400]"
+      class="relative mr-1 ml-[14px] box-border flex h-[30px] items-center rounded-r-[5px] border-l px-1.5 py-0 leading-4 drop-shadow-[-1px_4px_0_rgba(0,0,0,0.3)] before:absolute before:-top-0.5 before:-left-[31px] before:block before:border-[15px] before:border-solid before:border-transparent before:border-r-[#ffea00] before:content-[''] after:absolute after:top-0 after:-left-[26px] after:block after:border-[13px] after:border-solid after:border-transparent after:border-r-[#ffb900] after:content-[''] hover:before:border-r-[#fffd70] hover:after:border-r-[#ffd400] active:drop-shadow-[-1px_2px_0_rgba(0,0,0,0.3)] active:before:border-r-[#ffce37] active:after:border-r-[#f89400]"
       :title="t('Back to website')"
     >
       <span
@@ -48,7 +48,7 @@ const square = `${yellow} flex min-h-0 items-center justify-center rounded-none 
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.5"
+        stroke-width="2.75"
         aria-hidden="true"
       >
         <path
@@ -81,7 +81,7 @@ const square = `${yellow} flex min-h-0 items-center justify-center rounded-none 
 
     <span
       :class="yellow"
-      class="ml-1 flex cursor-default items-center gap-1 rounded-[5px] px-1.5 py-[5px] leading-4 shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] hover:border-[#ffea00] hover:bg-[#ffb900] active:translate-y-0 active:border-[#ffea00] active:bg-[#ffb900] [&_svg]:size-3.5"
+      class="ml-1 box-border flex h-[30px] cursor-default items-center gap-1.5 rounded-[5px] px-2 py-0 leading-4 shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] hover:border-[#ffea00] hover:bg-[#ffb900] active:translate-y-0 active:border-[#ffea00] active:bg-[#ffb900] [&_svg]:size-4"
       :aria-label="`${onlineCount} ${t('online')}`"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
