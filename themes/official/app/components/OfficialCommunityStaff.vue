@@ -49,8 +49,6 @@ const {
             v-for="user in group.users"
             :key="user.id"
             :user="user"
-            :background="group.background"
-            :role="group.name"
           />
         </div>
 

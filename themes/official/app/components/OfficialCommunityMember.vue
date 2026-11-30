@@ -1,70 +1,55 @@
 <script setup lang="ts">
 import type { Data } from "~/utils/api";
 
-const props = defineProps<{
-  user: Data<"PublicUser">;
-  background?: string | null;
-  role?: string | null;
-}>();
+defineProps<{ user: Data<"PublicUser">; role?: string | null }>();
 
 const { t } = useLocale();
 
-const { safeUrl } = useApi();
-
 const { avatar } = useSession();
-
-const backgroundImage = computed(() => {
-  const image = props.background || "/assets/images/staff-bg.png";
-
-  const url = safeUrl(
-    /^https?:/.test(image) || image.startsWith("/")
-      ? image
-      : `/assets/images/${image}`,
-  );
-
-  return url ? `url('${url}')` : undefined;
-});
 </script>
 
 <template>
   <NuxtLink
     :to="`/home/${encodeURIComponent(user.username)}`"
-    class="relative flex min-h-[96px] items-center gap-3 overflow-hidden rounded-[3px] bg-[#069] bg-cover bg-center p-3 text-white shadow-[0_1px_2px_rgba(0,0,0,0.3)] [image-rendering:pixelated] hover:text-white"
-    :style="{ backgroundImage }"
+    class="flex h-[120px] min-w-0 overflow-hidden rounded-[3px] bg-[#0b6395] text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
   >
     <span
-      class="relative block size-[72px] shrink-0 overflow-hidden rounded-full border-2 border-solid border-[#267b91] bg-[#02353c] shadow-[0_1px_0_2px_rgba(0,0,0,0.3)]"
+      class="relative block w-[88px] shrink-0 bg-[#0e3955] after:absolute after:bottom-2 after:left-1/2 after:h-2.5 after:w-10 after:-translate-x-1/2 after:rounded-[50%] after:bg-black/25 after:content-['']"
     >
       <img
-        class="absolute -top-2 left-1/2 max-w-none -translate-x-1/2"
-        :src="avatar(user)"
+        class="absolute bottom-3 left-1/2 z-10 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
+        :src="avatar(user, { direction: 2, head_direction: 2, size: 'm' })"
         :alt="user.username"
       />
     </span>
 
-    <span
-      class="block min-w-0 flex-1 rounded-[3px] bg-black/60 px-3 py-1.5 leading-[1.4]"
-    >
+    <span class="flex min-w-0 flex-1 flex-col justify-center gap-1 px-3 py-2">
       <strong
-        class="font-ubuntu-condensed block truncate text-2xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+        class="font-ubuntu-condensed block truncate text-[22px] leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)]"
       >
         {{ user.username }}
       </strong>
 
-      <span class="block truncate text-sm text-[#7ecaee]">
+      <span v-if="role" class="block truncate text-sm leading-[1.4] text-white">
+        {{ role }}
+      </span>
+
+      <span
+        class="line-clamp-2 text-sm leading-[1.4] break-words"
+        :class="user.motto ? 'text-[#7ecaee]' : 'text-[#7ecaee]/60 italic'"
+      >
         {{ user.motto || t("No motto") }}
       </span>
 
       <span
-        class="mt-0.5 flex items-center gap-1.5 text-sm text-white/80 italic"
+        class="flex items-center gap-1.5 text-xs leading-[1.4] text-[#b5d9ef]"
       >
         <span
-          class="block size-2.5 shrink-0 rounded-full shadow-[0_0_0_2px_rgba(0,0,0,0.3)]"
-          :class="user.online ? 'bg-[#8eda55]' : 'bg-[#c0174e]'"
-          :aria-label="t(user.online ? 'Online' : 'Offline')"
-          role="img"
+          class="block size-2 shrink-0 rounded-full"
+          :class="user.online ? 'bg-[#8eda55]' : 'bg-[#5f7f96]'"
+          aria-hidden="true"
         ></span>
-        <span class="truncate">{{ role || t("Member") }}</span>
+        {{ t(user.online ? "Online" : "Offline") }}
       </span>
     </span>
   </NuxtLink>

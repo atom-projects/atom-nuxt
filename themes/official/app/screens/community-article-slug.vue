@@ -169,7 +169,6 @@ useSeoMeta({
           <OfficialCommunityMember
             :user="article.author"
             :role="detail.author_display?.rank_name"
-            :background="detail.author_display?.background_url"
           />
         </section>
 
