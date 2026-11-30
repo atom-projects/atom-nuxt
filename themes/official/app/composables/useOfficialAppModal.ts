@@ -4,5 +4,7 @@ export function useOfficialAppModal() {
   // Set before a signup, so the home page can greet the new player with the app popup.
   const welcome = useState("official-welcome", () => false);
 
-  return { open, welcome };
+  const login = useState("official-login-modal", () => false);
+
+  return { open, welcome, login };
 }

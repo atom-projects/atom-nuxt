@@ -4,6 +4,8 @@ const { t } = useLocale();
 const { hotel, logo } = useOfficialBrand();
 
 const { session } = useSession();
+
+const { login } = useOfficialAppModal();
 </script>
 
 <template>
@@ -23,8 +25,9 @@ const { session } = useSession();
 
       <div v-else class="ml-auto">
         <NuxtLink
-          to="/"
+          to="/login"
           class="font-ubuntu-condensed inline-block rounded-[3px] border-2 border-solid border-[#267b91] bg-[#02353c] px-3 py-[5px] text-base leading-[1.4] text-white uppercase shadow-[0_1px_0_2px_rgba(0,0,0,0.3)] hover:text-white"
+          @click.prevent="login = true"
         >
           <span class="relative pl-[23px] leading-[22px]">
             <span
@@ -38,5 +41,7 @@ const { session } = useSession();
     </div>
 
     <OfficialNavigation />
+
+    <OfficialLoginModal v-if="!session.user" />
   </header>
 </template>

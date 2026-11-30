@@ -1,11 +1,15 @@
+import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// Routes this theme restyles. Every other route keeps the Dusk page.
-const screens: Record<string, string> = {
-  index: "LandingScreen.vue",
-  "register-referral": "RegisterScreen.vue",
-  "user-me": "HomeScreen.vue",
-};
+// A screen named after a route (for example `user-me.vue`) replaces that route's page.
+// Every other route keeps its shared page inside this theme's layout.
+const screensDir = fileURLToPath(new URL("./app/screens/", import.meta.url));
+
+const screens = new Set(
+  readdirSync(screensDir)
+    .filter((file) => file.endsWith(".vue"))
+    .map((file) => file.slice(0, -4)),
+);
 
 export default defineNuxtConfig({
   extends: ["../dusk"],
@@ -20,12 +24,8 @@ export default defineNuxtConfig({
   hooks: {
     "pages:extend"(pages) {
       for (const page of pages) {
-        const screen = page.name && screens[page.name];
-
-        if (screen) {
-          page.file = fileURLToPath(
-            new URL(`./app/screens/${screen}`, import.meta.url),
-          );
+        if (page.name && screens.has(page.name)) {
+          page.file = `${screensDir}${page.name}.vue`;
         }
       }
     },

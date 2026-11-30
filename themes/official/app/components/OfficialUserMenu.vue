@@ -9,6 +9,8 @@ const { session, avatar } = useSession();
 
 const { logout } = useLogout();
 
+const { safeUrl } = useApi();
+
 const open = ref(false);
 
 const root = ref<HTMLElement>();
@@ -51,19 +53,30 @@ const icons = {
   },
 } satisfies Record<string, Icon>;
 
-const links = computed(() => [
-  {
-    label: "View my public profile",
-    path: `/home/${encodeURIComponent(username.value)}`,
-    icon: icons.profile,
-  },
-  {
-    label: "Settings",
-    path: "/user/settings/account",
-    icon: icons.settings,
-  },
-  { label: "Help", path: "/help-center", icon: icons.help },
-]);
+const links = computed(() =>
+  [
+    {
+      label: "View my public profile",
+      path: `/home/${encodeURIComponent(username.value)}`,
+      icon: icons.profile,
+    },
+    { label: "Settings", path: "/user/settings/account", icon: icons.settings },
+    { label: "Badge drawer", path: "/draw-badge", icon: icons.profile },
+    session.bootstrap.viewer?.can_generate_logo && {
+      label: "Logo generator",
+      path: "/logo-generator",
+      icon: icons.settings,
+    },
+    session.bootstrap.viewer?.can_show_housekeeping_link &&
+      safeUrl(session.bootstrap.housekeeping_url) && {
+        label: "Housekeeping",
+        path: safeUrl(session.bootstrap.housekeeping_url),
+        icon: icons.settings,
+        external: true,
+      },
+    { label: "Help", path: "/help-center", icon: icons.help },
+  ].filter((item) => !!item),
+);
 
 function iconStyle(icon: Icon) {
   return {
@@ -142,7 +155,7 @@ watch(
       class="absolute top-0 z-[200] m-0 w-full list-none overflow-hidden rounded-[10px] bg-black/90 p-0 transition-[max-height,opacity] duration-200 ease-out"
       :class="
         open
-          ? 'max-h-[240px] opacity-100 min-[532px]:max-h-[220px]'
+          ? 'max-h-[400px] opacity-100'
           : 'pointer-events-none max-h-0 opacity-0'
       "
     >
@@ -151,7 +164,7 @@ watch(
         :key="item.path"
         class="px-3 pt-px first:pt-[70px] min-[532px]:px-6"
       >
-        <NuxtLink :to="item.path" :class="link">
+        <NuxtLink :to="item.path" :external="item.external" :class="link">
           <span
             :class="[sprite, item.icon.size, item.icon.offset]"
             :style="iconStyle(item.icon)"

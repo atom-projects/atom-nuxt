@@ -8,7 +8,19 @@ const route = useRoute();
 const open = ref(false);
 
 const active = computed(
-  () => props.tabs.find((tab) => tab.path === route.path) || props.tabs[0],
+  () =>
+    props.tabs.find((tab) => tab.path === route.path) ||
+    [...props.tabs]
+      .reverse()
+      .find((tab) => route.path.startsWith(`${tab.path}/`)) ||
+    props.tabs[0],
+);
+
+watch(
+  () => route.fullPath,
+  () => {
+    open.value = false;
+  },
 );
 </script>
 

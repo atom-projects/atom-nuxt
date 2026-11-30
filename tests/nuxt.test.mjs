@@ -529,6 +529,9 @@ test("maintenance sends guests to the notice while keeping staff login reachable
 test("navigation follows authentication, emulator support and individual permission grants", async () => {
   const atom = process.env.ATOM_THEME === "atom";
 
+  // Like Habbo, the official header offers only Login to guests and keeps the rules in the help center bar.
+  const official = process.env.ATOM_THEME === "official";
+
   for (const cookie of [
     "",
     "member=Alice",
@@ -549,6 +552,10 @@ test("navigation follows authentication, emulator support and individual permiss
 
     const member = cookie.includes("member=");
 
+    // The official theme shows community links in the community bar, so only on community pages.
+    const community =
+      !official || new URL(response.url).pathname.startsWith("/community");
+
     for (const path of [
       "/community/staff",
       "/community/teams",
@@ -564,7 +571,9 @@ test("navigation follows authentication, emulator support and individual permiss
         header.includes(`href="${path}"`),
         path === "/draw-badge" || path === "/user/settings/account" || atom
           ? member
-          : true,
+          : path.startsWith("/community/")
+            ? community
+            : true,
         `${cookie}: ${path}`,
       );
     }
@@ -572,14 +581,14 @@ test("navigation follows authentication, emulator support and individual permiss
     for (const path of ["/community/photos", "/values"]) {
       assert.equal(
         header.includes(`href="${path}"`),
-        (!atom || member) && !cookie.includes("emulator=ada"),
+        (!atom || member) && !cookie.includes("emulator=ada") && community,
         `${cookie}: ${path}`,
       );
     }
 
     if (!atom) assert.equal(header.includes('href="/login"'), !member);
 
-    assert.equal(header.includes('href="/register"'), !member);
+    assert.equal(header.includes('href="/register"'), !member && !official);
 
     assert.equal(
       header.includes('href="/logo-generator"'),
@@ -598,7 +607,7 @@ test("navigation follows authentication, emulator support and individual permiss
 
     assert.equal(
       header.includes('href="/help-center/rules"'),
-      !atom || !member,
+      (!atom || !member) && !official,
     );
   }
 });

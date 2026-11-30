@@ -46,7 +46,12 @@ const icons = {
 
 const links = computed(() =>
   [
-    { label: "Home", path: "/", section: "/", icon: icons.home },
+    {
+      label: "Home",
+      path: session.user ? "/user/me" : "/",
+      section: session.user ? "/user/" : "/",
+      icon: icons.home,
+    },
     {
       label: "Community",
       path: "/community/articles",
@@ -71,7 +76,9 @@ const links = computed(() =>
     active:
       link.section === "/"
         ? route.path === "/"
-        : route.path.startsWith(link.section),
+        : route.path.startsWith(link.section) ||
+          (link.icon === icons.home &&
+            /^\/(home\/|draw-badge|logo-generator)/.test(route.path)),
   })),
 );
 

@@ -15,7 +15,7 @@ const links = [
 </script>
 
 <template>
-  <footer class="block bg-[#001726] py-3">
+  <footer class="site-footer block bg-[#001726] py-3">
     <div class="mx-auto max-w-[1200px] px-3">
       <div
         class="relative text-center min-[767px]:pt-3 min-[767px]:pr-[87px] min-[767px]:pl-3 min-[767px]:text-left"
@@ -36,12 +36,14 @@ const links = [
         </ul>
 
         <p class="m-0 mt-[0.75em] text-xs leading-[1.4] text-[#425c73]">
-          © {{ new Date().getFullYear() }} {{ hotel }}
-          {{
-            t(
-              "is a not for profit educational project & is in no way affiliated with Sulake Corporation Oy.",
-            )
-          }}
+          <OfficialCredits>
+            © {{ new Date().getFullYear() }} {{ hotel }}
+            {{
+              t(
+                "is a not for profit educational project & is in no way affiliated with Sulake Corporation Oy.",
+              )
+            }}
+          </OfficialCredits>
         </p>
       </div>
     </div>
