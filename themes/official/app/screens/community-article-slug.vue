@@ -65,12 +65,6 @@ const image = safeUrl(article.image);
 
 const info = "m-0 text-sm leading-[1.4] text-[#999] italic";
 
-const box =
-  "mt-6 overflow-hidden rounded-[3px] bg-[#0b6395] px-3 py-6 min-[532px]:px-6 min-[959px]:mt-0 min-[959px]:w-[calc(50%-12px)]";
-
-const boxTitle =
-  "font-ubuntu-condensed m-0 -mx-3 -mt-6 mb-3 bg-[#0e3955] px-3 py-1.5 text-xl leading-[1.2] font-normal text-white uppercase [text-shadow:0_1px_#000] min-[532px]:-mx-6 min-[532px]:px-6";
-
 useSeoMeta({
   title: () => article.title,
   description: () => article.short_story || t("Our most recent articles"),
@@ -85,30 +79,25 @@ useSeoMeta({
   <div class="min-[959px]:flex min-[959px]:items-start">
     <div class="w-full min-[959px]:w-[calc(100%-304px)] min-[959px]:pr-6">
       <header
-        class="relative mb-3 text-white min-[767px]:h-[300px] min-[767px]:max-w-[759px]"
+        class="relative h-[140px] max-w-[759px] overflow-hidden bg-[#0e3955] text-white shadow-[3px_3px_rgba(0,0,0,0.3)] min-[767px]:h-[190px]"
       >
-        <figure
-          class="relative m-0 mb-3 h-[200px] w-full overflow-hidden bg-[#0e3955] shadow-[3px_3px_rgba(0,0,0,0.3)] min-[767px]:absolute min-[767px]:inset-0 min-[767px]:m-0 min-[767px]:h-[300px]"
-        >
-          <img
-            v-if="image"
-            :src="image"
-            alt=""
-            class="absolute inset-0 size-full max-w-none object-cover object-right"
-          />
-          <span
-            v-if="image"
-            class="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(14,57,85,0.95),rgba(14,57,85,0.75)_40%,transparent_65%)] min-[767px]:block"
-            aria-hidden="true"
-          ></span>
-        </figure>
+        <img
+          v-if="image"
+          :src="image"
+          alt=""
+          class="absolute inset-0 size-full max-w-none object-cover object-right"
+        />
+        <span
+          class="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,57,85,0.95),rgba(14,57,85,0.7)_45%,transparent_75%)]"
+          aria-hidden="true"
+        ></span>
 
         <div
-          class="min-[767px]:relative min-[767px]:max-w-[330px] min-[767px]:p-3 min-[767px]:pb-0"
+          class="absolute inset-x-0 bottom-0 max-w-[460px] p-3 min-[767px]:px-4 min-[767px]:pb-4"
         >
           <h1
             :class="officialCommunityHeading"
-            class="text-4xl break-words min-[767px]:leading-none"
+            class="line-clamp-2 text-3xl leading-[1.05] break-words min-[767px]:text-4xl"
           >
             {{ article.title }}
           </h1>
@@ -128,16 +117,16 @@ useSeoMeta({
             </template>
           </p>
         </div>
-
-        <p
-          v-if="article.short_story"
-          class="mx-0 my-[0.75em] leading-[1.4] font-bold text-[#7ecaee] min-[767px]:relative min-[767px]:m-0 min-[767px]:max-w-[330px] min-[767px]:px-3 min-[767px]:pt-3 min-[767px]:text-sm min-[767px]:font-normal min-[767px]:text-white"
-        >
-          {{ article.short_story }}
-        </p>
       </header>
 
-      <article class="max-w-[759px] min-[767px]:px-6">
+      <p
+        v-if="article.short_story"
+        class="m-0 mt-5 max-w-[759px] text-lg leading-[1.4] text-white min-[767px]:px-6"
+      >
+        {{ article.short_story }}
+      </p>
+
+      <article class="mt-4 max-w-[759px] min-[767px]:px-6">
         <RichText
           class="leading-[1.4]! [&_:is(h2,h3)]:font-ubuntu-condensed [&_:is(h2,h3)]:font-normal [&_:is(h2,h3)]:text-white [&_:is(h2,h3)]:uppercase [&_:is(p,ul,ol,h2,h3)]:mb-3! [&_a]:text-white! [&_a]:no-underline! [&_a:hover]:underline! [&_h2]:text-2xl [&_h3]:text-xl [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-[26px] [&_strong]:text-white [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-[26px]"
           :html="article.full_story"
@@ -159,46 +148,40 @@ useSeoMeta({
           :initial="comments"
         />
       </article>
-
-      <footer
-        class="max-w-[759px] min-[959px]:mt-6 min-[959px]:flex min-[959px]:items-start min-[959px]:gap-6"
-      >
-        <section v-if="article.author" :class="box">
-          <h2 :class="boxTitle">{{ t("Written by") }}</h2>
-
-          <OfficialCommunityMember
-            :user="article.author"
-            :role="detail.author_display?.rank_name"
-          />
-        </section>
-
-        <section :class="box">
-          <h2 :class="boxTitle">{{ t("Latest news") }}</h2>
-
-          <p
-            v-for="other in others"
-            :key="other.id"
-            class="m-0 mt-1.5 leading-[1.4] first-of-type:mt-0"
-          >
-            <NuxtLink
-              :to="`/community/article/${other.slug}`"
-              class="text-white"
-            >
-              {{ other.title }}
-            </NuxtLink>
-            <span v-if="other.created_at" class="text-[#999]">
-              ({{ officialCommunityDate(other.created_at, locale) }})
-            </span>
-          </p>
-
-          <p v-if="!others.length" class="m-0 leading-[1.4]">
-            {{ t("There are no other articles yet.") }}
-          </p>
-        </section>
-      </footer>
     </div>
 
     <div class="mt-6 min-[959px]:mt-0 min-[959px]:w-[304px]">
+      <OfficialBox v-if="article.author" :title="t('Written by')">
+        <OfficialCommunityMember
+          :user="article.author"
+          :role="detail.author_display?.rank_name"
+        />
+      </OfficialBox>
+
+      <OfficialBox :title="t('Latest news')">
+        <ul v-if="others.length" class="m-0 list-none p-0">
+          <li
+            v-for="other in others"
+            :key="other.id"
+            class="border-b border-solid border-[#0e3955] py-2 first:pt-0 last:border-b-0 last:pb-0"
+          >
+            <NuxtLink
+              :to="`/community/article/${other.slug}`"
+              class="block text-white hover:text-white hover:underline"
+            >
+              {{ other.title }}
+            </NuxtLink>
+            <span v-if="other.created_at" class="text-sm text-[#9fc6dc]">
+              {{ officialCommunityDate(other.created_at, locale) }}
+            </span>
+          </li>
+        </ul>
+
+        <p v-else class="m-0 leading-[1.4]">
+          {{ t("There are no other articles yet.") }}
+        </p>
+      </OfficialBox>
+
       <OfficialBox :title="t('Safety tips')">
         {{ t("Protect yourself with awareness! Learn how to") }}
         <NuxtLink to="/help-center">
