@@ -10,17 +10,7 @@ const emit = defineEmits<{
 
 const { t } = useLocale();
 
-function updateNumber(key: "x" | "y" | "z", event: Event) {
-  emit("update", { [key]: Number((event.target as HTMLInputElement).value) });
-}
-
 const label = "m-0 grid gap-1 text-sm leading-[1.4] font-normal text-[#7ecaee]";
-
-const fields = [
-  { key: "x", label: "X position", max: 2000 },
-  { key: "y", label: "Y position", max: 2000 },
-  { key: "z", label: "Layer", max: 1000 },
-] as const;
 </script>
 
 <template>
@@ -44,19 +34,6 @@ const fields = [
     </header>
 
     <div class="flex flex-wrap items-end gap-4 p-4">
-      <label v-for="field in fields" :key="field.key" :class="label">
-        {{ t(field.label) }}
-        <input
-          :value="item[field.key]"
-          type="number"
-          min="0"
-          :max="field.max"
-          :class="officialInput"
-          class="w-28 tabular-nums"
-          @input="updateNumber(field.key, $event)"
-        />
-      </label>
-
       <label
         class="m-0 flex h-[35px] cursor-pointer items-center gap-2 text-sm leading-[1.4] font-normal text-white"
       >
