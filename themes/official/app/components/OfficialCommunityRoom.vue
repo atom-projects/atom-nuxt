@@ -4,8 +4,6 @@ import type { Data } from "~/utils/api";
 defineProps<{ users: Data<"PublicUser">[]; empty: string }>();
 
 const { t } = useLocale();
-
-const { avatar } = useSession();
 </script>
 
 <template>
@@ -42,17 +40,10 @@ const { avatar } = useSession();
           <span
             class="relative block after:absolute after:bottom-1 after:left-1/2 after:h-4 after:w-16 after:-translate-x-1/2 after:rounded-[50%] after:bg-black/30 after:content-[''] max-[531px]:after:h-2.5 max-[531px]:after:w-9"
           >
-            <img
-              class="relative z-10 block h-[220px] w-[128px] max-w-none [image-rendering:pixelated] max-[531px]:h-[110px] max-[531px]:w-16"
-              :src="
-                avatar(user, {
-                  direction: 3,
-                  head_direction: 3,
-                  size: 'l',
-                  ...(user.online ? { action: 'wav' } : {}),
-                })
-              "
-              :alt="user.username"
+            <OfficialFigure
+              class="relative z-10 block h-[220px] w-[128px] max-[531px]:h-[110px] max-[531px]:w-16"
+              :user="user"
+              :wave="user.online"
             />
           </span>
 

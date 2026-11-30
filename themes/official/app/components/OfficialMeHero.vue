@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { t } = useLocale();
 
-const { session, avatar } = useSession();
+const { session } = useSession();
 
 const { hotel } = useOfficialBrand();
 
@@ -32,17 +32,10 @@ const currencies = [
         class="relative block shrink-0 after:absolute after:bottom-1 after:left-1/2 after:h-4 after:w-16 after:-translate-x-1/2 after:rounded-[50%] after:bg-black/30 after:content-['']"
         :title="t('My home')"
       >
-        <img
-          class="relative z-10 block h-[220px] w-[128px] max-w-none [image-rendering:pixelated]"
-          :src="
-            avatar(session.user, {
-              direction: 3,
-              head_direction: 3,
-              size: 'l',
-              action: 'wav',
-            })
-          "
-          :alt="session.user.username"
+        <OfficialFigure
+          class="relative z-10 block h-[220px] w-[128px]"
+          :user="session.user"
+          wave
         />
       </NuxtLink>
 

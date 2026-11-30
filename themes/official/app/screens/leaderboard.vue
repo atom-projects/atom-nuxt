@@ -141,16 +141,10 @@ useSeoMeta({ title: () => t("Leaderboards") });
                 class="relative block bg-[#0a5a88] after:absolute after:bottom-2 after:left-1/2 after:h-2.5 after:w-10 after:-translate-x-1/2 after:rounded-[50%] after:bg-black/25 after:content-['']"
                 :class="places[place]!.stage"
               >
-                <img
-                  class="absolute bottom-3 left-1/2 z-10 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
-                  :src="
-                    avatar(entry.user, {
-                      direction: 3,
-                      head_direction: 3,
-                      action: 'wav',
-                    })
-                  "
-                  :alt="entry.user.username"
+                <OfficialFigure
+                  class="absolute bottom-3 left-1/2 z-10 -translate-x-1/2"
+                  :user="entry.user"
+                  wave
                 />
               </span>
 
