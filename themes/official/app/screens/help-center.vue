@@ -36,6 +36,8 @@ function imageUrl(image: string) {
   );
 }
 
+const expanded = reactive<Record<number, boolean>>({});
+
 useSeoMeta({ title: () => t("Help center") });
 
 onMounted(() =>
@@ -93,11 +95,7 @@ onMounted(() =>
         <a
           v-if="safeUrl(category.button_url)"
           :class="officialHelpButtons.blue"
-          class="mt-4 text-white! [text-shadow:0_1px_rgba(0,0,0,0.3)]"
-          :style="{
-            backgroundColor: category.button_color,
-            borderColor: category.button_border_color,
-          }"
+          class="mt-4"
           :href="safeUrl(category.button_url)"
         >
           {{ category.button_text || t("Read more") }}
@@ -117,16 +115,28 @@ onMounted(() =>
         :key="category.id"
         :title="category.name"
       >
-        <RichText :html="category.content" :class="officialHelpProse" />
+        <RichText
+          :id="`help-box-${category.id}`"
+          :html="category.content"
+          :class="[
+            officialHelpProse,
+            { 'line-clamp-5': !expanded[category.id] },
+          ]"
+        />
+
+        <button
+          type="button"
+          class="m-0 block min-h-0 rounded-none border-0 bg-transparent p-0 text-left text-base leading-[1.4] font-normal text-white hover:text-white hover:underline hover:brightness-100"
+          :aria-expanded="!!expanded[category.id]"
+          :aria-controls="`help-box-${category.id}`"
+          @click="expanded[category.id] = !expanded[category.id]"
+        >
+          {{ t(expanded[category.id] ? "Show less" : "Read more") }}
+        </button>
 
         <a
           v-if="safeUrl(category.button_url)"
-          :class="officialHelpButtons.blue"
-          class="w-full text-white! [text-shadow:0_1px_rgba(0,0,0,0.3)]"
-          :style="{
-            backgroundColor: category.button_color,
-            borderColor: category.button_border_color,
-          }"
+          class="block text-white hover:text-white hover:underline"
           :href="safeUrl(category.button_url)"
         >
           {{ category.button_text || t("Read more") }}

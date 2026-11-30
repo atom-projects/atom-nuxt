@@ -41,7 +41,7 @@ const { session } = useSession();
 
     <NuxtLink
       to="/help-center/tickets/all"
-      class="text-center text-white hover:text-white hover:underline"
+      class="block text-center text-white hover:text-white hover:underline"
     >
       {{
         t(
