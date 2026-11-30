@@ -32,9 +32,7 @@ onMounted(() => {
       >
         <OfficialMeHero />
 
-        <div
-          class="mt-6 grid items-start gap-6 min-[767px]:grid-cols-2 [&>*]:mb-0"
-        >
+        <div class="mt-6">
           <OfficialMeFriends />
 
           <OfficialMeReferral />

@@ -55,25 +55,35 @@ const progress = computed(() =>
       </div>
     </div>
 
-    <div class="flex gap-2">
-      <input
-        ref="referralInput"
-        :value="referralLink"
-        :aria-label="t('Your invitation link')"
-        :class="officialInput"
-        class="min-w-0 flex-1 text-sm"
-        readonly
-        @focus="($event.target as HTMLInputElement).select()"
-      />
-      <button
-        type="button"
-        :class="officialButton"
-        class="w-auto! shrink-0 px-3! py-1.5! text-sm!"
-        :disabled="busy"
-        @click="copyReferral"
+    <div>
+      <label
+        for="official-referral-link"
+        class="m-0 mb-1 block text-sm leading-[1.4] font-normal text-[#7ecaee]"
       >
-        {{ t("Copy") }}
-      </button>
+        {{ t("Your invite link") }}
+      </label>
+
+      <div
+        class="flex border-2 border-solid border-[#0e3955] bg-[#0e3955] shadow-[inset_0_2px_0_rgba(0,0,0,0.25)]"
+      >
+        <input
+          id="official-referral-link"
+          ref="referralInput"
+          :value="referralLink.replace(/^https?:\/\//, '')"
+          class="m-0 block min-h-0 w-full min-w-0 flex-1 truncate rounded-none border-0 bg-transparent px-3 py-2 text-sm leading-[1.4] font-normal text-white focus:ring-0 focus:outline-none"
+          readonly
+          @focus="($event.target as HTMLInputElement).select()"
+        />
+
+        <button
+          type="button"
+          class="m-0 flex min-h-0 shrink-0 items-center rounded-none border-0 border-l-2 border-solid border-[#8eda55] bg-[#00813e] px-4 text-sm leading-[1.4] font-normal text-white uppercase transition-none hover:bg-[#00ab54] hover:brightness-100 active:bg-[#006743] disabled:opacity-40"
+          :disabled="busy"
+          @click="copyReferral"
+        >
+          {{ t("Copy link") }}
+        </button>
+      </div>
     </div>
 
     <button
