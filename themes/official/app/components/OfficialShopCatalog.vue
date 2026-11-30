@@ -138,22 +138,39 @@ onMounted(async () => {
     </nav>
   </div>
 
-  <p class="m-0 mb-6 max-w-[760px] leading-[1.4]">
-    {{
-      t(
-        "Support :hotel and get furni, currency and more in the hotel as a thank you. Please read the",
-        { hotel },
-      )
-    }}
+  <div
+    role="note"
+    class="mb-6 flex flex-col gap-3 rounded-[3px] border-2 border-solid border-[#ffb900] bg-[#ffb900]/15 p-4 min-[767px]:flex-row min-[767px]:items-center min-[767px]:gap-4"
+  >
+    <span
+      class="font-ubuntu-condensed grid size-9 shrink-0 place-items-center rounded-full bg-[#ffb900] text-2xl leading-none text-black"
+      aria-hidden="true"
+    >
+      !
+    </span>
+
+    <div class="min-w-0 flex-1 leading-[1.4]">
+      <p class="m-0 font-bold text-white">
+        {{ t("Read the shop terms before you buy") }}
+      </p>
+      <p class="m-0 mt-0.5 text-[#cfe8f5]">
+        {{
+          t(
+            "Purchases support :hotel and give you furni and currency in the hotel as a thank you. They are not refundable.",
+            { hotel },
+          )
+        }}
+      </p>
+    </div>
+
     <button
       type="button"
-      class="inline min-h-0 rounded-none border-0 bg-transparent p-0 text-base leading-[1.4] font-normal text-white hover:brightness-100"
+      class="min-h-0 shrink-0 self-start rounded-[5px] border-2 border-solid border-[#ffea00] bg-[#ffb900] px-4 py-2 text-sm leading-[1.2] font-normal text-black uppercase shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] transition-none hover:border-[#fffd70] hover:bg-[#ffd400] hover:brightness-100 active:translate-y-0.5 active:shadow-[0_1px_0_1px_rgba(0,0,0,0.3)] min-[767px]:self-center"
       @click="termsOpen = true"
     >
-      {{ t("shop terms and conditions") }}
+      {{ t("Read the terms") }}
     </button>
-    {{ t("before you buy.") }}
-  </p>
+  </div>
 
   <OfficialShopTerms v-model="termsOpen" />
 
