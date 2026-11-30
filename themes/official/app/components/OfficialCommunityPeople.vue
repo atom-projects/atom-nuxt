@@ -16,11 +16,11 @@ const { avatar } = useSession();
     <li v-for="user in users" :key="user.id" class="min-w-0">
       <NuxtLink
         :to="`/home/${encodeURIComponent(user.username)}`"
-        class="group flex items-center gap-3 rounded-[3px] bg-[#0b6395] px-3 py-2.5 text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
+        class="group flex items-center gap-3 rounded-[3px] border border-solid border-[#2685bc]/40 bg-[#0b6395] px-3 py-2.5 text-white transition-colors duration-150 hover:border-[#53bdf9]/60 hover:bg-[#0d6ea6] hover:text-white motion-reduce:transition-none"
       >
         <span class="relative block size-[54px] shrink-0">
           <span
-            class="absolute inset-0 overflow-hidden rounded-full border-2 border-solid border-[#267b91] bg-[#02353c] shadow-[0_1px_0_2px_rgba(0,0,0,0.3)] group-hover:border-[#53bdf9]"
+            class="absolute inset-0 overflow-hidden rounded-full border-2 border-solid border-[#267b91] bg-[#02353c] group-hover:border-[#53bdf9]"
           >
             <img
               class="absolute -top-0.5 left-1/2 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
