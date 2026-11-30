@@ -59,10 +59,22 @@ function home(entry: Entry) {
   return `/home/${encodeURIComponent(entry.user.username)}`;
 }
 
-const blocks = [
-  { height: "h-[124px]", top: "border-t-[#ffb900]" },
-  { height: "h-[100px]", top: "border-t-[#ccd8df]" },
-  { height: "h-[84px]", top: "border-t-[#f1851b]" },
+const places = [
+  {
+    accent: "border-t-[#ffb900]",
+    tag: "bg-[#ffb900] text-black",
+    stage: "h-[150px]",
+  },
+  {
+    accent: "border-t-[#ccd8df]",
+    tag: "bg-[#ccd8df] text-black",
+    stage: "h-[126px]",
+  },
+  {
+    accent: "border-t-[#f1851b]",
+    tag: "bg-[#f1851b] text-black",
+    stage: "h-[112px]",
+  },
 ];
 
 useSeoMeta({ title: () => t("Leaderboards") });
@@ -98,57 +110,69 @@ useSeoMeta({ title: () => t("Leaderboards") });
       <section v-if="board" class="mt-6" :aria-label="t(boards[board].name)">
         <ol
           v-if="podium.length"
-          class="m-0 flex list-none items-end justify-center gap-1.5 p-0 min-[532px]:gap-3"
+          class="m-0 grid list-none grid-cols-3 items-end gap-2 p-0 min-[532px]:gap-3"
         >
           <li
             v-for="{ entry, place } in podium"
             :key="entry.user.id"
-            class="flex w-1/3 max-w-[200px] min-w-0 flex-col items-center text-center"
+            class="min-w-0"
           >
             <NuxtLink
               :to="home(entry)"
-              class="flex w-full min-w-0 flex-col items-center text-white hover:text-white"
+              class="block bg-[#0b6395] text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
             >
-              <img
-                class="max-w-none [image-rendering:pixelated]"
-                :class="{ 'min-[532px]:scale-110': place === 0 }"
-                :src="avatar(entry.user, { direction: place === 2 ? 4 : 2 })"
-                :alt="entry.user.username"
-              />
-
-              <strong
-                class="font-ubuntu-condensed block w-full truncate text-xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)]"
-              >
-                {{ entry.user.username }}
-              </strong>
-            </NuxtLink>
-
-            <span class="block w-full truncate text-sm leading-[1.4]">
-              {{ amount(entry) }} {{ t(boards[board].unit) }}
-            </span>
-
-            <span
-              class="mt-1.5 flex w-full flex-col items-center justify-start rounded-t-[3px] border-[3px] border-t-[6px] border-solid border-[#2685bc] bg-[#0b6395] pt-2 shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
-              :class="[blocks[place]!.height, blocks[place]!.top]"
-            >
-              <img
-                class="[image-rendering:pixelated]"
-                :src="artwork.medals[place]"
-                alt=""
-              />
               <span
-                class="font-ubuntu-condensed text-3xl leading-[1.2] text-white [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+                class="flex items-center justify-center gap-1.5 border-t-[3px] border-solid bg-[#0e3955] px-2 py-1.5"
+                :class="places[place]!.accent"
               >
-                {{ place + 1 }}
+                <img
+                  class="[image-rendering:pixelated]"
+                  :src="artwork.medals[place]"
+                  alt=""
+                />
+                <span
+                  class="font-ubuntu-condensed text-2xl leading-[1.2] [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+                >
+                  {{ place + 1 }}
+                </span>
               </span>
-            </span>
+
+              <span
+                class="relative block bg-[#0a5a88] after:absolute after:bottom-2 after:left-1/2 after:h-2.5 after:w-10 after:-translate-x-1/2 after:rounded-[50%] after:bg-black/25 after:content-['']"
+                :class="places[place]!.stage"
+              >
+                <img
+                  class="absolute bottom-3 left-1/2 z-10 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
+                  :src="avatar(entry.user, { direction: 2, head_direction: 2 })"
+                  :alt="entry.user.username"
+                />
+              </span>
+
+              <span class="block px-2 pt-2 pb-3 text-center min-[532px]:px-3">
+                <strong
+                  class="font-ubuntu-condensed block truncate text-xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)]"
+                >
+                  {{ entry.user.username }}
+                </strong>
+
+                <span
+                  class="mt-1.5 block truncate px-2 py-0.5 text-sm leading-[1.4] font-bold"
+                  :class="places[place]!.tag"
+                >
+                  {{ amount(entry) }}
+                  <span class="max-[531px]:hidden">
+                    {{ t(boards[board].unit) }}
+                  </span>
+                </span>
+              </span>
+            </NuxtLink>
           </li>
         </ol>
 
         <ol
           v-if="entries.length > 3"
           start="4"
-          class="m-0 mt-0 list-none rounded-b-[3px] bg-[#103960] p-0 px-3 min-[532px]:px-6"
+          class="m-0 mt-6 list-none rounded-[3px] bg-[#103960] p-0 px-3 min-[532px]:px-6"
         >
           <li
             v-for="(entry, index) in entries.slice(3)"
