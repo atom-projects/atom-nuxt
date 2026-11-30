@@ -81,7 +81,7 @@ useSeoMeta({
   <div class="min-[959px]:flex min-[959px]:items-start">
     <div class="w-full min-[959px]:w-[calc(100%-304px)] min-[959px]:pr-6">
       <header
-        class="relative h-[140px] max-w-[759px] overflow-hidden bg-[#0e3955] text-white shadow-[3px_3px_rgba(0,0,0,0.3)] min-[767px]:h-[190px]"
+        class="relative h-[170px] overflow-hidden bg-[#0e3955] text-white shadow-[3px_3px_rgba(0,0,0,0.3)] min-[767px]:h-[210px]"
       >
         <img
           v-if="image"
@@ -94,15 +94,20 @@ useSeoMeta({
           aria-hidden="true"
         ></span>
 
-        <div
-          class="absolute inset-x-0 bottom-0 max-w-[460px] p-3 min-[767px]:px-4 min-[767px]:pb-4"
-        >
+        <div class="absolute inset-x-0 top-0 max-w-[480px] p-4 min-[767px]:p-5">
           <h1
             :class="officialCommunityHeading"
             class="line-clamp-2 text-3xl leading-[1.05] break-words min-[767px]:text-4xl"
           >
             {{ article.title }}
           </h1>
+
+          <p
+            v-if="article.short_story"
+            class="m-0 mt-1.5 mb-2 line-clamp-2 text-sm leading-[1.4] text-white/70 min-[767px]:text-base"
+          >
+            {{ article.short_story }}
+          </p>
 
           <p :class="info">
             <time :datetime="article.created_at || undefined">
@@ -121,14 +126,7 @@ useSeoMeta({
         </div>
       </header>
 
-      <p
-        v-if="article.short_story"
-        class="m-0 mt-5 max-w-[759px] text-lg leading-[1.4] text-white min-[767px]:px-6"
-      >
-        {{ article.short_story }}
-      </p>
-
-      <article class="mt-4 max-w-[759px] min-[767px]:px-6">
+      <article class="mt-5">
         <RichText
           class="rounded-[3px] bg-[#0e3955]/75 px-5 py-5 text-[17px] leading-[1.7]! text-[#e8f3fa] min-[767px]:px-8 min-[767px]:py-7 [&_:is(h2,h3,h4)]:font-ubuntu-condensed [&_:is(h2,h3,h4)]:mt-7! [&_:is(h2,h3,h4)]:mb-2! [&_:is(h2,h3,h4)]:leading-[1.2] [&_:is(h2,h3,h4)]:font-normal [&_:is(h2,h3,h4)]:text-white [&_:is(h2,h3,h4)]:uppercase [&_:is(p,ul,ol)]:mb-4! [&_:is(p,ul,ol)]:max-w-[68ch] [&>*:first-child]:mt-0! [&>*:last-child]:mb-0! [&_a]:text-[#7ecaee]! [&_a]:underline! [&_a]:decoration-[#7ecaee]/50! [&_a]:underline-offset-2 [&_a:hover]:text-white! [&_h2]:text-[26px] [&_h3]:text-[22px] [&_h4]:text-lg [&_li]:mb-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p:empty]:hidden [&_p:has(>br:only-child)]:hidden [&_strong]:font-bold [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-6 [&_li::marker]:text-[#7ecaee]"
           :html="article.full_story"
