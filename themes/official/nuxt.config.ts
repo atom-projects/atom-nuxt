@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 // Routes this theme restyles. Every other route keeps the Dusk page.
 const screens: Record<string, string> = {
   index: "LandingScreen.vue",
+  "register-referral": "RegisterScreen.vue",
 };
 
 export default defineNuxtConfig({

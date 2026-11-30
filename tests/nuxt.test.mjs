@@ -717,7 +717,11 @@ test("both theme presentations retain the shared authentication form modes", asy
       );
     }
 
-    if (path === "/register") {
+    if (path === "/register" && process.env.ATOM_THEME === "official") {
+      assert.match(html, /I accept the/);
+
+      assert.match(html, /Done! Let&#39;s make an avatar!/);
+    } else if (path === "/register") {
       assert.match(html, /I accept the .* terms &amp; rules/);
 
       if (process.env.ATOM_THEME === "atom") {
@@ -756,7 +760,7 @@ test("both theme presentations retain the shared authentication form modes", asy
 
   assert.match(
     html,
-    /<button[^>]*disabled[^>]*>\s*(?:Register|Create account)\s*<\/button>/,
+    /<button[^>]*disabled[^>]*>\s*(?:Register|Create account|Done! Let&#39;s make an avatar!)\s*<\/button>/,
   );
 });
 

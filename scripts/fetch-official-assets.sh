@@ -19,3 +19,4 @@ fetch() {
 fetch sprite.ddeb5dc6.png sprite.png
 fetch sprite@2x.058b42c3.png sprite@2x.png
 fetch backgrounds/hotel.c5bc8f85.png hotel.png
+fetch teaser_registration.5cc2a11b.png teaser-registration.png

@@ -87,7 +87,7 @@ function spriteStyle(icon: Icon, active: boolean) {
       >
         <NuxtLink
           :to="link.path"
-          class="group font-ubuntu-condensed block text-xs uppercase hover:text-[#999] active:text-[#09c] min-[1199px]:flex min-[1199px]:items-center min-[1199px]:text-xl"
+          class="group font-ubuntu-condensed block text-xs leading-[1.4] uppercase hover:text-[#999] active:text-[#09c] min-[1199px]:flex min-[1199px]:items-center min-[1199px]:text-xl min-[1199px]:leading-[1.4]"
           :class="link.active ? 'text-[#09c]' : 'text-[#036]'"
         >
           <span
