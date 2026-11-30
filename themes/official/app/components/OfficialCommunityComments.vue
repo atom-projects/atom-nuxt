@@ -85,41 +85,56 @@ function home(username?: string) {
 
     <form
       v-if="showForm"
-      class="mb-3 block rounded-[3px] bg-[#103960] p-3 min-[532px]:p-6"
+      class="mb-6 flex items-start gap-4"
       @submit.prevent="postComment"
     >
-      <textarea
-        v-model="comment"
-        required
-        maxlength="255"
-        :class="officialInput"
-        class="max-h-[160px] min-h-[96px] resize-y"
-        :aria-label="t('Your comment')"
-        :placeholder="t('Write a comment...')"
-        @keydown.ctrl.enter.prevent="postComment"
-      ></textarea>
-
-      <div
-        class="mt-1.5 flex items-center justify-between gap-3 text-sm leading-[1.4]"
+      <span
+        class="relative block size-[50px] shrink-0 overflow-hidden rounded-full border-2 border-solid border-[#267b91] bg-[#02353c] shadow-[0_1px_0_2px_rgba(0,0,0,0.3)]"
       >
-        <span>{{ t("Tip: Press Ctrl + Enter to post quickly") }}</span>
-        <span class="shrink-0">{{ comment.length }}/255</span>
+        <img
+          class="absolute top-1/2 left-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 [image-rendering:pixelated]"
+          :src="avatar(session.user, { headonly: 1 })"
+          alt=""
+        />
+      </span>
+
+      <div class="min-w-0 flex-1">
+        <div
+          class="relative min-w-0 flex-1 border border-solid border-black bg-white px-3 py-2 text-[#1c1c1c] shadow-[0_2px_0_rgba(0,0,0,0.3)] before:absolute before:top-[18px] before:-left-[9px] before:border-y-[7px] before:border-r-[9px] before:border-l-0 before:border-solid before:border-y-transparent before:border-r-black before:content-[''] after:absolute after:top-[19px] after:-left-[7px] after:border-y-[6px] after:border-r-[8px] after:border-l-0 after:border-solid after:border-y-transparent after:border-r-white after:content-[''] p-0!"
+        >
+          <textarea
+            v-model="comment"
+            required
+            maxlength="255"
+            class="relative z-10 m-0 block max-h-[160px] min-h-[84px] w-full resize-y rounded-none border-0 bg-transparent px-3 py-2 text-base leading-[1.4] font-normal text-[#1c1c1c] placeholder:text-[#888] focus:ring-0 focus:outline-none"
+            :aria-label="t('Your comment')"
+            :placeholder="t('Write a comment...')"
+            @keydown.ctrl.enter.prevent="postComment"
+          ></textarea>
+        </div>
+
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+          <span class="flex gap-4 text-sm leading-[1.4]">
+            <span>{{ comment.length }}/255</span>
+            <span>{{ t("Ctrl + Enter posts") }}</span>
+          </span>
+
+          <button
+            :class="officialButton"
+            class="w-fit! px-4! py-2! text-sm!"
+            :disabled="busy"
+          >
+            {{ t("Post comment") }}
+          </button>
+        </div>
       </div>
-
-      <button
-        :class="officialButton"
-        class="mt-3 min-[532px]:ml-auto min-[532px]:w-fit"
-        :disabled="busy"
-      >
-        {{ t("Post comment") }}
-      </button>
     </form>
 
-    <ul class="m-0 list-none p-0">
+    <ul class="m-0 flex list-none flex-col gap-4 p-0">
       <li
         v-for="item in comments"
         :key="item.id"
-        class="flex items-start gap-3 border-b border-solid border-[#0e3955] py-3 last:border-b-0"
+        class="flex items-start gap-4"
       >
         <NuxtLink
           :to="home(item.author?.username)"
@@ -132,13 +147,18 @@ function home(username?: string) {
           />
         </NuxtLink>
 
-        <div class="min-w-0 flex-1">
-          <div class="flex items-start justify-between gap-3">
-            <p class="m-0 min-w-0 truncate leading-[1.4]">
-              <NuxtLink :to="home(item.author?.username)" class="text-white">
+        <div
+          class="relative min-w-0 flex-1 border border-solid border-black bg-white px-3 py-2 text-[#1c1c1c] shadow-[0_2px_0_rgba(0,0,0,0.3)] before:absolute before:top-[18px] before:-left-[9px] before:border-y-[7px] before:border-r-[9px] before:border-l-0 before:border-solid before:border-y-transparent before:border-r-black before:content-[''] after:absolute after:top-[19px] after:-left-[7px] after:border-y-[6px] after:border-r-[8px] after:border-l-0 after:border-solid after:border-y-transparent after:border-r-white after:content-['']"
+        >
+          <div class="flex items-baseline justify-between gap-3">
+            <p class="m-0 min-w-0 truncate text-sm leading-[1.4]">
+              <NuxtLink
+                :to="home(item.author?.username)"
+                class="font-bold text-[#1c1c1c] hover:text-[#1c1c1c] hover:underline"
+              >
                 {{ item.author?.username }}
               </NuxtLink>
-              <span class="ml-1.5 text-sm text-[#999] italic">
+              <span class="ml-1.5 text-[#777]">
                 {{ relativeDate(item.created_at, locale) }}
               </span>
             </p>
@@ -146,7 +166,7 @@ function home(username?: string) {
             <button
               v-if="item.can_delete"
               type="button"
-              class="min-h-0 shrink-0 rounded-[5px] border-2 border-solid border-[#f37387] bg-[#c0174e] px-2 py-0.5 text-xs leading-[1.2] font-normal text-white uppercase shadow-[0_3px_0_1px_rgba(0,0,0,0.3)] hover:border-[#ff9598] hover:bg-[#f9586d] hover:brightness-100 active:translate-y-0.5 active:bg-[#820022] active:shadow-[0_1px_0_1px_rgba(0,0,0,0.3)] disabled:opacity-40"
+              class="m-0 min-h-0 shrink-0 rounded-none border-0 bg-transparent p-0 text-xs leading-[1.4] font-normal text-[#777] hover:text-[#c0174e] hover:underline hover:brightness-100 disabled:opacity-40"
               :aria-label="t('Delete comment')"
               :disabled="busy"
               @click="removeComment(item.id)"
@@ -155,9 +175,7 @@ function home(username?: string) {
             </button>
           </div>
 
-          <p
-            class="m-0 mt-1 leading-[1.4] break-words whitespace-pre-wrap text-white"
-          >
+          <p class="m-0 mt-0.5 leading-[1.4] break-words whitespace-pre-wrap">
             {{ item.comment }}
           </p>
         </div>
