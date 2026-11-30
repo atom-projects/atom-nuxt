@@ -8,6 +8,12 @@ const screens: Record<string, string> = {
 
 export default defineNuxtConfig({
   extends: ["../dusk"],
+  runtimeConfig: {
+    public: {
+      // Overrides the hotel logo, for example with a Habbo-style text logo.
+      officialLogo: "",
+    },
+  },
   hooks: {
     "pages:extend"(pages) {
       for (const page of pages) {

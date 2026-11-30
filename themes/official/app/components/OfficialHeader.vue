@@ -1,17 +1,9 @@
 <script setup lang="ts">
 const { t } = useLocale();
 
-const { session } = useSession();
-
-const { safeUrl } = useApi();
+const { hotel, logo } = useOfficialBrand();
 
 const loginOpen = ref(false);
-
-const hotel = computed(() => session.bootstrap.hotel_name || "Atom Hotel");
-
-const logo = computed(
-  () => safeUrl(session.bootstrap.assets?.logo) || "/assets/images/logo.png",
-);
 
 const heading =
   "m-0 font-ubuntu-condensed font-normal leading-[1.2] text-white uppercase [text-shadow:0_1px_rgba(0,0,0,0.3)]";
@@ -30,7 +22,11 @@ const heading =
             to="/"
             class="mx-auto flex h-[73px] w-[197px] min-w-[203px] items-center justify-center"
           >
-            <img :src="logo" :alt="hotel" class="max-h-[73px]" />
+            <img
+              :src="logo"
+              :alt="hotel"
+              class="max-h-[73px] [image-rendering:pixelated]"
+            />
           </NuxtLink>
 
           <h2

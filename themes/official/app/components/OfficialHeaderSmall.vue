@@ -1,15 +1,7 @@
 <script setup lang="ts">
 const { t } = useLocale();
 
-const { session } = useSession();
-
-const { safeUrl } = useApi();
-
-const hotel = computed(() => session.bootstrap.hotel_name || "Atom Hotel");
-
-const logo = computed(
-  () => safeUrl(session.bootstrap.assets?.logo) || "/assets/images/logo.png",
-);
+const { hotel, logo } = useOfficialBrand();
 </script>
 
 <template>
@@ -21,7 +13,7 @@ const logo = computed(
         <img
           :src="logo"
           :alt="hotel"
-          class="max-h-[46px] min-[767px]:max-h-[73px]"
+          class="max-h-[46px] [image-rendering:pixelated] min-[767px]:max-h-[73px]"
         />
       </NuxtLink>
 
