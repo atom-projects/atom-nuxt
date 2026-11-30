@@ -95,7 +95,7 @@ const navLink =
         <OfficialShopBox :title="t('Value')">
           <div class="flex flex-col items-center gap-3 pt-3">
             <span
-              class="flex size-[120px] items-center justify-center rounded-[15px] border-4 border-solid border-[#ffdfb5] bg-[#0b4f7c] shadow-[0_5px_rgba(0,0,0,0.3)]"
+              class="flex size-[120px] items-center justify-center bg-[#0e3955] shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
             >
               <img
                 v-if="safeUrl(value.icon)"
@@ -160,7 +160,7 @@ const navLink =
               </span>
 
               <span
-                class="flex shrink-0 items-center gap-1.5 rounded-full bg-[#ffb900] py-0.5 pr-3 pl-1.5 text-sm leading-[1.4] text-[#5c3900]"
+                class="flex shrink-0 items-center gap-1.5 bg-[#ffb900] py-0.5 pr-3 pl-1.5 text-sm leading-[1.4] text-black"
               >
                 <img
                   class="h-3.5 w-auto [image-rendering:pixelated]"

@@ -125,7 +125,7 @@ onMounted(() => run(load));
               <dt>{{ t("Status") }}</dt>
               <dd>
                 <strong
-                  class="inline-block rounded-full px-3 py-0.5 text-sm leading-[1.4] font-bold"
+                  class="inline-block px-3 py-0.5 text-sm leading-[1.4] font-bold"
                   :class="statusPill"
                 >
                   {{ order.status }}

@@ -13,7 +13,7 @@ const { safeUrl } = useApi();
     class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[#0e3955] py-3 last:border-b-0"
   >
     <span
-      class="flex size-[58px] shrink-0 items-center justify-center rounded-[9px] border-[3px] border-solid border-[#ffdfb5] bg-[#0b4f7c] shadow-[0_3px_rgba(0,0,0,0.3)]"
+      class="flex size-[58px] shrink-0 items-center justify-center bg-[#0e3955] shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
     >
       <img
         v-if="safeUrl(item.icon)"

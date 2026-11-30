@@ -23,7 +23,7 @@ const currency = computed(() => {
 <template>
   <span class="flex flex-wrap items-center gap-2 text-sm leading-[1.4]">
     <span
-      class="flex items-center gap-1.5 rounded-full bg-[#ffb900] py-0.5 pr-3 pl-1.5 text-[#5c3900]"
+      class="flex items-center gap-1.5 bg-[#ffb900] py-0.5 pr-3 pl-1.5 text-black"
     >
       <img
         class="size-4 object-contain [image-rendering:pixelated]"
@@ -34,7 +34,7 @@ const currency = computed(() => {
     </span>
 
     <span
-      class="flex items-center gap-1.5 rounded-full bg-[#0e3955] py-0.5 pr-3 text-white"
+      class="flex items-center gap-1.5 bg-[#0e3955] py-0.5 pr-3 text-white"
       :class="currency.icon ? 'pl-1.5' : 'pl-3'"
     >
       <img

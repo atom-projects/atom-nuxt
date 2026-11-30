@@ -128,7 +128,7 @@ defineExpose({ open });
     <div class="px-3 leading-[1.4]">
       <div class="flex items-center gap-4">
         <div
-          class="flex size-[106px] shrink-0 items-center justify-center rounded-[11px] border-4 border-solid border-[#ffdfb5] bg-[#0b4f7c]"
+          class="flex size-[106px] shrink-0 items-center justify-center bg-[#0e3955] shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
         >
           <img
             v-if="safeUrl(selected.image)"

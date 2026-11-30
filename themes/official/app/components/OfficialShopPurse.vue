@@ -128,7 +128,7 @@ async function topup() {
         </button>
       </form>
 
-      <p v-else class="m-0 mt-3 text-sm leading-[1.4] text-[#ffdfb5]">
+      <p v-else class="m-0 mt-3 text-sm leading-[1.4] text-[#7ecaee]">
         {{ t("Please setup the paypal credentials to allow for top ups") }}
       </p>
     </div>
