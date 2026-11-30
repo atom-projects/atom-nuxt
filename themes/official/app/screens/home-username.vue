@@ -2,7 +2,6 @@
 import { onBeforeRouteLeave } from "vue-router";
 import type { Data } from "~/utils/api";
 import HomeBag from "~/components/home/HomeBag.vue";
-import HomeItemEditor from "~/components/home/HomeItemEditor.vue";
 import HomePurchaseDialog from "~/components/home/HomePurchaseDialog.vue";
 import HomeStage from "~/components/home/HomeStage.vue";
 
@@ -330,11 +329,11 @@ const joined = computed(() =>
     </section>
 
     <div
-      class="mx-auto mt-6 flex max-w-[928px] flex-col items-center gap-3 [&_*]:rounded-none! [--border:#2685bc] [--empty-bg:#103960] [--empty-text:#7ecaee] [--header:#0e3955] [--muted:#7ecaee] [--panel:#0b6395] [--surface-inset:#0e3955] [--surface-muted:#103960] [--text-dim:#7ecaee] [--text-secondary:#cfe8f5] [--text-subtle:#9fc6dc] [--text:#ffffff] [&_.text-blue-500]:text-white"
+      class="mx-auto mt-6 flex max-w-[928px] flex-col items-center gap-3 [&_*:not(section>button)]:rounded-none! [&_section>button]:-top-2.5! [&_section>button]:-right-2.5! [&_section>button]:size-6! [&_section>button]:rounded-full! [&_section>button]:border-2! [&_section>button]:border-solid! [&_section>button]:border-white! [&_section>button]:bg-[#c0174e]! [&_section>button]:text-sm! [&_section>button]:leading-none! [&_section>button]:shadow-[0_2px_0_rgba(0,0,0,0.35)]! [&_section>button:hover]:bg-[#e2407e]! [--border:#2685bc] [--empty-bg:#103960] [--empty-text:#7ecaee] [--header:#0e3955] [--muted:#7ecaee] [--panel:#0b6395] [--surface-inset:#0e3955] [--surface-muted:#103960] [--text-dim:#7ecaee] [--text-secondary:#cfe8f5] [--text-subtle:#9fc6dc] [--text:#ffffff] [&_.text-blue-500]:text-white"
     >
       <div
         v-if="owner"
-        class="flex w-full flex-wrap items-center justify-center gap-3 rounded-[3px] bg-[#103960] p-3"
+        class="flex w-full flex-wrap items-center justify-end gap-3"
       >
         <button
           v-if="!editing"
@@ -409,20 +408,12 @@ const joined = computed(() =>
         </div>
       </div>
 
-      <details
+      <OfficialCommunityItemEditor
         v-if="editing && selectedItem"
-        class="w-full text-sm leading-[1.4]"
-      >
-        <summary class="cursor-pointer text-white">
-          {{ t("Selected item") }}
-        </summary>
-
-        <HomeItemEditor
-          :item="selectedItem"
-          @update="updateSelected"
-          @remove="remove(selectedItem!)"
-        />
-      </details>
+        :item="selectedItem"
+        @update="updateSelected"
+        @remove="remove(selectedItem!)"
+      />
 
       <div
         class="w-full overflow-x-auto rounded-[3px] shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
