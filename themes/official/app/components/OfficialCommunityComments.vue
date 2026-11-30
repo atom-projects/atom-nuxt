@@ -100,13 +100,13 @@ function home(username?: string) {
 
       <div class="min-w-0 flex-1">
         <div
-          class="relative min-w-0 flex-1 border border-solid border-black bg-white px-3 py-2 text-[#1c1c1c] shadow-[0_2px_0_rgba(0,0,0,0.3)] before:absolute before:top-[18px] before:-left-[9px] before:border-y-[7px] before:border-r-[9px] before:border-l-0 before:border-solid before:border-y-transparent before:border-r-black before:content-[''] after:absolute after:top-[19px] after:-left-[7px] after:border-y-[6px] after:border-r-[8px] after:border-l-0 after:border-solid after:border-y-transparent after:border-r-white after:content-[''] p-0!"
+          class="relative min-w-0 flex-1 border border-solid border-[#2685bc] bg-[#0b6395] px-3 py-2 text-white shadow-[0_2px_0_rgba(0,0,0,0.3)] before:absolute before:top-[18px] before:-left-[9px] before:border-y-[7px] before:border-r-[9px] before:border-l-0 before:border-solid before:border-y-transparent before:border-r-[#2685bc] before:content-[''] after:absolute after:top-[19px] after:-left-[7px] after:border-y-[6px] after:border-r-[8px] after:border-l-0 after:border-solid after:border-y-transparent after:border-r-[#0b6395] after:content-[''] p-0!"
         >
           <textarea
             v-model="comment"
             required
             maxlength="255"
-            class="relative z-10 m-0 block max-h-[160px] min-h-[84px] w-full resize-y rounded-none border-0 bg-transparent px-3 py-2 text-base leading-[1.4] font-normal text-[#1c1c1c] placeholder:text-[#888] focus:ring-0 focus:outline-none"
+            class="relative z-10 m-0 block max-h-[160px] min-h-[84px] w-full resize-y rounded-none border-0 bg-transparent px-3 py-2 text-base leading-[1.4] font-normal text-white placeholder:text-[#9fc6dc] focus:ring-0 focus:outline-none"
             :aria-label="t('Your comment')"
             :placeholder="t('Write a comment...')"
             @keydown.ctrl.enter.prevent="postComment"
@@ -148,17 +148,17 @@ function home(username?: string) {
         </NuxtLink>
 
         <div
-          class="relative min-w-0 flex-1 border border-solid border-black bg-white px-3 py-2 text-[#1c1c1c] shadow-[0_2px_0_rgba(0,0,0,0.3)] before:absolute before:top-[18px] before:-left-[9px] before:border-y-[7px] before:border-r-[9px] before:border-l-0 before:border-solid before:border-y-transparent before:border-r-black before:content-[''] after:absolute after:top-[19px] after:-left-[7px] after:border-y-[6px] after:border-r-[8px] after:border-l-0 after:border-solid after:border-y-transparent after:border-r-white after:content-['']"
+          class="relative min-w-0 flex-1 border border-solid border-[#2685bc] bg-[#0b6395] px-3 py-2 text-white shadow-[0_2px_0_rgba(0,0,0,0.3)] before:absolute before:top-[18px] before:-left-[9px] before:border-y-[7px] before:border-r-[9px] before:border-l-0 before:border-solid before:border-y-transparent before:border-r-[#2685bc] before:content-[''] after:absolute after:top-[19px] after:-left-[7px] after:border-y-[6px] after:border-r-[8px] after:border-l-0 after:border-solid after:border-y-transparent after:border-r-[#0b6395] after:content-['']"
         >
           <div class="flex items-baseline justify-between gap-3">
             <p class="m-0 min-w-0 truncate text-sm leading-[1.4]">
               <NuxtLink
                 :to="home(item.author?.username)"
-                class="font-bold text-[#1c1c1c] hover:text-[#1c1c1c] hover:underline"
+                class="font-bold text-white hover:text-white hover:underline"
               >
                 {{ item.author?.username }}
               </NuxtLink>
-              <span class="ml-1.5 text-[#777]">
+              <span class="ml-1.5 text-[#9fc6dc]">
                 {{ relativeDate(item.created_at, locale) }}
               </span>
             </p>
@@ -166,7 +166,7 @@ function home(username?: string) {
             <button
               v-if="item.can_delete"
               type="button"
-              class="m-0 min-h-0 shrink-0 rounded-none border-0 bg-transparent p-0 text-xs leading-[1.4] font-normal text-[#777] hover:text-[#c0174e] hover:underline hover:brightness-100 disabled:opacity-40"
+              class="m-0 min-h-0 shrink-0 rounded-none border-0 bg-transparent p-0 text-xs leading-[1.4] font-normal text-[#9fc6dc] hover:text-[#ff9598] hover:underline hover:brightness-100 disabled:opacity-40"
               :aria-label="t('Delete comment')"
               :disabled="busy"
               @click="removeComment(item.id)"
