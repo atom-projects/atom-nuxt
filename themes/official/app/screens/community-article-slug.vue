@@ -13,6 +13,8 @@ type ArticleResponse = Envelope<Data<"Article">> & {
 
 const { t, locale } = useLocale();
 
+const { avatar } = useSession();
+
 const { api, mediaUrl, safeUrl } = useApi();
 
 const route = useRoute();
@@ -152,10 +154,52 @@ useSeoMeta({
 
     <div class="mt-6 min-[959px]:mt-0 min-[959px]:w-[304px]">
       <OfficialBox v-if="article.author" :title="t('Written by')">
-        <OfficialCommunityMember
-          :user="article.author"
-          :role="detail.author_display?.rank_name"
-        />
+        <NuxtLink
+          :to="`/home/${encodeURIComponent(article.author.username)}`"
+          class="group flex items-center gap-3 text-white hover:text-white"
+        >
+          <span class="relative block size-[54px] shrink-0">
+            <span
+              class="absolute inset-0 overflow-hidden rounded-full border-2 border-solid border-[#267b91] bg-[#02353c] group-hover:border-[#53bdf9]"
+            >
+              <img
+                class="absolute -top-0.5 left-1/2 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
+                :src="
+                  avatar(article.author, {
+                    headonly: 1,
+                    size: 'm',
+                    direction: 2,
+                    head_direction: 2,
+                  })
+                "
+                :alt="article.author.username"
+              />
+            </span>
+            <span
+              class="absolute right-0 bottom-0 block size-3 rounded-full border-2 border-solid border-[#0b6395]"
+              :class="article.author.online ? 'bg-[#8eda55]' : 'bg-[#8a9aa6]'"
+              :aria-label="t(article.author.online ? 'Online' : 'Offline')"
+              role="img"
+            ></span>
+          </span>
+
+          <span class="min-w-0">
+            <strong
+              class="font-ubuntu-condensed block truncate text-xl leading-[1.2] font-normal group-hover:underline"
+            >
+              {{ article.author.username }}
+            </strong>
+            <span
+              v-if="detail.author_display?.rank_name"
+              class="block truncate text-sm leading-[1.4] text-white"
+            >
+              {{ detail.author_display.rank_name }}
+            </span>
+            <span class="block truncate text-sm leading-[1.4] text-[#7ecaee]">
+              {{ article.author.motto || t("No motto") }}
+            </span>
+          </span>
+        </NuxtLink>
       </OfficialBox>
 
       <OfficialBox :title="t('Latest news')">
