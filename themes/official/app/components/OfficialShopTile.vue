@@ -36,7 +36,7 @@ const image = computed(() => safeUrl(props.item.image));
 
       <span
         v-if="item.stock !== null"
-        class="absolute top-2 left-2 bg-[#ffb900] px-2 py-0.5 text-xs leading-[1.4] text-black"
+        class="absolute top-2 left-2 flex h-6 items-center bg-[#ffb900] px-2 text-xs leading-none text-black"
       >
         {{ t(":stock remaining", { stock: item.stock }) }}
       </span>
