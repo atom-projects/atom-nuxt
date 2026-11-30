@@ -8,5 +8,5 @@ dist/
 .env.*
 !.env.example
 
-# Official theme artwork, downloaded by scripts/fetch-official-assets.sh
+# Official theme artwork; it is third-party and stays out of git.
 themes/official/public/official/art/

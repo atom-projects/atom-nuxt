@@ -78,7 +78,7 @@ Want to change something?
 
 Official gives the site a classic hotel look with its own Vue and Tailwind code. It replaces a page by placing a screen named after the route in `themes/official/app/screens/`, for example `user-me.vue`. Every other page keeps the Dusk page inside the Official frame.
 
-Some of its artwork comes from a third party, so it is not in this repository. `npm run build:official` and `npm run assets:official` download it into `themes/official/public/official/art/` from the folder in `OFFICIAL_ARTWORK_URL`; without that setting the build continues without the artwork. Set `ARTWORK_PROXY`, for example `socks5h://127.0.0.1:1080`, if that host blocks your build machine. The podium comes from your own hotel's furniture; set `HOTEL_FURNI_URL` to your furniture folder if it is not on `assets.plusemu.dev`.
+Some of its artwork comes from a third party, so it is not in this repository. Place these images in `themes/official/public/official/art/` before you build: `sprite.png`, `sprite@2x.png`, `hotel.png`, `teaser-registration.png` and `podium.png`. Without them the theme still works, but those pictures stay empty.
 
 Optional settings for the server:
 
