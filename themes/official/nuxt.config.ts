@@ -22,7 +22,7 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      // Overrides the hotel logo, for example with a Habbo-style text logo.
+      // Overrides the hotel logo in this theme, for example with a pixel text logo.
       officialLogo: "",
       // Where players download the AIR launcher. The app popup hides the link when empty.
       officialLauncherDownload: "",

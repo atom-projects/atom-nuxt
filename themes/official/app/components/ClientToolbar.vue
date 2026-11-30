@@ -28,7 +28,7 @@ const square = `${yellow} box-border flex h-[30px] min-h-0 w-[30px] items-center
       :title="t('Back to website')"
     >
       <span
-        class="habbo-sprite block size-4 [--sprite-2x:-398px_-508px] [--sprite:-489px_-612px]"
+        class="official-sprite block size-4 [--sprite-2x:-398px_-508px] [--sprite:-489px_-612px]"
         aria-hidden="true"
       ></span>
       <span class="pl-1.5">{{ t("Web") }}</span>
@@ -69,7 +69,7 @@ const square = `${yellow} box-border flex h-[30px] min-h-0 w-[30px] items-center
       @click="emit('fullscreen')"
     >
       <span
-        class="habbo-sprite block h-3.5 w-[15px]"
+        class="official-sprite block h-3.5 w-[15px]"
         :class="
           fullscreen
             ? '[--sprite-2x:-431px_-508px] [--sprite:-524px_-612px]'

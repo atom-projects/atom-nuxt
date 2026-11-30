@@ -536,7 +536,7 @@ test("maintenance sends guests to the notice while keeping staff login reachable
 test("navigation follows authentication, emulator support and individual permission grants", async () => {
   const atom = process.env.ATOM_THEME === "atom";
 
-  // Like Habbo, the official header offers only Login to guests and keeps the rules in the help center bar.
+  // The official header offers only Login to guests and keeps the rules in the help center bar.
   const official = process.env.ATOM_THEME === "official";
 
   for (const cookie of [

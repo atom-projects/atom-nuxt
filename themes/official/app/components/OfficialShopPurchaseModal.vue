@@ -139,7 +139,7 @@ defineExpose({ open });
 
           <span
             v-else
-            class="habbo-sprite block size-[98px] [image-rendering:pixelated]"
+            class="official-sprite block size-[98px] [image-rendering:pixelated]"
             :class="officialShopCoinPile(selected.price.amount_minor)"
             aria-hidden="true"
           ></span>

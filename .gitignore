@@ -8,5 +8,5 @@ dist/
 .env.*
 !.env.example
 
-# Habbo artwork, downloaded by scripts/fetch-official-assets.sh
-themes/official/public/official/habbo/
+# Official theme artwork, downloaded by scripts/fetch-official-assets.sh
+themes/official/public/official/art/

@@ -62,7 +62,7 @@ const label =
 const text = "m-0 mt-3 px-[3px] leading-[1.4]";
 
 const eye =
-  "habbo-sprite absolute top-[12.1px] right-3 m-0 block h-[11px] min-h-0 w-[19px] cursor-pointer rounded-none border-0 bg-transparent p-0 hover:brightness-100";
+  "official-sprite absolute top-[12.1px] right-3 m-0 block h-[11px] min-h-0 w-[19px] cursor-pointer rounded-none border-0 bg-transparent p-0 hover:brightness-100";
 
 const eyeIdle = "[--sprite-2x:-218px_-183px] [--sprite:-1237px_-1192px]";
 
@@ -72,7 +72,7 @@ const eyeActive = "[--sprite-2x:-198px_-183px] [--sprite:-1216px_-1192px]";
 <template>
   <OfficialPage :title="t('Join for free!')">
     <div
-      class="pointer-events-none absolute top-0 right-3 hidden h-[465px] w-[546px] bg-[url(/official/habbo/teaser-registration.png)] [image-rendering:pixelated] min-[959px]:block"
+      class="pointer-events-none absolute top-0 right-3 hidden h-[465px] w-[546px] bg-[url(/official/art/teaser-registration.png)] [image-rendering:pixelated] min-[959px]:block"
       aria-hidden="true"
     ></div>
 

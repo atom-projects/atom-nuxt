@@ -91,7 +91,7 @@ const link =
   "group font-ubuntu-condensed relative block w-full rounded-none border-0 bg-transparent py-1.5 pr-0 pl-6 text-left text-base leading-[22px] font-normal text-white uppercase hover:text-[#999] hover:brightness-100 active:text-[#09c]";
 
 const sprite =
-  "habbo-sprite absolute top-1/2 left-0 block [--sprite-2x:var(--icon-2x)] [--sprite:var(--icon)] group-hover:[--sprite-2x:var(--icon-hover-2x)] group-hover:[--sprite:var(--icon-hover)]";
+  "official-sprite absolute top-1/2 left-0 block [--sprite-2x:var(--icon-2x)] [--sprite:var(--icon)] group-hover:[--sprite-2x:var(--icon-hover-2x)] group-hover:[--sprite:var(--icon-hover)]";
 
 function closeOutside(event: MouseEvent) {
   if (!root.value?.contains(event.target as Node)) {
@@ -131,7 +131,7 @@ watch(
             class="relative block truncate pl-6 text-right leading-[22px] normal-case"
           >
             <span
-              class="habbo-sprite absolute top-1/2 left-0 -mt-[9px] block size-[18px] transition-transform duration-300 [--sprite-2x:-431px_-297px] [--sprite:-212px_-612px]"
+              class="official-sprite absolute top-1/2 left-0 -mt-[9px] block size-[18px] transition-transform duration-300 [--sprite-2x:-431px_-297px] [--sprite:-212px_-612px]"
               :class="{ 'rotate-180': open }"
               aria-hidden="true"
             ></span>

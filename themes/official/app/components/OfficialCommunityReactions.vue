@@ -167,7 +167,7 @@ const chip =
 
     <button
       type="button"
-      class="habbo-sprite absolute top-[11px] right-3 block size-5 min-h-0 rounded-none border-0 bg-transparent p-0 hover:brightness-100 [--sprite-2x:-152px_-508px] [--sprite:-762px_-588px]"
+      class="official-sprite absolute top-[11px] right-3 block size-5 min-h-0 rounded-none border-0 bg-transparent p-0 hover:brightness-100 [--sprite-2x:-152px_-508px] [--sprite:-762px_-588px]"
       :aria-label="t('Close')"
       @click="dialog?.close()"
     ></button>

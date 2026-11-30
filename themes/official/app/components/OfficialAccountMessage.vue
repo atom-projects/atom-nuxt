@@ -27,7 +27,7 @@ const icons: Record<Icon, string> = {
       ></span>
 
       <span
-        class="habbo-sprite absolute block"
+        class="official-sprite absolute block"
         :class="icons[icon]"
         aria-hidden="true"
       ></span>

@@ -108,7 +108,7 @@ onMounted(() => run(load));
       <OfficialShopBox v-if="order" :title="t('Your PayPal payment')">
         <div class="flex flex-col gap-6 pt-3 min-[532px]:flex-row">
           <span
-            class="habbo-sprite block size-[98px] shrink-0 self-center [image-rendering:pixelated] min-[532px]:self-start [--sprite:-1216px_-938px] [--sprite-2x:-99px_-316px]"
+            class="official-sprite block size-[98px] shrink-0 self-center [image-rendering:pixelated] min-[532px]:self-start [--sprite:-1216px_-938px] [--sprite-2x:-99px_-316px]"
             aria-hidden="true"
           ></span>
 

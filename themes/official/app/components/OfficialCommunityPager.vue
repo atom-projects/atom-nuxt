@@ -20,7 +20,7 @@ const link =
       @click="emit('go', page - 1)"
     >
       <span
-        class="habbo-sprite absolute top-1/2 left-0 -mt-[11px] block h-[22px] w-4 [--sprite-2x:-590px_-415px] [--sprite:-378px_-286px]"
+        class="official-sprite absolute top-1/2 left-0 -mt-[11px] block h-[22px] w-4 [--sprite-2x:-590px_-415px] [--sprite:-378px_-286px]"
         aria-hidden="true"
       ></span>
       {{ t("Newer") }}
@@ -36,7 +36,7 @@ const link =
     >
       {{ t("Older") }}
       <span
-        class="habbo-sprite absolute top-1/2 right-0 -mt-[11px] block h-[22px] w-4 [--sprite-2x:-22px_-553px] [--sprite:-920px_-878px]"
+        class="official-sprite absolute top-1/2 right-0 -mt-[11px] block h-[22px] w-4 [--sprite-2x:-22px_-553px] [--sprite:-920px_-878px]"
         aria-hidden="true"
       ></span>
     </button>
