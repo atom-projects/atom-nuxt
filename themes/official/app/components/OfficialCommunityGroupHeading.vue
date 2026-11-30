@@ -34,8 +34,7 @@ watch(
   <header class="flex items-center gap-3">
     <span
       v-if="badge && !badgeMissing"
-      class="grid size-[54px] shrink-0 place-items-center rounded-full border-2 border-solid border-[#267b91] shadow-[0_1px_0_2px_rgba(0,0,0,0.3)]"
-      :style="{ backgroundColor: color || '#02353c' }"
+      class="grid size-[54px] shrink-0 place-items-center"
     >
       <img
         ref="badgeImage"

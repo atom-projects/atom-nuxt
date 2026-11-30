@@ -11,12 +11,12 @@ const { avatar } = useSession();
 <template>
   <ul
     v-if="users.length"
-    class="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-4 p-0 min-[532px]:grid-cols-2 min-[1199px]:grid-cols-3"
+    class="m-0 grid list-none grid-cols-1 gap-3 p-0 min-[532px]:grid-cols-2 min-[1199px]:grid-cols-3"
   >
     <li v-for="user in users" :key="user.id" class="min-w-0">
       <NuxtLink
         :to="`/home/${encodeURIComponent(user.username)}`"
-        class="group flex items-center gap-3 text-white hover:text-white"
+        class="group flex items-center gap-3 rounded-[3px] bg-[#0b6395] px-3 py-2.5 text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
       >
         <span class="relative block size-[54px] shrink-0">
           <span
@@ -36,7 +36,7 @@ const { avatar } = useSession();
             />
           </span>
           <span
-            class="absolute right-0 bottom-0 block size-3 rounded-full border-2 border-solid border-[#0c3a65]"
+            class="absolute right-0 bottom-0 block size-3 rounded-full border-2 border-solid border-[#0b6395]"
             :class="user.online ? 'bg-[#8eda55]' : 'bg-[#8a9aa6]'"
             :aria-label="t(user.online ? 'Online' : 'Offline')"
             role="img"
@@ -45,7 +45,7 @@ const { avatar } = useSession();
 
         <span class="min-w-0">
           <strong
-            class="font-ubuntu-condensed block truncate text-xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)] group-hover:underline"
+            class="font-ubuntu-condensed block truncate text-xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)]"
           >
             {{ user.username }}
           </strong>
