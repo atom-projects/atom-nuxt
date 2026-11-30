@@ -666,11 +666,13 @@ test("footer renders the original credits in a closed dialog for guests", async 
 test("the selected theme renders on the server and color preferences stay request-scoped", async () => {
   const theme = process.env.ATOM_THEME || "dusk";
 
+  const alwaysDark = theme !== "atom";
+
   for (const [preference, expectedDark] of [
-    ["", theme === "dusk"],
+    ["", alwaysDark],
     ["dark", true],
-    ["light", theme === "dusk"],
-    ["invalid", theme === "dusk"],
+    ["light", alwaysDark],
+    ["invalid", alwaysDark],
   ]) {
     const [response, other] = await Promise.all([
       fetch(`${origin}/community/articles`, {
@@ -689,7 +691,7 @@ test("the selected theme renders on the server and color preferences stay reques
 
     const otherDocument = (await other.text()).match(/<html[^>]*>/)[0];
 
-    assert.equal(/class="dark"/.test(otherDocument), theme === "dusk");
+    assert.equal(/class="dark"/.test(otherDocument), alwaysDark);
   }
 });
 

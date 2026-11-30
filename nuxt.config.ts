@@ -3,9 +3,14 @@ import tailwindcss from "@tailwindcss/vite";
 
 const theme = process.env.ATOM_THEME || "dusk";
 
-if (!["atom", "dusk"].includes(theme)) {
-  throw new Error(`Unknown ATOM_THEME "${theme}". Choose atom or dusk.`);
+if (!["atom", "dusk", "official"].includes(theme)) {
+  throw new Error(
+    `Unknown ATOM_THEME "${theme}". Choose atom, dusk or official.`,
+  );
 }
+
+// Official builds on Dusk, so pages it has not restyled yet keep Dusk's look.
+const themeStyles = theme === "official" ? ["dusk", "official"] : [theme];
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-09-09",
@@ -21,8 +26,10 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
   css: [
     fileURLToPath(new URL("./app/assets/css/base.css", import.meta.url)),
-    fileURLToPath(
-      new URL(`./themes/${theme}/app/assets/css/theme.css`, import.meta.url),
+    ...themeStyles.map((name) =>
+      fileURLToPath(
+        new URL(`./themes/${name}/app/assets/css/theme.css`, import.meta.url),
+      ),
     ),
   ],
   runtimeConfig: {

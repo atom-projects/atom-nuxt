@@ -9,7 +9,7 @@ export function useThemeMode() {
   });
 
   const mode = computed(() => {
-    if (theme.name === "dusk") {
+    if (theme.name !== "atom") {
       return "dark";
     }
 
