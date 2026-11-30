@@ -393,9 +393,16 @@ test("public news renders in HTML and concurrent sessions remain isolated", asyn
 test("guest account visits redirect to login while login GET stays a frontend page", async () => {
   const response = await fetch(`${origin}/user/me`, { redirect: "manual" });
 
-  assert.equal(response.status, 302);
+  if (process.env.ATOM_THEME === "official") {
+    // The official theme keeps guests on the page and shows its login popup there.
+    assert.equal(response.status, 200);
 
-  assert.match(response.headers.get("location"), /^\/login\?next=/);
+    assert.match(await response.text(), /role="dialog"[^>]*aria-label="Login"/);
+  } else {
+    assert.equal(response.status, 302);
+
+    assert.match(response.headers.get("location"), /^\/login\?next=/);
+  }
 
   const login = await fetch(`${origin}/login`);
 
@@ -529,6 +536,9 @@ test("maintenance sends guests to the notice while keeping staff login reachable
 test("navigation follows authentication, emulator support and individual permission grants", async () => {
   const atom = process.env.ATOM_THEME === "atom";
 
+  // Like Habbo, the official header offers only Login to guests and keeps the rules in the help center bar.
+  const official = process.env.ATOM_THEME === "official";
+
   for (const cookie of [
     "",
     "member=Alice",
@@ -549,6 +559,10 @@ test("navigation follows authentication, emulator support and individual permiss
 
     const member = cookie.includes("member=");
 
+    // The official theme shows community links in the community bar, so only on community pages.
+    const community =
+      !official || new URL(response.url).pathname.startsWith("/community");
+
     for (const path of [
       "/community/staff",
       "/community/teams",
@@ -564,7 +578,9 @@ test("navigation follows authentication, emulator support and individual permiss
         header.includes(`href="${path}"`),
         path === "/draw-badge" || path === "/user/settings/account" || atom
           ? member
-          : true,
+          : path.startsWith("/community/")
+            ? community
+            : true,
         `${cookie}: ${path}`,
       );
     }
@@ -572,14 +588,14 @@ test("navigation follows authentication, emulator support and individual permiss
     for (const path of ["/community/photos", "/values"]) {
       assert.equal(
         header.includes(`href="${path}"`),
-        (!atom || member) && !cookie.includes("emulator=ada"),
+        (!atom || member) && !cookie.includes("emulator=ada") && community,
         `${cookie}: ${path}`,
       );
     }
 
     if (!atom) assert.equal(header.includes('href="/login"'), !member);
 
-    assert.equal(header.includes('href="/register"'), !member);
+    assert.equal(header.includes('href="/register"'), !member && !official);
 
     assert.equal(
       header.includes('href="/logo-generator"'),
@@ -598,7 +614,7 @@ test("navigation follows authentication, emulator support and individual permiss
 
     assert.equal(
       header.includes('href="/help-center/rules"'),
-      !atom || !member,
+      (!atom || !member) && !official,
     );
   }
 });
@@ -666,11 +682,13 @@ test("footer renders the original credits in a closed dialog for guests", async 
 test("the selected theme renders on the server and color preferences stay request-scoped", async () => {
   const theme = process.env.ATOM_THEME || "dusk";
 
+  const alwaysDark = theme !== "atom";
+
   for (const [preference, expectedDark] of [
-    ["", theme === "dusk"],
+    ["", alwaysDark],
     ["dark", true],
-    ["light", theme === "dusk"],
-    ["invalid", theme === "dusk"],
+    ["light", alwaysDark],
+    ["invalid", alwaysDark],
   ]) {
     const [response, other] = await Promise.all([
       fetch(`${origin}/community/articles`, {
@@ -689,7 +707,7 @@ test("the selected theme renders on the server and color preferences stay reques
 
     const otherDocument = (await other.text()).match(/<html[^>]*>/)[0];
 
-    assert.equal(/class="dark"/.test(otherDocument), theme === "dusk");
+    assert.equal(/class="dark"/.test(otherDocument), alwaysDark);
   }
 });
 
@@ -715,7 +733,11 @@ test("both theme presentations retain the shared authentication form modes", asy
       );
     }
 
-    if (path === "/register") {
+    if (path === "/register" && process.env.ATOM_THEME === "official") {
+      assert.match(html, /I accept the/);
+
+      assert.match(html, /Done! Let&#39;s make an avatar!/);
+    } else if (path === "/register") {
       assert.match(html, /I accept the .* terms &amp; rules/);
 
       if (process.env.ATOM_THEME === "atom") {
@@ -754,7 +776,7 @@ test("both theme presentations retain the shared authentication form modes", asy
 
   assert.match(
     html,
-    /<button[^>]*disabled[^>]*>\s*(?:Register|Create account)\s*<\/button>/,
+    /<button[^>]*disabled[^>]*>\s*(?:Register|Create account|Done! Let&#39;s make an avatar!)\s*<\/button>/,
   );
 });
 
@@ -869,6 +891,18 @@ test("avatar poses override configured defaults without duplicate query paramete
         `${key}: ${avatar}`,
       );
     }
+  }
+
+  if (process.env.ATOM_THEME === "official") {
+    assert.ok(
+      avatars.some(
+        (url) =>
+          url.searchParams.get("size") === "m" &&
+          url.searchParams.get("headonly") === "1",
+      ),
+    );
+
+    return;
   }
 
   assert.ok(

@@ -7,3 +7,6 @@ dist/
 .data/
 .env.*
 !.env.example
+
+# Habbo artwork, downloaded by scripts/fetch-official-assets.sh
+themes/official/public/official/habbo/

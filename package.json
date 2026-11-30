@@ -13,7 +13,10 @@
     "dev:atom": "ATOM_THEME=atom nuxt dev --host 127.0.0.1",
     "dev:dusk": "ATOM_THEME=dusk nuxt dev --host 127.0.0.1",
     "build:atom": "ATOM_THEME=atom nuxt build",
-    "build:dusk": "ATOM_THEME=dusk nuxt build"
+    "build:dusk": "ATOM_THEME=dusk nuxt build",
+    "dev:official": "ATOM_THEME=official nuxt dev --host 127.0.0.1",
+    "build:official": "sh scripts/fetch-official-assets.sh && ATOM_THEME=official nuxt build",
+    "assets:official": "sh scripts/fetch-official-assets.sh"
   },
   "dependencies": {
     "@tinymce/tinymce-vue": "^6.3.0",

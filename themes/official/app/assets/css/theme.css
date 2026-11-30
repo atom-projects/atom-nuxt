@@ -1,0 +1,282 @@
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/official/fonts/UbuntuRegular-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/official/fonts/UbuntuRegular-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/official/fonts/UbuntuBold-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/official/fonts/UbuntuBold-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+@font-face {
+  font-family: "Ubuntu Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/official/fonts/UbuntuCondensed-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Ubuntu Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/official/fonts/UbuntuCondensed-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+/* Sprite pieces set --sprite and --sprite-2x to their positions in each sheet. */
+@layer components {
+  .habbo-sprite {
+    background-image: url("/official/habbo/sprite.png");
+    background-position: var(--sprite);
+    background-repeat: no-repeat;
+  }
+
+  @media (min-resolution: 2dppx) {
+    .habbo-sprite {
+      background-image: url("/official/habbo/sprite@2x.png");
+      background-position: var(--sprite-2x);
+      background-size: 607px 577px;
+    }
+  }
+}
+
+@layer utilities {
+  .font-ubuntu {
+    font-family:
+      Ubuntu, "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode",
+      "Lucida Sans", Tahoma, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Noto Color Emoji";
+  }
+
+  .font-ubuntu-condensed {
+    font-family:
+      "Ubuntu Condensed", "Trebuchet MS", "Lucida Grande",
+      "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  }
+}
+
+@layer base {
+  /* Habbo links keep their colour on hover; Dusk's lilac hover stays on Dusk pages. */
+  .official-page a:hover {
+    color: inherit;
+  }
+}
+
+@keyframes official-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* A Habbo-style room: plain wall above an isometric tiled floor. */
+.official-room-wall {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(100% - 6px),
+      #08466b calc(100% - 6px)
+    ),
+    linear-gradient(to bottom, #0a5a88, #0b6395);
+}
+
+.official-room-floor {
+  background-color: #0e4c78;
+  background-image:
+    linear-gradient(
+      26.57deg,
+      transparent calc(50% - 1px),
+      rgba(255, 255, 255, 0.08) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(
+      -26.57deg,
+      transparent calc(50% - 1px),
+      rgba(255, 255, 255, 0.08) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.15), transparent 60%);
+  background-size:
+    64px 32px,
+    64px 32px,
+    100% 100%;
+}
+
+/* The ticket editor's frame and toolbar in Habbo blue; TinyMCE draws them outside its content frame. */
+.official-page .tox.tox-tinymce {
+  border: 3px solid #275d8e;
+  border-radius: 5px;
+}
+
+.official-page .tox .tox-editor-header,
+.official-page .tox .tox-menubar,
+.official-page .tox .tox-toolbar,
+.official-page .tox .tox-toolbar__primary,
+.official-page .tox .tox-toolbar-overlord,
+.official-page .tox .tox-statusbar {
+  background: #0e3955 !important;
+  border-color: #275d8e !important;
+}
+
+.official-page .tox .tox-mbtn,
+.official-page .tox .tox-tbtn,
+.official-page .tox .tox-statusbar,
+.official-page .tox .tox-statusbar a,
+.official-page .tox .tox-statusbar__path-item {
+  color: #ffffff !important;
+}
+
+.official-page .tox .tox-tbtn svg {
+  fill: #ffffff !important;
+}
+
+.official-page .tox .tox-mbtn:hover:not(:disabled),
+.official-page .tox .tox-tbtn:hover:not(:disabled),
+.official-page .tox .tox-tbtn--enabled {
+  background: #0b6395 !important;
+}
+
+.official-page .tox .tox-edit-area::before {
+  border-color: #0074a6 !important;
+}
+
+.official-page .tox .tox-tbtn,
+.official-page .tox .tox-mbtn,
+.official-page .tox .tox-toolbar__group,
+.official-page .tox .tox-tbtn--select {
+  background: transparent !important;
+}
+
+.official-page .tox .tox-mbtn__select-label,
+.official-page .tox .tox-tbtn__select-label,
+.official-page .tox .tox-tbtn__select-chevron svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Notices (toasts) are teleported outside the page frame, so they are styled by theme. */
+html[data-theme="official"] [aria-live="polite"] > [data-kind] {
+  border: 2px solid #2685bc;
+  border-left-width: 6px;
+  border-radius: 3px;
+  background: #0b6395;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  font-family: Ubuntu, "Trebuchet MS", sans-serif;
+  line-height: 1.4;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="success"] {
+  border-left-color: #8eda55;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="error"] {
+  border-left-color: #f37387;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="success"] svg,
+html[data-theme="official"]
+  [aria-live="polite"]
+  > [data-kind="success"]
+  > div:last-child {
+  color: #8eda55;
+  background-color: #8eda55;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind="error"] svg,
+html[data-theme="official"]
+  [aria-live="polite"]
+  > [data-kind="error"]
+  > div:last-child {
+  color: #f37387;
+  background-color: #f37387;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind] svg {
+  background-color: transparent;
+}
+
+html[data-theme="official"] [aria-live="polite"] > [data-kind] > button {
+  color: #cfe8f5;
+}
+
+/* Shared Atom parts read these Dusk colour variables; give them Habbo colours in this theme. */
+html[data-theme="official"] {
+  --panel: #0b6395;
+  --header: #0e3955;
+  --border: #2685bc;
+  --text: #ffffff;
+  --muted: #cfe8f5;
+  --accent: #00813e;
+  --accent-border: #8eda55;
+  --accent-active: #006743;
+}
+
+html[data-theme="official"] [role="region"].fixed,
+html[data-theme="official"] [aria-labelledby="install-guide-title"] {
+  border: 2px solid #2685bc;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  font-family: Ubuntu, "Trebuchet MS", sans-serif;
+}
+
+html[data-theme="official"] [role="region"].fixed button,
+html[data-theme="official"] [aria-labelledby="install-guide-title"] button {
+  border-radius: 5px;
+}
+
+html[data-theme="official"] [aria-labelledby="install-guide-title"] h2 {
+  font-family: "Ubuntu Condensed", "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Keep the page from shifting sideways when a popup hides the scrollbar. */
+html[data-theme="official"] {
+  scrollbar-gutter: stable;
+}

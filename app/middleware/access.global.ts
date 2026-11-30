@@ -18,6 +18,11 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   const redirect = accessDestination(to.path, !!to.meta.auth, session);
 
+  // Themes with a login overlay keep guests on the page and ask them to log in there.
+  if (redirect === "/login" && useAppConfig().theme.loginOverlay) {
+    return;
+  }
+
   if (redirect) {
     // Keep the AIR launcher marker through redirects such as / to /user/me.
     const launcher = to.query.launcher === "air" ? { launcher: "air" } : {};
