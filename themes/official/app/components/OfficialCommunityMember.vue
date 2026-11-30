@@ -43,7 +43,7 @@ const backgroundImage = computed(() => {
     </span>
 
     <span
-      class="block min-w-0 flex-1 rounded-[3px] bg-black/50 px-3 py-1.5 leading-[1.4]"
+      class="block min-w-0 flex-1 rounded-[3px] bg-black/60 px-3 py-1.5 leading-[1.4]"
     >
       <strong
         class="font-ubuntu-condensed block truncate text-2xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)]"
