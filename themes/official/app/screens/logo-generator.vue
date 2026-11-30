@@ -12,11 +12,12 @@ const { session } = useSession();
 
 const { busy, error, success, run } = usePage();
 
-const font = ref("atom");
+const font = ref("official");
 
 const text = ref("");
 
 const fonts = [
+  "official",
   "atom",
   "sunrise",
   "marine",
@@ -25,6 +26,15 @@ const fonts = [
   "habton_capitalized",
   "habbo_modern",
 ];
+
+function letterStyle(index: number, isSpace = false) {
+  const { gap, space } = logoSpacing(font.value);
+
+  return {
+    marginLeft: index > 0 ? `${gap - 2}px` : undefined,
+    width: isSpace ? `${space}px` : undefined,
+  };
+}
 
 const letters = computed(() =>
   text.value
@@ -151,13 +161,18 @@ async function generate(use: boolean) {
       >
         <div v-if="letters.length" class="flex shrink-0 gap-[2px]">
           <template v-for="(letter, index) in letters" :key="index">
-            <span v-if="letter === ' '" class="w-[15px] shrink-0"></span>
+            <span
+              v-if="letter === ' '"
+              class="shrink-0"
+              :style="letterStyle(index, true)"
+            ></span>
 
             <img
               v-else
               :src="`/assets/images/logo-generator/${font}/${letter}.png`"
               :alt="letter"
               class="max-w-none shrink-0 object-contain [image-rendering:pixelated]"
+              :style="letterStyle(index)"
             />
           </template>
         </div>
