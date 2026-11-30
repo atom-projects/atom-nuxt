@@ -88,13 +88,15 @@
   .font-ubuntu {
     font-family:
       Ubuntu, "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode",
-      "Lucida Sans", Tahoma, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+      "Lucida Sans", Tahoma, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Noto Color Emoji";
   }
 
   .font-ubuntu-condensed {
     font-family:
       "Ubuntu Condensed", "Trebuchet MS", "Lucida Grande",
-      "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+      "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
   }
 }
 
