@@ -18,14 +18,6 @@ const { data: rules, error } = await useAsyncData(
 );
 
 useSeoMeta({ title: () => t("Hotel rules") });
-
-const scenes = [
-  "safety_tips_1.png",
-  "safety_tips_2.png",
-  "safety_tips_5.png",
-  "safety_tips_6.png",
-  "safety_tips_7.png",
-];
 </script>
 
 <template>
@@ -59,38 +51,14 @@ const scenes = [
       }}
     </p>
 
-    <div
-      class="mt-6 flex items-end justify-between gap-3 overflow-hidden"
-      aria-hidden="true"
-    >
-      <img
-        v-for="(scene, index) in scenes"
-        :key="scene"
-        :src="`/assets/images/help-center/${scene}`"
-        alt=""
-        class="h-[96px] w-auto shrink-0 [image-rendering:pixelated] max-[767px]:h-[72px]"
-        :class="{
-          'max-[531px]:hidden': index > 2,
-          'max-[959px]:hidden': index > 3,
-        }"
-      />
-    </div>
-
     <section
       v-for="(category, index) in rules"
       :key="category.id"
-      class="mt-8 overflow-hidden rounded-[3px] bg-[#0b6395] shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
+      class="mt-6 overflow-hidden rounded-[3px] bg-[#0b6395] shadow-[3px_3px_0_rgba(0,0,0,0.3)]"
     >
       <header
         class="flex items-center gap-3 bg-[#0e3955] px-3 py-2.5 min-[532px]:px-6"
       >
-        <span
-          class="font-ubuntu-condensed grid size-10 shrink-0 place-items-center border-2 border-solid border-[#ffea00] bg-[#ffb900] text-2xl leading-none text-black"
-          aria-hidden="true"
-        >
-          {{ index + 1 }}
-        </span>
-
         <div class="min-w-0">
           <h2 :class="officialHelpHeading">{{ category.name }}</h2>
 
