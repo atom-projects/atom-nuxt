@@ -60,13 +60,13 @@ const done = computed(
         {{ t("Your invite link") }}
       </label>
 
-      <div class="flex gap-2">
+      <div class="flex items-stretch gap-2">
         <input
           id="official-referral-link"
           ref="referralInput"
           :value="referralLink.replace(/^https?:\/\//, '')"
           :class="officialInput"
-          class="min-w-0 flex-1 truncate"
+          class="h-10! min-w-0 flex-1 truncate py-0!"
           readonly
           @focus="($event.target as HTMLInputElement).select()"
         />
@@ -74,7 +74,7 @@ const done = computed(
         <button
           type="button"
           :class="officialButton"
-          class="w-auto! shrink-0 px-4! py-0!"
+          class="flex! h-10! w-auto! shrink-0 items-center justify-center px-4! py-0!"
           :disabled="busy"
           @click="copyReferral"
         >
