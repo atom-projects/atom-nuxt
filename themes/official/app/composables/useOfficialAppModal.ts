@@ -6,5 +6,13 @@ export function useOfficialAppModal() {
 
   const login = useState("official-login-modal", () => false);
 
-  return { open, welcome, login };
+  const forgot = useState("official-forgot-modal", () => false);
+
+  function forgotPassword() {
+    login.value = false;
+
+    forgot.value = true;
+  }
+
+  return { open, welcome, login, forgot, forgotPassword };
 }

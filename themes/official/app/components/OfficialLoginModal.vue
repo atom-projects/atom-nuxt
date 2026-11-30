@@ -4,7 +4,7 @@ import AppNotice from "~/components/AppNotice.vue";
 
 const props = defineProps<{ locked?: boolean }>();
 
-const { login } = useOfficialAppModal();
+const { login, forgot, forgotPassword } = useOfficialAppModal();
 
 const { t, form, captcha, busy, error, fields, submit } = useAuthPage(
   () => "login",
@@ -15,7 +15,7 @@ const route = useRoute();
 
 // A locked popup guards a members-only page: closing it leaves the page.
 const open = computed({
-  get: () => props.locked || login.value,
+  get: () => (props.locked && !forgot.value) || login.value,
   set: (value) => {
     if (props.locked && !value) {
       void navigateTo("/");
@@ -73,13 +73,14 @@ const caption = "mx-auto my-[5px] block text-center text-white";
         </button>
       </form>
 
-      <NuxtLink
-        to="/forgot-password"
+      <a
+        href="/forgot-password"
         :class="caption"
         class="text-sm hover:text-white"
+        @click.prevent="forgotPassword"
       >
         {{ t("I've forgotten my password") }}
-      </NuxtLink>
+      </a>
 
       <div
         class="relative mt-3 pt-2.5 text-center before:absolute before:top-0 before:right-3 before:left-3 before:border-t before:border-solid before:border-[#2a9cde] before:content-['']"
