@@ -146,3 +146,55 @@
     64px 32px,
     100% 100%;
 }
+
+/* The ticket editor's frame and toolbar in Habbo blue; TinyMCE draws them outside its content frame. */
+.official-page .tox.tox-tinymce {
+  border: 3px solid #275d8e;
+  border-radius: 5px;
+}
+
+.official-page .tox .tox-editor-header,
+.official-page .tox .tox-menubar,
+.official-page .tox .tox-toolbar,
+.official-page .tox .tox-toolbar__primary,
+.official-page .tox .tox-toolbar-overlord,
+.official-page .tox .tox-statusbar {
+  background: #0e3955 !important;
+  border-color: #275d8e !important;
+}
+
+.official-page .tox .tox-mbtn,
+.official-page .tox .tox-tbtn,
+.official-page .tox .tox-statusbar,
+.official-page .tox .tox-statusbar a,
+.official-page .tox .tox-statusbar__path-item {
+  color: #ffffff !important;
+}
+
+.official-page .tox .tox-tbtn svg {
+  fill: #ffffff !important;
+}
+
+.official-page .tox .tox-mbtn:hover:not(:disabled),
+.official-page .tox .tox-tbtn:hover:not(:disabled),
+.official-page .tox .tox-tbtn--enabled {
+  background: #0b6395 !important;
+}
+
+.official-page .tox .tox-edit-area::before {
+  border-color: #0074a6 !important;
+}
+
+.official-page .tox .tox-tbtn,
+.official-page .tox .tox-mbtn,
+.official-page .tox .tox-toolbar__group,
+.official-page .tox .tox-tbtn--select {
+  background: transparent !important;
+}
+
+.official-page .tox .tox-mbtn__select-label,
+.official-page .tox .tox-tbtn__select-label,
+.official-page .tox .tox-tbtn__select-chevron svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}

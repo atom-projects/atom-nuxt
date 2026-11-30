@@ -13,6 +13,13 @@ const screens = new Set(
 
 export default defineNuxtConfig({
   extends: ["../dusk"],
+  appConfig: {
+    editor: {
+      fontFamily: 'Ubuntu, "Trebuchet MS", sans-serif',
+      dark: { background: "#f4f8fa", text: "#1c1c1c", link: "#0f7dbc" },
+      light: { background: "#f4f8fa", text: "#1c1c1c", link: "#0f7dbc" },
+    },
+  },
   runtimeConfig: {
     public: {
       // Overrides the hotel logo, for example with a Habbo-style text logo.
