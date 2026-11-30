@@ -57,11 +57,20 @@ function home(entry: Entry) {
   return `/home/${encodeURIComponent(entry.user.username)}`;
 }
 
-// Podium blocks in the hotel's furniture sheet, at the game's own size.
+// Podium blocks in the hotel's furniture sheet, drawn at one and a half times their size.
 const places = [
-  { block: "h-[79px] [background-position:0_0]", rank: "text-[#ffb900]" },
-  { block: "h-[62px] [background-position:0_-79px]", rank: "text-[#ccd8df]" },
-  { block: "h-[45px] [background-position:0_-141px]", rank: "text-[#f1851b]" },
+  {
+    block: "h-[118.5px] [background-position:0_0]",
+    tag: "bg-[#ffb900]",
+  },
+  {
+    block: "h-[93px] [background-position:0_-118.5px]",
+    tag: "bg-[#ccd8df]",
+  },
+  {
+    block: "h-[67.5px] [background-position:0_-211.5px]",
+    tag: "bg-[#f1851b]",
+  },
 ];
 
 useSeoMeta({ title: () => t("Leaderboards") });
@@ -102,46 +111,53 @@ useSeoMeta({ title: () => t("Leaderboards") });
       >
         <ol
           v-if="podium.length"
-          class="m-0 flex list-none items-end justify-center p-0 pt-8"
+          class="m-0 flex list-none items-end justify-center gap-1.5 p-0 pt-4"
           :aria-label="t('Top three')"
         >
           <li
             v-for="{ entry, place } in podium"
             :key="entry.user.id"
-            class="flex w-[60px] flex-col items-center"
+            class="flex w-[104px] min-w-0 flex-col items-center min-[532px]:w-[132px]"
           >
             <NuxtLink
               :to="home(entry)"
-              class="group relative flex w-full flex-col items-center"
-              :aria-label="`#${place + 1} ${entry.user.username}`"
+              class="group flex w-full flex-col items-center text-white hover:text-white"
             >
-              <span
-                class="pointer-events-none absolute -top-7 left-1/2 z-20 w-max max-w-[160px] -translate-x-1/2 truncate border border-solid border-black bg-white px-2 py-0.5 text-xs leading-[1.4] text-black opacity-0 shadow-[0_2px_0_rgba(0,0,0,0.3)] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-              >
-                {{ entry.user.username }}
-              </span>
-
               <OfficialFigure
-                class="relative z-10 -mb-[19px] h-[110px] w-16"
+                class="relative z-10 -mb-[28px] h-[165px] w-24"
                 :user="entry.user"
                 wave
               />
 
               <span
-                class="block w-[60px] bg-[url(/official/habbo/podium.png)] bg-[length:60px_215px] bg-no-repeat [image-rendering:pixelated]"
+                class="block w-[90px] bg-[url(/official/habbo/podium.png)] bg-[length:90px_322.5px] bg-no-repeat [image-rendering:pixelated]"
                 :class="places[place]!.block"
                 aria-hidden="true"
               ></span>
+
+              <strong
+                class="font-ubuntu-condensed mt-2 block w-full truncate text-center text-lg leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)] group-hover:underline"
+              >
+                {{ entry.user.username }}
+              </strong>
             </NuxtLink>
+
+            <span
+              class="mt-1 block max-w-full truncate rounded-full px-2.5 py-0.5 text-xs leading-[1.4] font-bold text-black"
+              :class="places[place]!.tag"
+            >
+              {{ amount(entry) }}
+            </span>
           </li>
         </ol>
 
         <ol
-          v-if="entries.length"
+          v-if="entries.length > 3"
+          start="4"
           class="m-0 mt-6 list-none rounded-[3px] bg-[#103960] p-0 px-3 min-[532px]:px-6"
         >
           <li
-            v-for="(entry, index) in entries"
+            v-for="(entry, index) in entries.slice(3)"
             :key="entry.user.id"
             class="border-b border-solid border-[#0e3955] last:border-b-0"
           >
@@ -150,10 +166,9 @@ useSeoMeta({ title: () => t("Leaderboards") });
               class="flex items-center gap-3 py-2 text-white hover:text-white"
             >
               <span
-                class="font-ubuntu-condensed w-7 shrink-0 text-right text-xl leading-[1.2]"
-                :class="places[index]?.rank || 'text-[#7ecaee]'"
+                class="font-ubuntu-condensed w-7 shrink-0 text-right text-xl leading-[1.2] text-[#7ecaee]"
               >
-                {{ index + 1 }}
+                {{ index + 4 }}
               </span>
 
               <span
