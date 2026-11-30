@@ -119,7 +119,7 @@ useSeoMeta({ title: () => t("Leaderboards") });
           >
             <NuxtLink
               :to="home(entry)"
-              class="block bg-[#0b6395] text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
+              class="block border-2 border-solid border-[#2685bc] bg-[#0b6395] text-white shadow-[3px_3px_0_rgba(0,0,0,0.3)] hover:bg-[#0d6ea6] hover:text-white"
             >
               <span
                 class="flex items-center justify-center gap-1.5 border-t-[3px] border-solid bg-[#0e3955] px-2 py-1.5"
@@ -143,7 +143,13 @@ useSeoMeta({ title: () => t("Leaderboards") });
               >
                 <img
                   class="absolute bottom-3 left-1/2 z-10 max-w-none -translate-x-1/2 [image-rendering:pixelated]"
-                  :src="avatar(entry.user, { direction: 2, head_direction: 2 })"
+                  :src="
+                    avatar(entry.user, {
+                      direction: 3,
+                      head_direction: 3,
+                      action: 'wav',
+                    })
+                  "
                   :alt="entry.user.username"
                 />
               </span>
