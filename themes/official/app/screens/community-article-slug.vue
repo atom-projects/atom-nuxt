@@ -130,7 +130,7 @@ useSeoMeta({
 
       <article class="mt-4 max-w-[759px] min-[767px]:px-6">
         <RichText
-          class="leading-[1.4]! [&_:is(h2,h3)]:font-ubuntu-condensed [&_:is(h2,h3)]:font-normal [&_:is(h2,h3)]:text-white [&_:is(h2,h3)]:uppercase [&_:is(p,ul,ol,h2,h3)]:mb-3! [&_a]:text-white! [&_a]:no-underline! [&_a:hover]:underline! [&_h2]:text-2xl [&_h3]:text-xl [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-[26px] [&_strong]:text-white [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-[26px]"
+          class="rounded-[3px] bg-[#0e3955]/75 px-5 py-5 text-[17px] leading-[1.7]! text-[#e8f3fa] min-[767px]:px-8 min-[767px]:py-7 [&_:is(h2,h3,h4)]:font-ubuntu-condensed [&_:is(h2,h3,h4)]:mt-7! [&_:is(h2,h3,h4)]:mb-2! [&_:is(h2,h3,h4)]:leading-[1.2] [&_:is(h2,h3,h4)]:font-normal [&_:is(h2,h3,h4)]:text-white [&_:is(h2,h3,h4)]:uppercase [&_:is(p,ul,ol)]:mb-4! [&_:is(p,ul,ol)]:max-w-[68ch] [&>*:first-child]:mt-0! [&>*:last-child]:mb-0! [&_a]:text-[#7ecaee]! [&_a]:underline! [&_a]:decoration-[#7ecaee]/50! [&_a]:underline-offset-2 [&_a:hover]:text-white! [&_h2]:text-[26px] [&_h3]:text-[22px] [&_h4]:text-lg [&_li]:mb-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p:empty]:hidden [&_p:has(>br:only-child)]:hidden [&_strong]:font-bold [&_strong]:text-white [&_ul]:list-disc [&_ul]:pl-6 [&_li::marker]:text-[#7ecaee]"
           :html="article.full_story"
         />
 
