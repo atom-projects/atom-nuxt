@@ -74,7 +74,7 @@ onMounted(async () => {
 
     <ul
       v-if="guild?.members.length"
-      class="m-0 flex list-none flex-wrap gap-1.5 p-0"
+      class="m-0 grid list-none grid-cols-6 gap-1.5 p-0"
     >
       <li
         v-for="member in guild.members.slice(0, 18)"
@@ -83,7 +83,7 @@ onMounted(async () => {
         :title="member.username"
       >
         <img
-          class="block size-8 bg-[#0e3955]"
+          class="block aspect-square w-full bg-[#0e3955]"
           :src="safeUrl(member.avatar_url)"
           :alt="member.username"
           loading="lazy"
