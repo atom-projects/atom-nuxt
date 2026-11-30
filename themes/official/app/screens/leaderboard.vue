@@ -49,7 +49,7 @@ const podium = computed(() =>
 
 function amount(entry: Entry) {
   return (
-    board.value === "mostOnline" ? Math.round(entry.value / 3600) : entry.value
+    board.value === "mostOnline" ? Math.floor(entry.value / 3600) : entry.value
   ).toLocaleString();
 }
 
@@ -57,23 +57,11 @@ function home(entry: Entry) {
   return `/home/${encodeURIComponent(entry.user.username)}`;
 }
 
-// Podium blocks in the hotel's furniture sheet: normal size on phones, double size above.
+// Podium blocks in the hotel's furniture sheet, at the game's own size.
 const places = [
-  {
-    block:
-      "h-[79px] [background-position:0_0] min-[532px]:h-[158px] min-[532px]:[background-position:0_0]",
-    tag: "bg-[#ffb900]",
-  },
-  {
-    block:
-      "h-[62px] [background-position:0_-79px] min-[532px]:h-[124px] min-[532px]:[background-position:0_-158px]",
-    tag: "bg-[#ccd8df]",
-  },
-  {
-    block:
-      "h-[45px] [background-position:0_-141px] min-[532px]:h-[90px] min-[532px]:[background-position:0_-282px]",
-    tag: "bg-[#f1851b]",
-  },
+  { block: "h-[79px] [background-position:0_0]", rank: "text-[#ffb900]" },
+  { block: "h-[62px] [background-position:0_-79px]", rank: "text-[#ccd8df]" },
+  { block: "h-[45px] [background-position:0_-141px]", rank: "text-[#f1851b]" },
 ];
 
 useSeoMeta({ title: () => t("Leaderboards") });
@@ -106,59 +94,54 @@ useSeoMeta({ title: () => t("Leaderboards") });
         </button>
       </div>
 
-      <section v-if="board" class="mt-6" :aria-label="t(boards[board].name)">
+      <section
+        v-if="board"
+        :key="board"
+        class="mt-6 animate-[official-swap_220ms_ease-out] motion-reduce:animate-none"
+        :aria-label="t(boards[board].name)"
+      >
         <ol
           v-if="podium.length"
-          class="m-0 grid list-none grid-cols-3 items-end gap-2 p-0 min-[532px]:gap-6"
+          class="m-0 flex list-none items-end justify-center p-0 pt-8"
+          :aria-label="t('Top three')"
         >
           <li
             v-for="{ entry, place } in podium"
             :key="entry.user.id"
-            class="flex min-w-0 flex-col items-center"
+            class="flex w-[60px] flex-col items-center"
           >
             <NuxtLink
               :to="home(entry)"
-              class="group flex w-full flex-col items-center text-white hover:text-white"
+              class="group relative flex w-full flex-col items-center"
+              :aria-label="`#${place + 1} ${entry.user.username}`"
             >
+              <span
+                class="pointer-events-none absolute -top-7 left-1/2 z-20 w-max max-w-[160px] -translate-x-1/2 truncate border border-solid border-black bg-white px-2 py-0.5 text-xs leading-[1.4] text-black opacity-0 shadow-[0_2px_0_rgba(0,0,0,0.3)] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              >
+                {{ entry.user.username }}
+              </span>
+
               <OfficialFigure
-                class="relative z-10 -mb-[26px] h-[110px] w-16 min-[532px]:-mb-[38px] min-[532px]:h-[220px] min-[532px]:w-[128px]"
+                class="relative z-10 -mb-[19px] h-[110px] w-16"
                 :user="entry.user"
                 wave
               />
 
               <span
-                class="block w-[60px] bg-[url(/official/habbo/podium.png)] bg-[length:60px_215px] bg-no-repeat [image-rendering:pixelated] min-[532px]:w-[120px] min-[532px]:bg-[length:120px_430px]"
+                class="block w-[60px] bg-[url(/official/habbo/podium.png)] bg-[length:60px_215px] bg-no-repeat [image-rendering:pixelated]"
                 :class="places[place]!.block"
                 aria-hidden="true"
               ></span>
-
-              <strong
-                class="font-ubuntu-condensed mt-2 block w-full truncate text-center text-xl leading-[1.2] font-normal [text-shadow:0_1px_rgba(0,0,0,0.3)] group-hover:underline"
-              >
-                <span class="text-[#7ecaee]">#{{ place + 1 }}</span>
-                {{ entry.user.username }}
-              </strong>
             </NuxtLink>
-
-            <span
-              class="mt-1 block max-w-full truncate rounded-full px-3 py-0.5 text-sm leading-[1.4] font-bold text-black"
-              :class="places[place]!.tag"
-            >
-              {{ amount(entry) }}
-              <span class="max-[531px]:hidden">
-                {{ t(boards[board].unit) }}
-              </span>
-            </span>
           </li>
         </ol>
 
         <ol
-          v-if="entries.length > 3"
-          start="4"
+          v-if="entries.length"
           class="m-0 mt-6 list-none rounded-[3px] bg-[#103960] p-0 px-3 min-[532px]:px-6"
         >
           <li
-            v-for="(entry, index) in entries.slice(3)"
+            v-for="(entry, index) in entries"
             :key="entry.user.id"
             class="border-b border-solid border-[#0e3955] last:border-b-0"
           >
@@ -167,9 +150,10 @@ useSeoMeta({ title: () => t("Leaderboards") });
               class="flex items-center gap-3 py-2 text-white hover:text-white"
             >
               <span
-                class="font-ubuntu-condensed w-7 shrink-0 text-right text-xl leading-[1.2] text-[#7ecaee]"
+                class="font-ubuntu-condensed w-7 shrink-0 text-right text-xl leading-[1.2]"
+                :class="places[index]?.rank || 'text-[#7ecaee]'"
               >
-                {{ index + 4 }}
+                {{ index + 1 }}
               </span>
 
               <span
