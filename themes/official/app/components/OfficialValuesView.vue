@@ -24,9 +24,59 @@ const route = useRoute();
 
 const search = ref(String(route.query.search || ""));
 
+// The list filters live here so category and search changes swap the list in place.
+const filters = reactive({
+  category: String(route.params.category || route.query.category || ""),
+  search: String(route.query.search || ""),
+});
+
+const switching = ref(false);
+
+type ValuesData = {
+  value: Value | null;
+  categories: Category[];
+  navigation: Category[];
+};
+
+const cache = new Map<string, ValuesData>();
+
+async function fetchList(category: string, query: string): Promise<ValuesData> {
+  const key = `${category}|${query}`;
+
+  const cached = cache.get(key);
+
+  if (cached) {
+    return cached;
+  }
+
+  const navigation = data.value?.navigation?.length
+    ? data.value.navigation
+    : (await api<Category[]>("/rare-values")).data;
+
+  const params = new URLSearchParams();
+
+  if (query) {
+    params.set("search", query);
+  }
+
+  if (category) {
+    params.set("category", category);
+  }
+
+  const categories = params.size
+    ? (await api<Category[]>(`/rare-values?${params}`)).data
+    : navigation;
+
+  const result = { value: null, categories, navigation };
+
+  cache.set(key, result);
+
+  return result;
+}
+
 const { data, error, status } = await useAsyncData(
-  computed(() => `rare-values:${route.fullPath}`),
-  async () => {
+  computed(() => `rare-values:${route.params.id || "list"}`),
+  async (): Promise<ValuesData> => {
     if (route.params.id) {
       return {
         value: (
@@ -39,40 +89,62 @@ const { data, error, status } = await useAsyncData(
       };
     }
 
-    const navigation = (await api<Category[]>("/rare-values")).data;
-
-    const params = new URLSearchParams();
-
-    if (route.query.search) {
-      params.set("search", String(route.query.search));
-    }
-
-    if (route.params.category || route.query.category) {
-      params.set(
-        "category",
-        String(route.params.category || route.query.category),
-      );
-    }
-
-    const categories = params.size
-      ? (await api<Category[]>(`/rare-values?${params}`)).data
-      : navigation;
-
-    return { value: null, categories, navigation };
+    return fetchList(filters.category, filters.search);
   },
 );
 
+async function show(category: string, query: string) {
+  filters.category = category;
+
+  filters.search = query;
+
+  const path = category
+    ? `/values/category/${encodeURIComponent(category)}`
+    : "/values";
+
+  const url = query ? `${path}?search=${encodeURIComponent(query)}` : path;
+
+  window.history.replaceState(
+    { ...window.history.state, current: url },
+    "",
+    url,
+  );
+
+  switching.value = true;
+
+  try {
+    data.value = await fetchList(category, query);
+  } finally {
+    switching.value = false;
+  }
+}
+
+// Swap categories in place: a route change would remount the whole page.
+function choose(category: string, event: MouseEvent) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+    return;
+  }
+
+  event.preventDefault();
+
+  if (category !== filters.category || filters.search) {
+    search.value = "";
+
+    void show(category, "");
+  }
+}
+
 const value = computed(() => data.value?.value);
 
-const activeCategory = computed(() =>
-  String(route.params.category || route.query.category || ""),
-);
+const activeCategory = computed(() => filters.category);
 
 const categories = computed(() =>
   (data.value?.categories || []).filter(
     (category) => activeCategory.value || category.values.length,
   ),
 );
+
+const listKey = computed(() => `${filters.category}|${filters.search}`);
 
 const navLink =
   "block border-b border-[#0e3955] py-2 text-white last:border-b-0 hover:underline";
@@ -203,9 +275,7 @@ const navLink =
       >
         <form
           class="flex flex-col gap-3"
-          @submit.prevent="
-            navigateTo({ path: '/values', query: search ? { search } : {} })
-          "
+          @submit.prevent="show('', search.trim())"
         >
           <input
             v-model="search"
@@ -222,7 +292,9 @@ const navLink =
       </OfficialShopBox>
 
       <div
-        class="flex flex-col gap-6 min-[959px]:col-start-1 min-[959px]:row-span-3 min-[959px]:row-start-1"
+        :key="listKey"
+        class="flex animate-[official-swap_220ms_ease-out] flex-col gap-6 transition-opacity duration-150 motion-reduce:animate-none min-[959px]:col-start-1 min-[959px]:row-span-3 min-[959px]:row-start-1"
+        :class="{ 'opacity-60': switching }"
       >
         <OfficialShopBox
           v-for="category in categories"
@@ -247,12 +319,12 @@ const navLink =
         </OfficialShopBox>
 
         <section
-          v-if="!categories.length && status !== 'pending'"
+          v-if="!categories.length && status !== 'pending' && !switching"
           class="rounded-[3px] bg-[#103960] p-3 text-center min-[532px]:p-6"
         >
           <p class="m-0 text-xl leading-[1.4] text-white">
             {{
-              route.query.search
+              filters.search
                 ? t("No rares match your search.")
                 : t("We currently have no rares listed here")
             }}
@@ -260,7 +332,7 @@ const navLink =
 
           <p class="m-0 mt-1.5 leading-[1.4]">
             {{
-              route.query.search
+              filters.search
                 ? t("Check the spelling or try a shorter name.")
                 : t("The hotel team adds values here. Check back soon!")
             }}
@@ -273,24 +345,26 @@ const navLink =
         class="min-[959px]:col-start-2 min-[959px]:row-start-2"
       >
         <nav :aria-label="t('Rare categories')">
-          <NuxtLink
-            to="/values"
+          <a
+            href="/values"
             :class="[navLink, { underline: !activeCategory }]"
+            @click="choose('', $event)"
           >
             {{ t("All values") }}
-          </NuxtLink>
+          </a>
 
-          <NuxtLink
+          <a
             v-for="category in data?.navigation || []"
             :key="category.id"
-            :to="`/values/category/${category.id}`"
+            :href="`/values/category/${category.id}`"
             :class="[
               navLink,
               { underline: activeCategory === String(category.id) },
             ]"
+            @click="choose(String(category.id), $event)"
           >
             {{ category.name }}
-          </NuxtLink>
+          </a>
         </nav>
       </OfficialShopBox>
     </div>
