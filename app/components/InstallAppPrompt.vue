@@ -113,190 +113,192 @@ async function copyLink() {
     </div>
   </div>
 
-  <div
-    v-if="visible && guideOpen"
-    class="fixed inset-0 z-[95] bg-black/60"
-    @click.self="guideOpen = false"
-    @keydown.esc="guideOpen = false"
-  >
-    <section
-      class="absolute flex max-h-[calc(100dvh-6rem)] flex-col overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--panel)] pb-4 text-[var(--text)] shadow-[0_12px_32px_rgb(0_0_0/0.45)]"
-      :class="
-        iPhone
-          ? 'inset-x-3 bottom-[calc(3.75rem+env(safe-area-inset-bottom))]'
-          : 'top-[calc(4rem+env(safe-area-inset-top))] right-4 w-[min(380px,calc(100vw-2rem))]'
-      "
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="install-guide-title"
-    >
-      <header
-        class="flex items-center gap-3 bg-[var(--header)] px-4 py-3 [&_h2]:text-base [&_h2]:font-bold"
-      >
-        <img
-          src="/pwa/apple-touch-icon.png"
-          alt=""
-          class="size-10 shrink-0 rounded-[9px]"
-          width="40"
-          height="40"
-        />
-
-        <h2 id="install-guide-title" class="flex-1">
-          {{ t("Add :hotel to your Home Screen", { hotel }) }}
-        </h2>
-
-        <button
-          ref="closeButton"
-          class="size-11 shrink-0 rounded-md border-0 bg-transparent p-0 text-[var(--muted)] hover:text-[var(--text)] hover:brightness-100 [&_svg]:size-5"
-          :aria-label="t('Close')"
-          @click="guideOpen = false"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
-      </header>
-
-      <div v-if="platform === 'ios-in-app'" class="grid gap-3 px-4 pt-4 text-sm">
-        <p>
-          {{
-            t(
-              "This in-app browser cannot add apps to your Home Screen. Open this page in Safari, then tap Show me how again.",
-            )
-          }}
-        </p>
-
-        <p class="text-[var(--muted)]">
-          {{
-            t(
-              "Tip: tap the menu of this app and choose Open in Safari, or copy the link and paste it in Safari.",
-            )
-          }}
-        </p>
-
-        <button
-          class="min-h-11 rounded-md border-2 border-[#cf9d15] bg-[#eeb425] px-4 font-bold text-white hover:bg-[#e3aa1e]"
-          @click="copyLink"
-        >
-          {{ linkCopied ? t("Link copied") : t("Copy link") }}
-        </button>
-      </div>
-
-      <ol
-        v-else
-        class="grid gap-3 px-4 pt-4 text-sm [&_li]:flex [&_li]:items-center [&_li]:gap-3 [&_svg]:inline [&_svg]:size-6 [&_svg]:align-middle [&_svg]:text-[#0a84ff]"
-      >
-        <li>
-          <span
-            class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
-            >1</span
-          >
-
-          <span v-if="platform === 'ios-browser'">
-            {{ t("Tap the Share button") }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('Share')" role="img">
-              <path d="M12 3v12M8 7l4-4 4 4" />
-              <path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5" />
-            </svg>
-            {{ t("in the address bar.") }}
-          </span>
-
-          <span v-else-if="shareInMoreMenu && !iPad">
-            {{ t("Tap the menu button") }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" :aria-label="t('Menu')" role="img">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-            {{ t("on the left of the address bar, then tap Share") }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('Share')" role="img">
-              <path d="M12 3v12M8 7l4-4 4 4" />
-              <path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5" />
-            </svg>
-          </span>
-
-          <span v-else>
-            {{ t("Tap the Share button") }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('Share')" role="img">
-              <path d="M12 3v12M8 7l4-4 4 4" />
-              <path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5" />
-            </svg>
-            {{
-              iPad
-                ? t("at the top of the screen.")
-                : t("in the toolbar at the bottom of the screen.")
-            }}
-          </span>
-        </li>
-
-        <li>
-          <span
-            class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
-            >2</span
-          >
-
-          <span>
-            {{ t("Scroll down and choose") }}
-            <strong class="whitespace-nowrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="16" rx="4" />
-                <path d="M12 8.5v7M8.5 12h7" />
-              </svg>
-              {{ t("Add to Home Screen") }}</strong
-            >.
-          </span>
-        </li>
-
-        <li>
-          <span
-            class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
-            >3</span
-          >
-
-          <span>
-            {{ t("Tap") }} <strong>{{ t("Add") }}</strong>.
-            {{ t(":hotel now opens full screen from your Home Screen.", { hotel }) }}
-          </span>
-        </li>
-
-        <li v-if="platform === 'ios-browser'" class="text-[var(--muted)]">
-          {{
-            t(
-              "Don't see Add to Home Screen? Update iOS to 16.4 or newer, or open this page in Safari.",
-            )
-          }}
-        </li>
-      </ol>
-
-      <div class="px-4 pt-4">
-        <button
-          class="min-h-11 w-full rounded-md border-2 border-[var(--accent-border)] bg-[var(--accent)] font-bold text-white"
-          @click="finish"
-        >
-          {{ t("Got it") }}
-        </button>
-      </div>
-    </section>
-
+  <Teleport to="body">
     <div
-      v-if="arrow"
-      class="pointer-events-none absolute animate-bounce text-[#eeb425] drop-shadow-[0_2px_0_rgb(0_0_0/0.6)] [&_svg]:size-10"
-      :class="{
-        'bottom-[calc(0.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2':
-          arrow === 'bottom',
-        'bottom-[calc(0.25rem+env(safe-area-inset-bottom))] left-[28%] -translate-x-1/2':
-          arrow === 'bottom-left',
-        'top-1 right-24 rotate-180': arrow === 'top',
-      }"
-      aria-hidden="true"
+      v-if="visible && guideOpen"
+      class="fixed inset-0 z-[95] bg-black/60"
+      @click.self="guideOpen = false"
+      @keydown.esc="guideOpen = false"
     >
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M10 3h4v11h4.5L12 21l-6.5-7H10z" />
-      </svg>
+      <section
+        class="absolute flex max-h-[calc(100dvh-6rem)] flex-col overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--panel)] pb-4 text-[var(--text)] shadow-[0_12px_32px_rgb(0_0_0/0.45)]"
+        :class="
+          iPhone
+            ? 'inset-x-3 bottom-[calc(3.75rem+env(safe-area-inset-bottom))]'
+            : 'top-[calc(4rem+env(safe-area-inset-top))] right-4 w-[min(380px,calc(100vw-2rem))]'
+        "
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="install-guide-title"
+      >
+        <header
+          class="flex items-center gap-3 bg-[var(--header)] px-4 py-3 [&_h2]:text-base [&_h2]:font-bold"
+        >
+          <img
+            src="/pwa/apple-touch-icon.png"
+            alt=""
+            class="size-10 shrink-0 rounded-[9px]"
+            width="40"
+            height="40"
+          />
+
+          <h2 id="install-guide-title" class="flex-1">
+            {{ t("Add :hotel to your Home Screen", { hotel }) }}
+          </h2>
+
+          <button
+            ref="closeButton"
+            class="size-11 shrink-0 rounded-md border-0 bg-transparent p-0 text-[var(--muted)] hover:text-[var(--text)] hover:brightness-100 [&_svg]:size-5"
+            :aria-label="t('Close')"
+            @click="guideOpen = false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div v-if="platform === 'ios-in-app'" class="grid gap-3 px-4 pt-4 text-sm">
+          <p>
+            {{
+              t(
+                "This in-app browser cannot add apps to your Home Screen. Open this page in Safari, then tap Show me how again.",
+              )
+            }}
+          </p>
+
+          <p class="text-[var(--muted)]">
+            {{
+              t(
+                "Tip: tap the menu of this app and choose Open in Safari, or copy the link and paste it in Safari.",
+              )
+            }}
+          </p>
+
+          <button
+            class="min-h-11 rounded-md border-2 border-[#cf9d15] bg-[#eeb425] px-4 font-bold text-white hover:bg-[#e3aa1e]"
+            @click="copyLink"
+          >
+            {{ linkCopied ? t("Link copied") : t("Copy link") }}
+          </button>
+        </div>
+
+        <ol
+          v-else
+          class="grid gap-3 px-4 pt-4 text-sm [&_li]:flex [&_li]:items-center [&_li]:gap-3 [&_svg]:inline [&_svg]:size-6 [&_svg]:align-middle [&_svg]:text-[#0a84ff]"
+        >
+          <li>
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
+              >1</span
+            >
+
+            <span v-if="platform === 'ios-browser'">
+              {{ t("Tap the Share button") }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('Share')" role="img">
+                <path d="M12 3v12M8 7l4-4 4 4" />
+                <path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5" />
+              </svg>
+              {{ t("in the address bar.") }}
+            </span>
+
+            <span v-else-if="shareInMoreMenu && !iPad">
+              {{ t("Tap the menu button") }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" :aria-label="t('Menu')" role="img">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+              {{ t("on the left of the address bar, then tap Share") }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('Share')" role="img">
+                <path d="M12 3v12M8 7l4-4 4 4" />
+                <path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5" />
+              </svg>
+            </span>
+
+            <span v-else>
+              {{ t("Tap the Share button") }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" :aria-label="t('Share')" role="img">
+                <path d="M12 3v12M8 7l4-4 4 4" />
+                <path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5" />
+              </svg>
+              {{
+                iPad
+                  ? t("at the top of the screen.")
+                  : t("in the toolbar at the bottom of the screen.")
+              }}
+            </span>
+          </li>
+
+          <li>
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
+              >2</span
+            >
+
+            <span>
+              {{ t("Scroll down and choose") }}
+              <strong class="whitespace-nowrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="4" />
+                  <path d="M12 8.5v7M8.5 12h7" />
+                </svg>
+                {{ t("Add to Home Screen") }}</strong
+              >.
+            </span>
+          </li>
+
+          <li>
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
+              >3</span
+            >
+
+            <span>
+              {{ t("Tap") }} <strong>{{ t("Add") }}</strong>.
+              {{ t(":hotel now opens full screen from your Home Screen.", { hotel }) }}
+            </span>
+          </li>
+
+          <li v-if="platform === 'ios-browser'" class="text-[var(--muted)]">
+            {{
+              t(
+                "Don't see Add to Home Screen? Update iOS to 16.4 or newer, or open this page in Safari.",
+              )
+            }}
+          </li>
+        </ol>
+
+        <div class="px-4 pt-4">
+          <button
+            class="min-h-11 w-full rounded-md border-2 border-[var(--accent-border)] bg-[var(--accent)] font-bold text-white"
+            @click="finish"
+          >
+            {{ t("Got it") }}
+          </button>
+        </div>
+      </section>
+
+      <div
+        v-if="arrow"
+        class="pointer-events-none absolute animate-bounce text-[#eeb425] drop-shadow-[0_2px_0_rgb(0_0_0/0.6)] [&_svg]:size-10"
+        :class="{
+          'bottom-[calc(0.25rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2':
+            arrow === 'bottom',
+          'bottom-[calc(0.25rem+env(safe-area-inset-bottom))] left-[28%] -translate-x-1/2':
+            arrow === 'bottom-left',
+          'top-1 right-24 rotate-180': arrow === 'top',
+        }"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10 3h4v11h4.5L12 21l-6.5-7H10z" />
+        </svg>
+      </div>
     </div>
-  </div>
+  </Teleport>
 </template>
