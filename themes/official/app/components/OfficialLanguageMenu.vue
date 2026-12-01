@@ -1,4 +1,6 @@
 <script setup lang="ts">
+defineProps<{ list?: boolean }>();
+
 const { t, locale, setLocale } = useLocale();
 
 const { session, initialize } = useSession();
@@ -76,8 +78,37 @@ onBeforeUnmount(() =>
 </script>
 
 <template>
+  <ul
+    v-if="list && languages.length > 1"
+    class="m-0 list-none p-0"
+    :aria-label="t('Language')"
+  >
+    <li v-for="language in languages" :key="language.code">
+      <button
+        type="button"
+        :lang="tags[language.code] ?? language.code"
+        :aria-current="language.code === locale ? 'true' : undefined"
+        :disabled="busy"
+        class="font-ubuntu-condensed flex min-h-0 w-full cursor-pointer items-center justify-start gap-3 rounded-none border-0 bg-transparent px-5 py-2 text-left text-base leading-[22px] font-normal uppercase shadow-none transition-none hover:bg-black/5 hover:brightness-100"
+        :class="
+          language.code === locale
+            ? 'text-[#09c] hover:text-[#09c]'
+            : 'text-[#036] hover:text-[#036]'
+        "
+        @click="choose(language.code)"
+      >
+        <img
+          :src="`/assets/images/icons/flags/${language.code}.png`"
+          alt=""
+          class="block h-auto shrink-0"
+        />
+        {{ language.name }}
+      </button>
+    </li>
+  </ul>
+
   <div
-    v-if="languages.length > 1"
+    v-else-if="languages.length > 1"
     ref="root"
     class="relative"
     @keydown.esc="close"
