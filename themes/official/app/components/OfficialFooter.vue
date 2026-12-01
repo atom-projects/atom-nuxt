@@ -1,19 +1,7 @@
 <script setup lang="ts">
-const { t, locale, setLocale } = useLocale();
+const { t } = useLocale();
 
-const { session, initialize } = useSession();
-
-const { busy, run } = usePage();
-
-const languages = computed(() => session.bootstrap.locales || []);
-
-async function changeLocale(value: string) {
-  await run(async () => {
-    await setLocale(value);
-
-    await initialize();
-  });
-}
+const { session } = useSession();
 
 const hotel = computed(() => session.bootstrap.hotel_name || "Atom Hotel");
 
@@ -44,35 +32,6 @@ const links = [
             >
               {{ t(link.label) }}
             </NuxtLink>
-          </li>
-        </ul>
-
-        <ul
-          v-if="languages.length > 1"
-          :aria-label="t('Language')"
-          class="m-0 mt-[0.75em] flex list-none flex-wrap justify-center gap-2 p-0 min-[767px]:justify-start"
-        >
-          <li v-for="language in languages" :key="language.locale">
-            <button
-              type="button"
-              :title="language.name"
-              :aria-current="language.locale === locale ? 'true' : undefined"
-              :disabled="busy"
-              class="flex min-h-0 rounded-[2px] border-0 p-[3px]"
-              :class="
-                language.locale === locale
-                  ? 'bg-[#1e4a6b]'
-                  : 'bg-transparent opacity-60 hover:opacity-100'
-              "
-              @click="changeLocale(language.locale)"
-            >
-              <img
-                :src="`/assets/images/icons/flags/${language.locale}.png`"
-                alt=""
-                class="block h-auto"
-              />
-              <span class="sr-only">{{ language.name }}</span>
-            </button>
           </li>
         </ul>
 
