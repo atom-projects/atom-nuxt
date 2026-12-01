@@ -63,11 +63,11 @@ const heading =
           class="flex w-full items-center justify-end bg-[#00334c] p-2.5 min-[767px]:min-h-[412px] min-[767px]:bg-transparent min-[1199px]:pl-[620px]"
         >
           <div
-            class="relative m-auto max-w-[360px] text-center min-[767px]:mx-0 min-[767px]:mt-[110px] min-[767px]:mb-5 min-[767px]:max-w-none min-[767px]:rounded-[3px] min-[767px]:bg-black/25 min-[767px]:px-[15px] min-[767px]:pb-[15px]"
+            class="relative m-auto w-full max-w-[360px] text-center min-[767px]:mx-0 min-[767px]:w-auto min-[767px]:mt-[110px] min-[767px]:mb-5 min-[767px]:max-w-none min-[767px]:rounded-[3px] min-[767px]:bg-black/25 min-[767px]:px-[15px] min-[767px]:pb-[15px]"
           >
             <button
               type="button"
-              class="font-ubuntu-condensed ml-[57vw] inline-block w-[120px] rounded-[3px] border-0 bg-transparent p-0 text-right text-base leading-[17px] font-normal text-white uppercase hover:bg-transparent hover:brightness-100 min-[767px]:hidden"
+              class="font-ubuntu-condensed ml-auto block w-fit rounded-[3px] border-0 bg-transparent p-0 text-right text-base leading-[17px] font-normal text-white uppercase hover:bg-transparent hover:brightness-100 min-[767px]:hidden"
               :aria-expanded="loginOpen"
               @click="loginOpen = !loginOpen"
             >
