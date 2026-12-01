@@ -148,6 +148,10 @@ function spriteStyle(icon: Icon, active: boolean) {
           </span>
         </NuxtLink>
       </li>
+
+      <li class="px-1.5">
+        <OfficialLanguageMenu />
+      </li>
     </ul>
   </nav>
 </template>
