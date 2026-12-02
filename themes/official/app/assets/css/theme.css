@@ -108,21 +108,6 @@
 }
 
 /* Page changes. The plugin `page-load.client.ts` sets `data-page-load`. */
-.official-page-content {
-  transition: opacity 0.1s ease-out;
-}
-
-/* The new page stays in the document while it loads, so its images can load. */
-html[data-page-load="arriving"] .official-page-content {
-  visibility: hidden;
-  opacity: 0;
-  transition: none;
-}
-
-html[data-page-swap] .official-page-content {
-  transition: none;
-}
-
 html[data-page-load]::before {
   position: fixed;
   top: 0;
@@ -147,31 +132,14 @@ html[data-page-load]::before {
   }
 }
 
-/* The swap is instant. Only the new content fades in, briefly, so the header
-   and the background never flash. */
-html[data-page-swap] .official-page-content {
-  view-transition-name: official-content;
-}
-
-html[data-page-swap]::view-transition-old(root),
-html[data-page-swap]::view-transition-old(official-content) {
+/* The swap has no animation. */
+html[data-page-swap]::view-transition-old(root) {
   display: none;
 }
 
 html[data-page-swap]::view-transition-new(root),
-html[data-page-swap]::view-transition-group(root),
-html[data-page-swap]::view-transition-group(official-content) {
+html[data-page-swap]::view-transition-group(root) {
   animation: none;
-}
-
-html[data-page-swap]::view-transition-new(official-content) {
-  animation: 0.1s ease-out both official-page-in;
-}
-
-@keyframes official-page-in {
-  from {
-    opacity: 0;
-  }
 }
 
 @keyframes official-swap {

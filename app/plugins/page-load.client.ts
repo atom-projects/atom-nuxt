@@ -1,8 +1,8 @@
-// Keeps the old page on screen until the next page, its data and its visible
-// images are ready, then swaps them in one move. Themes style the states through
-// the `data-page-load` attribute on <html>: "leaving" while the old page still
-// shows, "arriving" while the new page finishes loading out of sight.
-const FREEZE_LIMIT = 600;
+// Keeps the old page on screen until the next page and its data are ready, then
+// swaps them in one step. While it waits, <html> carries `data-page-load`, which
+// themes use to draw a progress bar.
+const FREEZE_LIMIT = 500;
+const IMAGE_WAIT = 150;
 const LONGEST = 5000;
 
 const wait = (time: number) =>
@@ -34,39 +34,32 @@ export default defineNuxtPlugin((nuxtApp) => {
   }
 
   // The browser holds a picture of the old page until `release` runs, then
-  // cross-fades to the new one. Past the limit the live page shows again.
+  // shows the new one. Past the limit the live page shows again. The page change
+  // does not wait for the picture, so loading starts at once.
   function freeze() {
     if (
       !document.startViewTransition ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      return Promise.resolve();
+      return;
     }
 
-    return new Promise<void>((captured) => {
-      const transition = document.startViewTransition(() => {
-        captured();
+    const held = new Promise<void>((done) => {
+      release = done;
 
-        return new Promise<void>((done) => {
-          release = done;
-
-          setTimeout(done, FREEZE_LIMIT);
-        });
-      });
-
-      root.dataset.pageSwap = "";
-
-      const clear = () => delete root.dataset.pageSwap;
-
-      transition.finished.then(clear, clear);
-
-      transition.ready.catch(() => captured());
+      setTimeout(done, FREEZE_LIMIT);
     });
+
+    const transition = document.startViewTransition(() => held);
+
+    root.dataset.pageSwap = "";
+
+    const clear = () => delete root.dataset.pageSwap;
+
+    transition.finished.then(clear, clear);
   }
 
   async function reveal(current: number) {
-    root.dataset.pageLoad = "arriving";
-
     await nextTick();
 
     // Not an animation frame: the browser draws no frames while it holds the picture.
@@ -75,7 +68,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     await Promise.race([
       pageWorkDone()
         .then(() => nextTick())
-        .then(() => imagesInViewLoaded()),
+        .then(() => Promise.race([imagesInViewLoaded(), wait(IMAGE_WAIT)])),
       wait(LONGEST),
     ]);
 
@@ -88,7 +81,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     mounted = true;
   });
 
-  router.beforeResolve(async (to, from) => {
+  router.beforeResolve((to, from) => {
     const sameDocument =
       to.fullPath.split("#")[0] === from.fullPath.split("#")[0];
 
@@ -106,7 +99,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     giveUp = setTimeout(finish, LONGEST * 2);
 
-    await freeze();
+    freeze();
   });
 
   router.afterEach(async (_to, _from, failure) => {
