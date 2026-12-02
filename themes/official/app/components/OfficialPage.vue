@@ -51,7 +51,7 @@ const forgotPage = computed(
           </div>
         </div>
 
-        <template v-else>
+        <div v-else class="official-page-content">
           <h1
             v-if="title"
             class="font-ubuntu-condensed m-0 mb-[0.6em] text-4xl leading-[1.2] font-normal text-white uppercase [text-shadow:0_1px_rgba(0,0,0,0.3)]"
@@ -60,7 +60,7 @@ const forgotPage = computed(
           </h1>
 
           <slot />
-        </template>
+        </div>
       </main>
     </div>
 

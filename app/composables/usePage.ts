@@ -1,5 +1,6 @@
 import { ref } from "vue";
 import { ApiError } from "~/utils/api";
+import { holdPage } from "~/utils/pageLoad";
 
 export function usePage() {
   const busy = ref(false);
@@ -24,7 +25,7 @@ export function usePage() {
     success.value = "";
 
     try {
-      await action();
+      await holdPage(action());
 
       success.value = message;
     } catch (failure) {

@@ -107,6 +107,72 @@
   }
 }
 
+/* Page changes. The plugin `page-load.client.ts` sets `data-page-load`. */
+.official-page-content {
+  transition: opacity 0.2s ease-out;
+}
+
+/* A slow page change dims the old page after a moment. */
+html[data-page-load="leaving"] .official-page-content {
+  opacity: 0.45;
+  transition: opacity 0.25s ease-out 0.15s;
+}
+
+/* The new page stays in the document while it loads, so its images can load. */
+html[data-page-load="arriving"] .official-page-content {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+
+html[data-page-swap] .official-page-content {
+  transition: none;
+}
+
+html[data-page-load]::before {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ffc800, #fff3b0);
+  box-shadow: 0 0 8px rgb(255 200 0 / 0.7);
+  content: "";
+  transform-origin: left;
+  animation: official-page-bar 4s cubic-bezier(0.1, 0.7, 0.2, 1) 0.15s both;
+}
+
+@keyframes official-page-bar {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+html[data-page-swap]::view-transition-old(root) {
+  animation: 0.12s ease-in both official-page-out;
+}
+
+html[data-page-swap]::view-transition-new(root) {
+  animation: 0.24s ease-out both official-page-in;
+}
+
+@keyframes official-page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes official-page-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes official-swap {
   from {
     opacity: 0;
