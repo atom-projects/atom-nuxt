@@ -17,6 +17,11 @@ export default defineNuxtRouteMiddleware(async (to) => {
     );
   }
 
+  // A new hotel is set up in the backend's web installer first.
+  if (session.bootstrap.installed === false) {
+    return navigateTo("/install/", { external: true });
+  }
+
   const redirect = accessDestination(to.path, !!to.meta.auth, session);
 
   // Themes with a login overlay keep guests on the page and ask them to log in there.
