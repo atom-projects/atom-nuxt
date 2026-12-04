@@ -7,6 +7,8 @@ defineProps<{
 
 const { t } = useLocale();
 
+const { roomState } = useServerLabels();
+
 const roomColors: Record<string, string> = {
   open: "bg-green-100 dark:bg-green-900",
   invisible: "bg-green-100 dark:bg-green-900",
@@ -24,7 +26,7 @@ const roomColors: Record<string, string> = {
     <span
       class="size-8 shrink-0 rounded"
       :class="roomColors[room.state]"
-      :title="room.state"
+      :title="roomState(room.state)"
     ></span>
 
     <div class="min-w-0">

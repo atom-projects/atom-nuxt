@@ -3,6 +3,8 @@ definePageMeta({ auth: true });
 
 const { t } = useLocale();
 
+const { currencyLabel } = useServerLabels();
+
 useHead({
   link: [
     {
@@ -72,12 +74,7 @@ const valid = computed(
 const purchaseLabel = computed(
   () =>
     `${t("Buy badge")} (${config.value.cost ?? "…"} ${
-      config.value.currency
-        ? t(
-            config.value.currency.charAt(0).toUpperCase() +
-              config.value.currency.slice(1),
-          )
-        : ""
+      config.value.currency ? currencyLabel(config.value.currency) : ""
     })`,
 );
 
@@ -132,7 +129,7 @@ async function buy() {
     !window.confirm(
       t("badge_purchase_confirmation", {
         cost: config.value.cost,
-        currency: config.value.currency || "",
+        currency: currencyLabel(config.value.currency || ""),
       }),
     )
   ) {

@@ -6,6 +6,8 @@ definePageMeta({ layout: "default" });
 
 const { t } = useLocale();
 
+const { banType } = useServerLabels();
+
 const { api, safeUrl } = useApi();
 
 const { session } = useSession();
@@ -67,7 +69,7 @@ const row =
     >
       <div :class="row">
         <dt class="text-white">{{ t("Ban type") }}</dt>
-        <dd class="m-0 text-right">{{ ban.type }}</dd>
+        <dd class="m-0 text-right">{{ banType(ban.type) }}</dd>
       </div>
 
       <div :class="row">

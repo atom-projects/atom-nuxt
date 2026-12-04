@@ -7,6 +7,8 @@ const props = defineProps<{ section: string; title: string }>();
 
 const { t, locale } = useLocale();
 
+const { applicationStatus } = useServerLabels();
+
 const { api } = useApi();
 
 const { session } = useSession();
@@ -189,12 +191,7 @@ async function apply() {
               class="font-ubuntu rounded-[6px] px-1.5 py-0.5 text-sm leading-[1.4] normal-case [text-shadow:none]"
               :class="statusColors[item.application_status]"
             >
-              {{
-                t(
-                  item.application_status.charAt(0).toUpperCase() +
-                    item.application_status.slice(1),
-                )
-              }}
+              {{ applicationStatus(item.application_status) }}
             </span>
           </OfficialCommunityGroupHeading>
 

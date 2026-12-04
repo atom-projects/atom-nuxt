@@ -85,7 +85,7 @@ const palette = [
           :key="swatch"
           class="relative flex h-10 w-full max-w-[38px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded border-[3px] border-[#b6bec5] bg-center bg-no-repeat text-black after:absolute after:inset-x-0 after:top-0 after:z-2 after:h-1/2 after:bg-white/10 !p-0"
           :style="{ backgroundColor: swatch }"
-          :aria-label="`Use color ${swatch}`"
+          :aria-label="t('Use color :color', { color: swatch })"
           @click="emit('select', swatch)"
         ></button>
 
@@ -106,7 +106,7 @@ const palette = [
           :key="swatch"
           class="relative flex h-10 w-full max-w-[38px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded border-[3px] border-[#b6bec5] bg-center bg-no-repeat text-black after:absolute after:inset-x-0 after:top-0 after:z-2 after:h-1/2 after:bg-white/10 !p-0"
           :style="{ backgroundColor: swatch }"
-          :aria-label="`Use color ${swatch}`"
+          :aria-label="t('Use color :color', { color: swatch })"
           @click="emit('select', swatch)"
         ></button>
       </div>

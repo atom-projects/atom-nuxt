@@ -5,6 +5,8 @@ defineProps<{ ban: Data<"BanInfo"> | null; error?: string }>();
 
 const { t } = useLocale();
 
+const { banType } = useServerLabels();
+
 const { safeUrl } = useApi();
 
 const { session } = useSession();
@@ -43,7 +45,7 @@ function expiry(timestamp: number | null): string {
           <div v-if="ban" class="max-w-[380px]">
             <p>
               <strong>{{ t("Ban type:") }}</strong>
-              {{ ban.type }}
+              {{ banType(ban.type) }}
             </p>
 
             <p>

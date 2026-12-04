@@ -4,6 +4,8 @@ import { money } from "~/utils/money";
 
 const { t } = useLocale();
 
+const { orderStatus } = useServerLabels();
+
 const { api } = useApi();
 
 const { refreshUser } = useSession();
@@ -128,7 +130,7 @@ onMounted(() => run(load));
                   class="inline-block px-3 py-0.5 text-sm leading-[1.4] font-bold"
                   :class="statusPill"
                 >
-                  {{ order.status }}
+                  {{ orderStatus(order.status) }}
                 </strong>
               </dd>
             </dl>

@@ -6,6 +6,8 @@ import type { Data } from "~/utils/api";
 
 const { t } = useLocale();
 
+const { orderStatus } = useServerLabels();
+
 const { api } = useApi();
 
 const { refreshUser } = useSession();
@@ -83,7 +85,7 @@ onMounted(() => run(load));
 
     <p>
       {{ t("Status:") }}
-      <strong>{{ order.status }}</strong>
+      <strong>{{ orderStatus(order.status) }}</strong>
     </p>
 
     <p

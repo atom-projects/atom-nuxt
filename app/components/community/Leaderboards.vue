@@ -37,6 +37,10 @@ const boardTitles: Record<string, string> = {
   achievementScores: "Achievement score",
 };
 
+function boardLabel(names: Record<string, string>, key: string): string {
+  return names[key] ? t(names[key]) : key;
+}
+
 const { data: boards, error } = await useAsyncData(
   "community:leaderboard",
   async () => (await api<Data<"Leaderboards">>("/leaderboards")).data,
@@ -66,9 +70,7 @@ const { data: boards, error } = await useAsyncData(
             :src="`/assets/images/icons/${boardIcons[String(key)]}`"
             alt=""
           />
-          {{
-            t((isAtom ? boardTitles : boardNames)[String(key)] || String(key))
-          }}
+          {{ boardLabel(isAtom ? boardTitles : boardNames, String(key)) }}
         </h2>
 
         <LeaderboardEntry
@@ -77,13 +79,7 @@ const { data: boards, error } = await useAsyncData(
           :entry="entry"
           :index="index"
           :online-time="key === 'mostOnline'"
-          :label="
-            t(
-              key === 'mostOnline'
-                ? 'Hours online'
-                : boardNames[String(key)] || String(key),
-            )
-          "
+          :label="boardLabel(boardNames, String(key))"
         />
 
         <p v-if="!users.length" class="text-[var(--muted)]">

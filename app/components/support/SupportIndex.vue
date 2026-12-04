@@ -44,7 +44,7 @@ async function load(nextPage = 1) {
 }
 
 async function remove(ticketId: string) {
-  if (!window.confirm("Delete this support ticket and its replies?")) {
+  if (!window.confirm(t("Delete this support ticket and its replies?"))) {
     return;
   }
 

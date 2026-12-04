@@ -186,7 +186,7 @@ export function useBadgeCanvas(
       ?.getImageData(0, 0, 40, 40).data;
 
     if (!pixels) {
-      throw new Error("The badge canvas is unavailable.");
+      throw new Error(t("The badge canvas is unavailable."));
     }
 
     return badgeGif(pixels);

@@ -39,7 +39,11 @@ const photoViewer =
           <img
             class="h-full w-full object-cover object-center"
             :src="safeUrl(photo.url)"
-            :alt="`${t('Photo by')} ${photo.author?.username || t('Unknown')}`"
+            :alt="
+              t('Photo by :user', {
+                user: photo.author?.username || t('Unknown'),
+              })
+            "
           />
 
           <div

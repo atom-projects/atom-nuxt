@@ -79,7 +79,11 @@ async function load(nextPage: number) {
               : 'h-[250px] rounded-md shadow-[0_7px_16px_#0000004d,0_1px_0_#0000004d]'
           "
           :src="safeUrl(photo.url)"
-          :alt="`Photo by ${photo.author?.username || 'a hotel member'}`"
+          :alt="
+            t('Photo by :user', {
+              user: photo.author?.username || t('a hotel member'),
+            })
+          "
         />
 
         <span

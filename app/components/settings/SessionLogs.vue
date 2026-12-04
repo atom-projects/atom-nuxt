@@ -105,11 +105,11 @@ function lastActive(value: string): string {
           </td>
 
           <td class="border-0 px-4 py-2">
-            {{ String(item.is_current_device) }}
+            {{ t(item.is_current_device ? "Yes" : "No") }}
           </td>
 
           <td class="border-0 px-4 py-2">
-            {{ String(item.agent.is_desktop) }}
+            {{ t(item.agent.is_desktop ? "Yes" : "No") }}
           </td>
 
           <td class="border-0 px-4 py-2">{{ item.agent.platform || "" }}</td>

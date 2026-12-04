@@ -5,7 +5,9 @@ definePageMeta({ layout: "default" });
 
 setResponseStatus(404);
 
-useSeoMeta({ title: "Page not found" });
+const { t } = useLocale();
+
+useSeoMeta({ title: () => t("Page not found") });
 </script>
 
 <template>

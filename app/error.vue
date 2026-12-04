@@ -2,6 +2,8 @@
 import type { NuxtError } from "#app";
 
 defineProps<{ error: NuxtError }>();
+
+const { t } = useLocale();
 </script>
 
 <template>
@@ -9,19 +11,19 @@ defineProps<{ error: NuxtError }>();
     <h1>
       {{
         error.statusCode === 404
-          ? "Page not found"
-          : "The hotel is temporarily unavailable"
+          ? t("Page not found")
+          : t("The hotel is temporarily unavailable")
       }}
     </h1>
 
     <p>
       {{
         error.statusCode === 404
-          ? "We could not find the page you were looking for."
-          : "Please try again in a moment."
+          ? t("We could not find the page you were looking for.")
+          : t("Please try again in a moment.")
       }}
     </p>
 
-    <button @click="clearError({ redirect: '/' })">Back home</button>
+    <button @click="clearError({ redirect: '/' })">{{ t("Back home") }}</button>
   </main>
 </template>

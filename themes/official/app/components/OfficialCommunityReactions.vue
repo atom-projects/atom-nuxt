@@ -173,7 +173,7 @@ const chip =
     ></button>
 
     <p v-if="error" role="alert" class="m-0 px-6 pt-3 text-white">
-      {{ error }}
+      {{ t(error) }}
     </p>
 
     <div class="flex flex-wrap justify-center gap-3 px-6 py-6">
