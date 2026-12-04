@@ -40,7 +40,11 @@ type ValuesData = {
 
 const cache = new Map<string, ValuesData>();
 
-async function fetchList(category: string, query: string): Promise<ValuesData> {
+async function fetchList(
+  category: string,
+  query: string,
+  known: Category[] = [],
+): Promise<ValuesData> {
   const key = `${category}|${query}`;
 
   const cached = cache.get(key);
@@ -49,8 +53,8 @@ async function fetchList(category: string, query: string): Promise<ValuesData> {
     return cached;
   }
 
-  const navigation = data.value?.navigation?.length
-    ? data.value.navigation
+  const navigation = known.length
+    ? known
     : (await api<Category[]>("/rare-values")).data;
 
   const params = new URLSearchParams();
@@ -113,7 +117,7 @@ async function show(category: string, query: string) {
   switching.value = true;
 
   try {
-    data.value = await fetchList(category, query);
+    data.value = await fetchList(category, query, data.value?.navigation);
   } finally {
     switching.value = false;
   }
