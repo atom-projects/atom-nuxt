@@ -88,7 +88,7 @@ async function login() {
         role="alert"
         class="m-0 mb-3 list-none rounded-[3px] bg-[#b00049] p-3 text-white"
       >
-        <li v-for="message in messages" :key="message">{{ message }}</li>
+        <li v-for="message in messages" :key="message">{{ t(message) }}</li>
       </ul>
 
       <form class="m-0 flex flex-col gap-0" @submit.prevent="login">

@@ -11,7 +11,7 @@ const { t, available, busy, error, open } = useAirLauncher();
     </button>
 
     <p v-if="error" role="alert" class="mt-1 text-sm text-red-400">
-      {{ error }}
+      {{ t(error) }}
     </p>
   </template>
 </template>

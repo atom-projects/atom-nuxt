@@ -12,7 +12,7 @@ export function useApi() {
 
   const frontendOrigin = useRequestURL().origin;
 
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
 
   const state = useSessionState();
 
@@ -158,8 +158,8 @@ export function useApi() {
         error.message ||
           json?.message ||
           (status === 419
-            ? "Your session expired. Please submit the form again."
-            : `The request failed (${status}).`),
+            ? t("Your session expired. Please submit the form again.")
+            : t("The request failed (:status).", { status })),
         error.fields || json?.errors || {},
         typeof json?.vote_url === "string" ? json.vote_url : null,
       );

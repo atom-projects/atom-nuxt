@@ -68,10 +68,10 @@ watch(
           </svg>
 
           <div>
-            {{ props[kind] }}
+            {{ t(props[kind] as string) }}
             <ul v-if="kind === 'error' && fieldMessages.length">
               <li v-for="message in fieldMessages" :key="message">
-                {{ message }}
+                {{ t(message) }}
               </li>
             </ul>
           </div>

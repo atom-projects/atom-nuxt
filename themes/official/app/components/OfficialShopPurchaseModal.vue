@@ -164,13 +164,13 @@ defineExpose({ open });
 
       <form class="mt-6 flex flex-col gap-4" @submit.prevent="purchase">
         <p v-if="error" :class="officialShopError" role="alert">
-          {{ error }}
+          {{ t(error) }}
           <span
             v-for="message in fieldMessages"
             :key="message"
             class="mt-1 block"
           >
-            {{ message }}
+            {{ t(message) }}
           </span>
         </p>
 

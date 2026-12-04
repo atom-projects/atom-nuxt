@@ -63,7 +63,7 @@ useSeoMeta({
 
 onBeforeRouteLeave(
   () =>
-    !dirty.value || window.confirm("Leave without saving your home layout?"),
+    !dirty.value || window.confirm(t("Leave without saving your home layout?")),
 );
 
 async function edit() {

@@ -27,7 +27,7 @@ const {
       <NuxtLink
         class="hidden shrink transition-transform duration-300 hover:scale-105 lg:block"
         :to="session.user ? '/user/me' : '/'"
-        :aria-label="`${hotel} home`"
+        :aria-label="t(':hotel home', { hotel })"
       >
         <img :src="logo" :alt="hotel" @error="logoFailed = true" />
       </NuxtLink>

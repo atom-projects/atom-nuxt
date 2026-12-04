@@ -7,6 +7,8 @@ const props = defineProps<{ compact?: boolean }>();
 
 const { safeUrl } = useApi();
 
+const { t } = useLocale();
+
 const { session } = useSession();
 
 const photos = computed(() =>
@@ -38,7 +40,11 @@ const photoViewer =
       <img
         class="h-[250px] w-full rounded-md object-cover object-center shadow-[0_7px_16px_rgba(0,0,0,0.3),0_1px_0_rgba(0,0,0,0.3)]"
         :src="safeUrl(photo.url)"
-        :alt="`Photo by ${photo.author?.username || 'a hotel member'}`"
+        :alt="
+          t('Photo by :user', {
+            user: photo.author?.username || t('a hotel member'),
+          })
+        "
       />
 
       <div

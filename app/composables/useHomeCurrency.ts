@@ -11,7 +11,9 @@ export function useHomeCurrency() {
   };
 
   function currencyName(currency: number): string {
-    return t(names[currency] || String(currency));
+    const name = names[currency];
+
+    return name ? t(name) : String(currency);
   }
 
   function currencyIcon(currency: number): string {

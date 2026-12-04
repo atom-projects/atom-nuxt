@@ -8,6 +8,8 @@ defineProps<{ positions: Position[]; section: string }>();
 
 const { t, locale } = useLocale();
 
+const { applicationStatus } = useServerLabels();
+
 const { session } = useSession();
 
 const statusColors: Record<string, string> = {
@@ -57,12 +59,7 @@ function deadline(value: string | null): string {
             class="ml-2 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium"
             :class="statusColors[position.application_status]"
           >
-            {{
-              t(
-                position.application_status.charAt(0).toUpperCase() +
-                  position.application_status.slice(1),
-              )
-            }}
+            {{ applicationStatus(position.application_status) }}
           </span>
         </GroupHeading>
 

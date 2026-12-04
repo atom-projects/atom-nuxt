@@ -3,6 +3,8 @@ import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 
 const { session } = useSession();
 
+const { t } = useLocale();
+
 type CaptchaApi = {
   render(
     element: HTMLElement,
@@ -167,7 +169,7 @@ onBeforeUnmount(() => {
       class="relative m-0 flex items-start gap-3 overflow-hidden rounded-lg border-0 bg-[var(--panel)] p-3 pr-9 text-sm leading-5 shadow-lg error"
       role="alert"
     >
-      {{ error }}
+      {{ t(error) }}
     </p>
   </div>
 </template>

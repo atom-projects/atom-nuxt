@@ -28,6 +28,12 @@ const presenceColors: Record<string, string> = {
   dnd: "bg-[#9c0017]",
 };
 
+const presenceLabels: Record<string, string> = {
+  online: "Online",
+  idle: "Idle",
+  dnd: "Do not disturb",
+};
+
 const guild = ref<DiscordGuild | null>(null);
 
 const loading = ref(false);
@@ -106,7 +112,11 @@ onMounted(async () => {
           <span
             class="absolute right-0 bottom-0 size-3 rounded-full border-2 border-current dark:border-gray-800"
             :class="presenceColors[member.status] || 'bg-gray-400'"
-            :aria-label="member.status"
+            :aria-label="
+              presenceLabels[member.status]
+                ? t(presenceLabels[member.status]!)
+                : member.status
+            "
             role="img"
           ></span>
         </div>

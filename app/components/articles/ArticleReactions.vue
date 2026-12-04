@@ -129,7 +129,7 @@ async function react(reaction: string) {
       </button>
     </header>
 
-    <p v-if="error" role="alert">{{ error }}</p>
+    <p v-if="error" role="alert">{{ t(error) }}</p>
 
     <div class="mt-4 flex flex-wrap justify-center gap-3">
       <button

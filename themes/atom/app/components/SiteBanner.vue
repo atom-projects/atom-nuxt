@@ -25,7 +25,11 @@ const loginDialog =
       class="relative flex h-full w-full max-w-7xl items-center justify-center pr-10 md:justify-between"
     >
       <div class="flex items-center gap-x-4">
-        <NuxtLink class="ml-7" to="/user/me" :aria-label="`${hotel} home`">
+        <NuxtLink
+          class="ml-7"
+          to="/user/me"
+          :aria-label="t(':hotel home', { hotel })"
+        >
           <img
             class="transition duration-300 ease-in-out [filter:drop-shadow(2px_1px_0_#fff)_drop-shadow(-2px_1px_0_#fff)_drop-shadow(0_-2px_0_#fff)] hover:scale-105"
             :src="logo"
