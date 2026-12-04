@@ -20,13 +20,13 @@ const caption = "mx-auto my-[5px] block text-center text-white";
   >
     <AppNotice :error="error" :fields="fields" />
 
-    <div class="min-[767px]:w-[256px]">
-      <div :class="caption" class="mt-2.5">
+    <div class="min-[767px]:w-[342px]">
+      <div :class="caption" class="mt-2.5 min-[767px]:mt-0">
         {{ t("Use your username & password:") }}
       </div>
 
       <form
-        class="relative m-0 flex flex-col items-start gap-0 min-[767px]:pr-3"
+        class="relative m-0 flex flex-col items-start gap-0"
         @submit.prevent="submit"
       >
         <input
@@ -63,7 +63,7 @@ const caption = "mx-auto my-[5px] block text-center text-white";
         <a
           href="/forgot-password"
           :class="caption"
-          class="text-sm hover:text-white"
+          class="text-sm hover:text-white min-[767px]:mb-0"
           @click.prevent="forgotPassword"
         >
           {{ t("I've forgotten my password") }}
