@@ -14,7 +14,7 @@ export default defineEventHandler((event) => {
   const read = ["GET", "HEAD"].includes(event.method);
 
   const backendPath =
-    /^\/(api|sanctum|storage|housekeeping|livewire(?:-[a-z0-9]+)?|build-housekeeping|assets|client|css|js|fonts|images|vendor)(\/|$)/.test(
+    /^\/(api|install|sanctum|storage|housekeeping|livewire(?:-[a-z0-9]+)?|build-housekeeping|assets|client|css|js|fonts|images|vendor)(\/|$)/.test(
       path
     );
 
