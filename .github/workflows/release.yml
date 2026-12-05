@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths: ['.github/workflows/release.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Package ${{ matrix.theme }}
+    strategy:
+      matrix:
+        theme: [atom, dusk, official]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build:${{ matrix.theme }}
+
+      # One archive serves Linux and Windows, so the server bundle must not hold a module built for one system.
+      - name: Check for native modules
+        run: |
+          native=$(find .output/server/node_modules -name '*.node')
+          if [ -n "$native" ]; then
+            echo "The server bundle holds native modules:"
+            echo "$native"
+            exit 1
+          fi
+
+      - name: Check the official artwork
+        if: matrix.theme == 'official'
+        run: |
+          cd themes/official/public
+          find . -type f | while read -r file; do
+            cmp "$file" "$GITHUB_WORKSPACE/.output/public/$file"
+          done
+
+      - name: Package
+        run: tar -czf atom-nuxt-${{ matrix.theme }}.tar.gz .output
+
+      - name: Smoke test
+        env:
+          HOST: 127.0.0.1
+          PORT: 3100
+          NODE_ENV: production
+          NUXT_BACKEND_URL: http://127.0.0.1:8100
+        run: |
+          mkdir "$RUNNER_TEMP/smoke"
+          tar -xzf atom-nuxt-${{ matrix.theme }}.tar.gz -C "$RUNNER_TEMP/smoke"
+          cd "$RUNNER_TEMP/smoke"
+          node .output/server/index.mjs > server.log 2>&1 &
+          server=$!
+          trap 'kill $server 2>/dev/null; cat server.log' EXIT
+          for _ in $(seq 1 30); do
+            curl -sS -o /dev/null http://127.0.0.1:3100/ 2>/dev/null && break
+            sleep 1
+          done
+          status=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3100/)
+          echo "The front page answered $status"
+          test "$status" -lt 500
+          kill -0 "$server"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atom-nuxt-${{ matrix.theme }}
+          path: atom-nuxt-${{ matrix.theme }}.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Write checksums
+        working-directory: dist
+        run: sha256sum atom-nuxt-atom.tar.gz atom-nuxt-dusk.tar.gz atom-nuxt-official.tar.gz > SHA256SUMS
+
+      - name: Upload to the release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 ||
+            gh release create "$TAG" --verify-tag --title "Atom Nuxt ${TAG#v}" --generate-notes
+          gh release upload "$TAG" atom-nuxt-atom.tar.gz atom-nuxt-dusk.tar.gz atom-nuxt-official.tar.gz SHA256SUMS --clobber
