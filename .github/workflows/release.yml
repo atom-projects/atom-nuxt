@@ -17,6 +17,7 @@ jobs:
   build:
     name: Package ${{ matrix.theme }}
     strategy:
+      fail-fast: false
       matrix:
         theme: [atom, dusk, official]
     runs-on: ubuntu-latest
@@ -72,9 +73,15 @@ jobs:
             curl -sS -o /dev/null http://127.0.0.1:3100/ 2>/dev/null && break
             sleep 1
           done
-          status=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3100/)
-          echo "The front page answered $status"
-          test "$status" -lt 500
+          answers() {
+            status=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100$1")
+            echo "$1 answered $status"
+            test "$status" = "$2"
+          }
+          answers /sw.js 200
+          answers /manifest.webmanifest 200
+          # Without a backend, pages render the "temporarily unavailable" error on purpose.
+          answers / 503
           kill -0 "$server"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
