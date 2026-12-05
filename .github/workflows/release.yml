@@ -53,8 +53,14 @@ jobs:
             cmp "$file" "$GITHUB_WORKSPACE/.output/public/$file"
           done
 
+      # Windows cannot unpack symbolic links without extra rights, so the archive holds the files they point to.
       - name: Package
-        run: tar -czf atom-nuxt-${{ matrix.theme }}.tar.gz .output
+        run: |
+          tar --dereference -czf atom-nuxt-${{ matrix.theme }}.tar.gz .output
+          if tar -tvzf atom-nuxt-${{ matrix.theme }}.tar.gz | grep '^l'; then
+            echo "The archive still holds symbolic links."
+            exit 1
+          fi
 
       - name: Smoke test
         env:
