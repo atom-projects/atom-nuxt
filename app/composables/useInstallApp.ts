@@ -4,13 +4,15 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 /**
- * - `android`: the browser offers a one tap install.
+ * - `android`: the browser offers a one tap install, or the guide shows the browser menu steps until it does.
+ * - `android-in-app`: an app's built-in browser, which cannot install; the player must open Chrome.
  * - `ios-safari`: Safari, installed through the Share menu.
  * - `ios-browser`: Chrome, Edge or Firefox on iOS, which also have Add to Home Screen in their Share menu.
  * - `ios-in-app`: an app's built-in browser, which cannot install; the player must open Safari.
  */
 export type InstallPlatform =
   | "android"
+  | "android-in-app"
   | "ios-safari"
   | "ios-browser"
   | "ios-in-app";
@@ -57,7 +59,7 @@ function detectPlatform(): InstallPlatform | null {
   const agent = navigator.userAgent;
 
   if (/Android/i.test(agent)) {
-    return "android";
+    return /; wv\)|FBAN|FBAV|Instagram|Line\//.test(agent) ? "android-in-app" : "android";
   }
 
   if (!/iPhone|iPod/.test(agent) && !isIPad()) {
@@ -110,13 +112,11 @@ export function useInstallApp() {
     dismissed.value = dismissedRecently();
   });
 
-  const visible = computed(() => {
-    if (!platform.value || dismissed.value || installed.value) {
-      return false;
-    }
+  const visible = computed(
+    () => !!platform.value && window.isSecureContext && !dismissed.value && !installed.value,
+  );
 
-    return platform.value !== "android" || !!installEvent.value;
-  });
+  const oneTapInstall = computed(() => platform.value === "android" && !!installEvent.value);
 
   function dismiss() {
     dismissed.value = true;
@@ -144,5 +144,5 @@ export function useInstallApp() {
     }
   }
 
-  return { platform, visible, iPad, shareInMoreMenu, dismiss, install };
+  return { platform, visible, oneTapInstall, iPad, shareInMoreMenu, dismiss, install };
 }
