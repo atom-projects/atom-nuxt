@@ -5,7 +5,7 @@ const { t } = useLocale();
 
 const { session } = useSession();
 
-const { platform, visible, iPad, shareInMoreMenu, dismiss, install } =
+const { platform, visible, oneTapInstall, iPad, shareInMoreMenu, dismiss, install } =
   useInstallApp();
 
 const guideOpen = ref(false);
@@ -16,7 +16,11 @@ const closeButton = useTemplateRef<HTMLButtonElement>("closeButton");
 
 const hotel = computed(() => session.bootstrap.hotel_name || t("the hotel"));
 
-const iPhone = computed(() => platform.value !== "android" && !iPad.value);
+const android = computed(() => platform.value?.startsWith("android") === true);
+
+const inAppBrowser = computed(() => platform.value?.endsWith("-in-app") === true);
+
+const iPhone = computed(() => !android.value && !iPad.value);
 
 // Safari's own toolbar is right below the page on iPhone and at the top on iPad.
 const arrow = computed(() => {
@@ -106,9 +110,9 @@ async function copyLink() {
       </p>
       <button
         class="min-h-11 max-w-full rounded-md border-2 border-[var(--accent-border)] bg-[var(--accent)] px-3 py-1 text-sm font-bold text-white hover:brightness-110"
-        @click="platform === 'android' ? install() : openGuide()"
+        @click="oneTapInstall ? install() : openGuide()"
       >
-        {{ platform === "android" ? t("Install") : t("Show me how") }}
+        {{ oneTapInstall ? t("Install") : t("Show me how") }}
       </button>
     </div>
   </div>
@@ -164,7 +168,32 @@ async function copyLink() {
           </button>
         </header>
 
-        <div v-if="platform === 'ios-in-app'" class="grid gap-3 px-4 pt-4 text-sm">
+        <div v-if="inAppBrowser && android" class="grid gap-3 px-4 pt-4 text-sm">
+          <p>
+            {{
+              t(
+                "This in-app browser cannot add apps to your Home Screen. Open this page in Chrome, then tap Show me how again.",
+              )
+            }}
+          </p>
+
+          <p class="text-[var(--muted)]">
+            {{
+              t(
+                "Tip: tap the menu of this app and choose Open in Chrome, or copy the link and paste it in Chrome.",
+              )
+            }}
+          </p>
+
+          <button
+            class="min-h-11 rounded-md border-2 border-[#cf9d15] bg-[#eeb425] px-4 font-bold text-white hover:bg-[#e3aa1e]"
+            @click="copyLink"
+          >
+            {{ linkCopied ? t("Link copied") : t("Copy link") }}
+          </button>
+        </div>
+
+        <div v-else-if="inAppBrowser" class="grid gap-3 px-4 pt-4 text-sm">
           <p>
             {{
               t(
@@ -188,6 +217,48 @@ async function copyLink() {
             {{ linkCopied ? t("Link copied") : t("Copy link") }}
           </button>
         </div>
+
+        <ol
+          v-else-if="android"
+          class="grid gap-3 px-4 pt-4 text-sm [&_li]:flex [&_li]:items-center [&_li]:gap-3 [&_svg]:inline [&_svg]:size-6 [&_svg]:align-middle [&_svg]:text-[#0a84ff]"
+        >
+          <li>
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
+              >1</span
+            >
+
+            <span>
+              {{ t("Open the browser menu") }}
+              <svg viewBox="0 0 24 24" fill="currentColor" :aria-label="t('Menu')" role="img">
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+              </svg>
+            </span>
+          </li>
+
+          <li>
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
+              >2</span
+            >
+
+            <span>{{ t('Choose "Install app" or "Add to Home screen".') }}</span>
+          </li>
+
+          <li>
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-full bg-[#eeb425] text-sm font-bold text-white"
+              >3</span
+            >
+
+            <span>
+              {{ t("Tap") }} <strong>{{ t("Install") }}</strong>.
+              {{ t(":hotel now opens full screen from your Home Screen.", { hotel }) }}
+            </span>
+          </li>
+        </ol>
 
         <ol
           v-else
