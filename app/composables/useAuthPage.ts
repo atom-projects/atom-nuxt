@@ -12,7 +12,7 @@ export function useAuthPage(
 
   const { initialize, session, avatar } = useSession();
 
-  const captcha = ref<Record<string, string>>({});
+  const { captcha, captchaSolved } = useCaptcha();
 
   const route = useRoute();
 
@@ -81,6 +81,10 @@ export function useAuthPage(
   );
 
   async function submit() {
+    if (kind.value !== "challenge" && !captchaSolved.value) {
+      return;
+    }
+
     await run(
       async () => {
         if (kind.value === "forgot") {
@@ -161,6 +165,7 @@ export function useAuthPage(
     session,
     form,
     captcha,
+    captchaSolved,
     loginAvatar,
     busy,
     error,

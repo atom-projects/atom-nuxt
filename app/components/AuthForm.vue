@@ -18,6 +18,7 @@ const {
   session,
   form,
   captcha,
+  captchaSolved,
   loginAvatar,
   busy,
   error,
@@ -108,13 +109,14 @@ const {
 
       <AuthChallengeFields v-if="kind === 'challenge'" :model-value="form" />
 
-      <AppCaptcha v-model="captcha" :busy="busy" />
+      <AppCaptcha v-if="kind !== 'challenge'" v-model="captcha" :busy="busy" />
 
       <AuthActions
         :kind="kind"
         :busy="busy"
         :disabled="
           busy ||
+          (kind !== 'challenge' && !captchaSolved) ||
           (kind === 'register' &&
             session.bootstrap.registration?.enabled === false)
         "

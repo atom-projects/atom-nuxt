@@ -120,6 +120,12 @@ onMounted(async () => {
         "expired-callback": () => {
           model.value = { ...model.value, [item.field]: "" };
         },
+        "error-callback": () => {
+          model.value = { ...model.value, [item.field]: "" };
+        },
+        "timeout-callback": () => {
+          model.value = { ...model.value, [item.field]: "" };
+        },
       });
 
       widgets.push({ api: service, id });
