@@ -19,7 +19,7 @@ const { busy, error, fields, success, run } = usePage();
 
 const form = reactive({ current_password: "", code: "" });
 
-const captcha = ref<Record<string, string>>({});
+const { captcha, captchaSolved } = useCaptcha();
 
 const twoFactor = ref<Partial<Data<"TwoFactor">>>({});
 
@@ -216,7 +216,7 @@ async function changeTwoFactor(action: "enable" | "confirm" | "disable") {
       <button
         class="w-full rounded border-2 border-green-500 bg-green-600 p-2 font-semibold text-white enabled:hover:bg-green-700"
         :class="{ 'px-6 py-2': theme.name === 'atom' }"
-        :disabled="busy"
+        :disabled="busy || !captchaSolved"
       >
         {{ t("Verify 2FA") }}
       </button>

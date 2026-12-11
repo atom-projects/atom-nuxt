@@ -17,7 +17,7 @@ const { busy, error, fields, success, run } = usePage();
 
 const application = ref("");
 
-const captcha = ref<Record<string, string>>({});
+const { captcha, captchaSolved } = useCaptcha();
 
 const {
   data,
@@ -134,7 +134,7 @@ async function apply() {
 
         <button
           class="w-full rounded border-2 border-yellow-400 bg-[#eeb425] p-2 font-semibold text-white hover:bg-[#d49f1c]"
-          :disabled="busy"
+          :disabled="busy || !captchaSolved"
         >
           {{ t("Apply for :position", { position: position.name || "" }) }}
         </button>

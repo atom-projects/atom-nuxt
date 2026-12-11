@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref } from "vue";
+import { reactive } from "vue";
 import SettingsField from "~/components/settings/SettingsField.vue";
 import AppNotice from "~/components/AppNotice.vue";
 import AppCaptcha from "~/components/AppCaptcha.vue";
@@ -17,7 +17,7 @@ const { busy, error, fields, success, run } = usePage();
 
 const props = defineProps<{ tab: "account" | "password" }>();
 
-const captcha = ref<Record<string, string>>({});
+const { captcha, captchaSolved } = useCaptcha();
 
 const form = reactive({
   mail: session.user?.mail || "",
@@ -151,7 +151,7 @@ async function save() {
       <button
         class="w-full rounded border-2 border-green-500 bg-green-600 p-2 font-semibold text-white enabled:hover:bg-green-700 lg:w-1/4"
         :class="{ 'px-6 py-2': theme.name === 'atom' }"
-        :disabled="busy"
+        :disabled="busy || !captchaSolved"
       >
         {{ t(tab === "password" ? "Update password" : "Update settings") }}
       </button>

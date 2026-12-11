@@ -15,7 +15,7 @@ const username = ref("");
 
 const password = ref("");
 
-const captcha = ref<Record<string, string>>({});
+const { captcha, captchaSolved } = useCaptcha();
 
 async function login() {
   await run(async () => {
@@ -117,7 +117,7 @@ async function login() {
       <AppCaptcha v-model="captcha" :busy="busy" />
 
       <button
-        :disabled="busy"
+        :disabled="busy || !captchaSolved"
         class="w-full rounded bg-[#eeb425] text-white p-2 border-2 border-yellow-400 hover:bg-[#d49f1c] font-semibold"
       >
         {{ t("Login") }}
